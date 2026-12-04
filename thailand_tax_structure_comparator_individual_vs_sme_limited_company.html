@@ -628,7 +628,7 @@
         <div class="doc-kicker">General-information model · Thai Revenue Code</div>
         <h1 class="doc-title">Individual (PIT) vs. SME Limited Company (CIT) Comparator</h1>
         <p class="doc-subtitle">Break-even model incorporating Section 40 expense deductions, SME CIT tiers, Section 47 bis credit, and Section 48(2) minimum tax.</p>
-        <p class="tl-asof">อัตราและเกณฑ์ ณ วันที่ 29 พฤศจิกายน 2569 · Rates and thresholds as of 29 November 2026</p>
+        <p class="tl-asof">อัตราและเกณฑ์ ณ วันที่ 4 ธันวาคม 2569 · Rates and thresholds as of 4 December 2026</p>
       </div>
       <div class="header-actions">
         <button type="button" class="btn-outline" id="btn-reset">Reset Defaults</button>
@@ -642,7 +642,7 @@
       <div class="mode-block-label">Individual Expense Deduction Rate (Grouped by Sec. 40)</div>
       <div class="chip-wrap" role="group" aria-label="Individual expense deduction rate">
         <button type="button" class="rate-chip" data-ind="flat60">60% Flat</button>
-        <button type="button" class="rate-chip" data-ind="flat40">40% Flat</button>
+        <button type="button" class="rate-chip" data-ind="flat40">Performers &amp; athletes</button>
         <button type="button" class="rate-chip" data-ind="flat30">30% Flat</button>
         <button type="button" class="rate-chip" data-ind="flat20">20% Flat</button>
         <button type="button" class="rate-chip" data-ind="flat15">15% Flat</button>
@@ -705,12 +705,12 @@
           <div class="num-input-wrap is-hidden" id="custom-sal-wrap">
             <label for="in-custom-sal" style="font-size:12.5px; color:var(--ink-secondary); font-weight:500;">Annual (THB):</label>
             <input id="in-custom-sal" class="num-input" type="number" min="0" max="10000000" step="10000" value="1220000">
-            <button type="button" class="btn-mini" id="btn-apply-rec">Use Recommended</button>
+            <button type="button" class="btn-mini" id="btn-apply-rec">Use this model's salary</button>
           </div>
         </div>
         <div class="rec-banner" id="rec-banner">
-          Recommended: <strong id="rec-sal-val">THB 1,220,000 / yr</strong> (<span id="rec-sal-mo">THB 101,667 / mo</span>)
-          <span class="rec-gap is-ok" id="rec-gap-pill">At optimal</span>
+          Lowest-tax salary in this model (it must be reasonable for the work done): <strong id="rec-sal-val">THB 1,220,000 / yr</strong> (<span id="rec-sal-mo">THB 101,667 / mo</span>)
+          <span class="rec-gap is-ok" id="rec-gap-pill">Lowest in this model</span>
         </div>
       </div>
 
@@ -797,20 +797,20 @@
         <div class="slider-item">
           <div class="slider-head">
             <label class="slider-label" for="in-overhead">Annual Accounting &amp; Audit Overhead (THB)</label>
-            <span class="slider-badge" id="val-overhead">48k</span>
+            <span class="slider-badge" id="val-overhead">50k</span>
           </div>
-          <input id="in-overhead" type="range" min="20000" max="150000" step="5000" value="48000">
+          <input id="in-overhead" type="range" min="20000" max="150000" step="5000" value="50000">
         </div>
       </div>
     </section>
 
     <footer class="footnote">
-      <strong>Notes &amp; Statutory Basis:</strong> PIT applies 2026 progressive brackets (0%–35%) plus the Section 48(2) 0.5% minimum tax on gross Sec. 40(2)–(8) income &ge; THB 1,000,000 (not payable where the 0.5% amount is THB 5,000 or less, Royal Decree No. 480; the model treats all revenue as Sec. 40(2)–(8) income). Flat-rate deductions depend on the type of income under Sec. 40 and the Royal Decree; they are not freely chosen. For a like-for-like comparison, the default uses the same documented-expense ratio for both structures. SME CIT applies 0% on the first THB 300k, 15% up to THB 3M, and 20% above (requires paid-up capital &le; THB 5M and annual revenue &le; THB 30M). In Salary + Dividend mode, Auto-Optimal searches director salaries in THB 10,000 increments to minimize total tax; Custom Salary lets you enter any annual salary (capped at available pre-tax profit) while still displaying the recommended optimal salary and tax difference. Auto-Best selects the lower cost between 10% Final WHT and the Section 47 bis dividend tax credit. Social security contributions, VAT and the individual's own bookkeeping costs are not modelled; set the overhead slider to your actual quotes.
+      <strong>Notes &amp; Statutory Basis:</strong> PIT applies 2026 progressive brackets (0%–35%) plus the Section 48(2) 0.5% minimum tax on gross Sec. 40(2)–(8) income of THB 120,000 or more (in practice only above THB 1,000,000, because an amount of THB 5,000 or less is not payable; the model treats all revenue as Sec. 40(2)–(8) income). Flat-rate deductions depend on the type of income under Sec. 40 and the Royal Decree; they are not freely chosen. For a like-for-like comparison, the default uses the same documented-expense ratio for both structures. SME CIT applies 0% on the first THB 300k, 15% up to THB 3M, and 20% above (requires paid-up capital &le; THB 5M and annual revenue &le; THB 30M). In Salary + Dividend mode, Auto-Optimal searches director salaries in THB 10,000 increments to minimize total tax; Custom Salary lets you enter any annual salary (capped at available pre-tax profit) while still displaying the recommended optimal salary and tax difference. Auto-Best selects the lower cost between 10% Final WHT and the Section 47 bis dividend tax credit. Social security contributions, VAT and the individual's own bookkeeping costs are not modelled; set the overhead slider to your actual quotes.
     </footer>
 
     <section class="tl-disclaimer" aria-label="Disclaimer">
-      <p><strong>ข้อมูลทั่วไปเท่านั้น:</strong> เครื่องมือนี้จัดทำเพื่อให้ข้อมูลทางกฎหมายภาษีอากรทั่วไปและตัวอย่างการคำนวณ มิใช่คำปรึกษาทางกฎหมายหรือภาษีสำหรับกรณีของท่าน การใช้เครื่องมือนี้หรือการติดต่อสอบถามไม่ก่อให้เกิดความสัมพันธ์ระหว่างทนายความกับลูกความ จนกว่าจะได้ตกลงว่าจ้างกันเป็นลายลักษณ์อักษร ข้อมูลเป็นปัจจุบัน ณ วันที่ 29 พฤศจิกายน 2569 กฎหมาย อัตราภาษี และแนวปฏิบัติอาจเปลี่ยนแปลงได้ โปรดปรึกษาทนายความหรือผู้สอบบัญชีของท่านก่อนตัดสินใจหรือดำเนินการใด ๆ ตัวเลขที่ท่านกรอกจะคำนวณในเบราว์เซอร์ของท่านเท่านั้น และไม่ได้ถูกส่งมาหรือบันทึกไว้ที่เรา</p>
-      <p><strong>General information only:</strong> This tool provides general information on Thai tax law and illustrative calculations. It is not legal or tax advice for your situation. Using it, or contacting us, does not create a lawyer–client relationship; that exists only once an engagement is agreed in writing. Current to 29 November 2026; laws, rates and practice may change. Consult a lawyer or your auditor before deciding or acting. Figures you enter are calculated in your browser only and are not sent to or stored by us.</p>
+      <p><strong>ข้อมูลทั่วไปเท่านั้น:</strong> เครื่องมือนี้จัดทำเพื่อให้ข้อมูลทางกฎหมายภาษีอากรทั่วไปและตัวอย่างการคำนวณ มิใช่คำปรึกษาทางกฎหมายหรือภาษีสำหรับกรณีของท่าน การใช้เครื่องมือนี้หรือการติดต่อสอบถามไม่ก่อให้เกิดความสัมพันธ์ระหว่างทนายความกับลูกความ จนกว่าจะได้ตกลงว่าจ้างกันเป็นลายลักษณ์อักษร ข้อมูลเป็นปัจจุบัน ณ วันที่ 4 ธันวาคม 2569 กฎหมาย อัตราภาษี และแนวปฏิบัติอาจเปลี่ยนแปลงได้ โปรดปรึกษาทนายความหรือผู้สอบบัญชีของท่านก่อนตัดสินใจหรือดำเนินการใด ๆ ตัวเลขที่ท่านกรอกจะคำนวณในเบราว์เซอร์ของท่านเท่านั้น และไม่ได้ถูกส่งมาหรือบันทึกไว้ที่เรา</p>
+      <p><strong>General information only:</strong> This tool provides general information on Thai tax law and illustrative calculations. It is not legal or tax advice for your situation. Using it, or contacting us, does not create a lawyer–client relationship; that exists only once an engagement is agreed in writing. Current to 4 December 2026; laws, rates and practice may change. Consult a lawyer or your auditor before deciding or acting. Figures you enter are calculated in your browser only and are not sent to or stored by us.</p>
       <p>© TeerisLaw · <a href="./">teerislaw.com</a></p><!-- G1: privacy link removed until the privacy-notice page resolves (W2). -->
     </section>
   </div>
@@ -876,7 +876,7 @@
 
     const IND_PROFILES = {
       flat60:  { label: '60% flat',     note: 'Covers: Sec. 40(6) Medicine & Fine Arts (Royal Decree No. 11 s.6, as amended by Royal Decree No. 803 B.E. 2569), Sec. 40(7) Construction, Sec. 40(8) Trading & Eligible Business (Royal Decree No. 629 B.E. 2560)', calcDed: (r) => r * 0.60 },
-      flat40:  { label: '40% flat',     note: 'Covers: Sec. 40(8) Other Listed Business Categories (Royal Decree No. 629 B.E. 2560)', calcDed: (r) => r * 0.40 },
+      flat40:  { label: '60%/40%, max 600k', note: 'Covers: Sec. 40(8) actors, singers, musicians and professional athletes: 60% of the first THB 300,000 and 40% above, THB 600,000 in total at most (Royal Decree No. 629 B.E. 2560)', calcDed: (r) => Math.min(Math.min(r, 300000) * 0.6 + Math.max(0, r - 300000) * 0.4, 600000) },
       flat30:  { label: '30% flat',     note: 'Covers: Sec. 40(5) Buildings & Vehicles Rental, Sec. 40(6) Law, Accounting, Engineering & Architecture (Fine Arts moved to 60% from tax year 2568)', calcDed: (r) => r * 0.30 },
       flat20:  { label: '20% flat',     note: 'Covers: Sec. 40(5) Agricultural Land Rental', calcDed: (r) => r * 0.20 },
       flat15:  { label: '15% flat',     note: 'Covers: Sec. 40(5) Non-Agricultural Land Rental', calcDed: (r) => r * 0.15 },
@@ -890,7 +890,7 @@
       const ded = prof.calcDed(rev, expPct);
       const taxable = Math.max(0, rev - ded - allowances);
       const progTax = calcPIT(taxable);
-      // Sec. 48(2): 0.5% of gross Sec. 40(2)-(8) income; THB 1,000,000 threshold (verification log s.11).
+      // Sec. 48(2): 0.5% of gross Sec. 40(2)-(8) income; the section starts at THB 120,000; with the THB 5,000 exemption it matters only above THB 1,000,000.
       // Not payable where the 0.5% amount is THB 5,000 or less (Royal Decree No. 480 B.E. 2552).
       const minTax = (rev >= 1000000 && rev * 0.005 > 5000) ? rev * 0.005 : 0;
       const tax = Math.max(progTax, minTax);
@@ -1106,7 +1106,7 @@
           cRows.push(`<tr class="row-sub"><td>Salary − Sec. 40(1) Ded. (${fmtNum(corp.salDed)})</td><td>${fmtNum(corp.salary - corp.salDed)}</td></tr>`);
         }
         cRows.push(`<tr class="row-sub"><td>Personal Taxable After Allowances (${fmtNum(allowances)})</td><td>${fmtNum(corp.personalTaxable)}</td></tr>`);
-        cRows.push(`<tr><td>PIT on Return (After Crediting CIT &amp; WHT)</td><td>${fmtNum(corp.pitOnReturn - corp.cit)}</td></tr>`);
+        cRows.push(`<tr><td>PIT on Return After CIT &amp; 10% WHT Credits (minus = refund)</td><td>${fmtNum(corp.pitOnReturn - corp.cit - corp.dividend * 0.1)}</td></tr>`);
         cRows.push(`<tr class="row-subtotal"><td>Combined Tax (CIT + Net PIT)</td><td>${fmtNum(corp.pitOnReturn)}</td></tr>`);
         cRows.push(`<tr><td>Plus: Accounting &amp; Audit Overhead</td><td>${fmtNum(corp.overhead)}</td></tr>`);
       } else {
@@ -1204,7 +1204,7 @@
       revEl.value = 3000000;
       expEl.value = 35;
       allowEl.value = 120000;
-      overheadEl.value = 48000;
+      overheadEl.value = 50000;
       customSalEl.value = 1220000;
       update();
     });
@@ -1349,10 +1349,10 @@
       const gapPill = document.getElementById('rec-gap-pill');
       const taxGap = Math.round(corp.total - optCorp.total);
       if (salMode === 'auto' || taxGap <= 50) {
-        gapPill.textContent = 'At optimal';
+        gapPill.textContent = 'Lowest in this model';
         gapPill.className = 'rec-gap is-ok';
       } else {
-        gapPill.textContent = `+THB ${fmtNum(taxGap)} / yr vs. optimal`;
+        gapPill.textContent = `+THB ${fmtNum(taxGap)} / yr vs. lowest`;
         gapPill.className = 'rec-gap is-warn';
       }
 
@@ -1380,7 +1380,9 @@
       labelEl.textContent = 'Difference in this scenario / Yr';
       if (savings > 0) {
         diffEl.textContent = `THB ${fmtNum(savings)}`;
-        verdictEl.textContent = 'In this scenario, the company model shows lower modelled tax + overhead';
+        verdictEl.textContent = corp.fixedDivMode === 'retain'
+          ? 'Company lower, but the profit is still inside the company. Taking it out later normally costs another 10%'
+          : 'In this scenario, the company model shows lower modelled tax + overhead';
       } else if (savings < 0) {
         diffEl.textContent = `THB ${fmtNum(Math.abs(savings))}`;
         verdictEl.textContent = 'In this scenario, the individual model shows lower modelled tax';
