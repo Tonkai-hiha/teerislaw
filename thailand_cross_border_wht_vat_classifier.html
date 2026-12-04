@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thailand Cross-Border Payment WHT &amp; VAT Classifier (ภ.ง.ด.54 &amp; ภ.พ.36) — TeerisLaw</title>
+  <meta name="description" content="เครื่องมือคัดกรองเบื้องต้น ภ.ง.ด.54 และ ภ.พ.36 เมื่อจ่ายค่า SaaS โฆษณาออนไลน์ บริการ หรือค่าสิทธิไปต่างประเทศ ข้อมูลทั่วไปเท่านั้น มิใช่คำปรึกษาเฉพาะกรณี / General-information screening of Thai WHT and reverse-charge VAT on foreign payments.">
+  <!-- G4: canonical omitted until teerislaw.com serves the site (runbook §G). -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <style>
+    .tl-attrib { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px; color:#475569; margin-bottom:10px; }
+    .tl-attrib a { color:#1e3a5f; font-weight:600; text-decoration:none; }
+    .tl-attrib a:hover { text-decoration:underline; }
+    .tl-asof { margin:8px 0 0; font-size:12px; color:#cbd5e1; }
+    .tl-disclaimer-block { display:block; margin-top:10px; }
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --card-subtle: #f8fafc;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #1e3a5f;
+      --navy-light: #e8eff7;
+      --teal: #0f766e;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 18px 44px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .doc-header {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .doc-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+    .doc-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+    .doc-subtitle {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #dbeafe;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-outline {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-lang {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #ffffff;
+    }
+    .btn-lang:hover { background: #e8eff7; }
+
+    /* Panels */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .block-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 7px;
+    }
+
+    /* Chips */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      appearance: none;
+      background: var(--card-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+    .chip.is-active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .rule-note {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      background: var(--card-subtle);
+      border-left: 3px solid var(--navy);
+      padding: 9px 12px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    /* Grid Controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .seg-group {
+      display: inline-flex;
+      background: var(--card-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      appearance: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      border: none;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.is-active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Amount Input Row */
+    .amount-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .num-input {
+      width: 170px;
+      padding: 8px 11px;
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+    .num-input:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+    .preset-btn {
+      appearance: none;
+      background: var(--navy-light);
+      color: var(--navy);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--navy); }
+
+    /* Checkboxes */
+    .risk-checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+    }
+    .check-label input {
+      margin-top: 2px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+    .check-label strong { color: var(--ink); }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 680px) {
+      .kpi-strip { grid-template-columns: 1fr; }
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-val {
+      font-size: 23px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      margin-top: 4px;
+      line-height: 1.25;
+    }
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Risk Banner */
+    .risk-banner {
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--green-border);
+      background: var(--green-bg);
+      color: var(--ink);
+    }
+    .risk-banner.level-amber {
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
+    }
+    .risk-banner.level-red {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+    }
+    .risk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .risk-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #ffffff;
+    }
+    .level-amber .risk-badge { background: var(--amber); }
+    .level-red .risk-badge { background: var(--red); }
+    .risk-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .risk-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .risk-list li { margin-bottom: 4px; }
+
+    /* Ledger & Checklist */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .sub-box {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .sub-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ledger-table td {
+      padding: 5.5px 0;
+      border-bottom: 1px dashed var(--border);
+      vertical-align: top;
+    }
+    .ledger-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+      white-space: nowrap;
+      padding-left: 12px;
+    }
+    .ledger-table tr.row-total td {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      border-top: 2px solid var(--navy);
+      border-bottom: none;
+      padding-top: 8px;
+    }
+    .doc-checklist {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .doc-checklist li { margin-bottom: 7px; }
+    .doc-checklist strong { color: var(--ink); }
+
+    /* Audit Quick Reference Toggle */
+    .manual-toggle {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .manual-toggle:hover { background: var(--navy-light); }
+    .manual-body {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .manual-body.is-hidden { display: none; }
+    @media (max-width: 720px) {
+      .manual-body { grid-template-columns: 1fr; }
+    }
+    .manual-card {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .manual-card h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--navy);
+    }
+    .manual-card p { margin: 0; }
+
+    .footnote {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-top: 8px;
+      padding: 0 4px;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .header-actions, .preset-btn { display: none; }
+      .panel, .kpi-card, .risk-banner { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="tl-attrib">
+      <span>TeerisLaw · ทนายความ ธีริศ ฉัตรศิริ (ใบอนุญาตเลขที่ 2401/2569) · Teeris Chatsiri, Attorney-at-law</span>
+      <a href="./">← teerislaw.com</a>
+    </div>
+    <header class="doc-header">
+      <div>
+        <div class="doc-kicker" id="t-kicker">TeerisLaw · Thailand Tax Reference Tool (Revenue Code Sec. 70 &amp; Sec. 83/6)</div>
+        <h1 class="doc-title" id="t-title">Cross-Border Payment WHT &amp; VAT Classifier (ภ.ง.ด.54 &amp; ภ.พ.36)</h1>
+        <p class="doc-subtitle" id="t-sub">Decision triage for foreign SaaS, digital ads, services, and royalties—modeling DTA Art. 7 vs. Art. 12, gross-up math, and audit red flags.</p>
+        <p class="tl-asof" id="t-asof">Rates, forms and filing dates as of 29 November 2026</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-outline btn-lang" id="btn-lang">ไทย / EN</button>
+        <button type="button" class="btn-outline" id="btn-reset">Reset</button>
+        <button type="button" class="btn-outline" id="btn-print">Print / PDF</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2 class="panel-title" id="t-sec1">1. Foreign Payment Classification &amp; Treaty Inputs</h2>
+
+      <div class="block-label" id="t-cat-lbl">Payment / Service Category</div>
+      <div class="chip-wrap" role="group" aria-label="Payment category">
+        <button type="button" class="chip is-active" data-cat="saas" id="chip-saas">SaaS / Cloud Subscription</button>
+        <button type="button" class="chip" data-cat="ads" id="chip-ads">Digital Ads (Meta / Google)</button>
+        <button type="button" class="chip" data-cat="dev" id="chip-dev">Software Dev / IT Consulting</button>
+        <button type="button" class="chip" data-cat="royalty" id="chip-royalty">IP License / Royalty / Know-How</button>
+        <button type="button" class="chip" data-cat="mgmt" id="chip-mgmt">Management / Commission Fee</button>
+        <button type="button" class="chip" data-cat="div" id="chip-div">Cross-Border Dividend</button>
+        <button type="button" class="chip" data-cat="int" id="chip-int">Cross-Border Interest</button>
+      </div>
+      <div class="rule-note" id="cat-note"></div>
+
+      <div class="controls-grid">
+        <div>
+          <div class="block-label" id="t-dta-lbl">Vendor Country &amp; DTA Proof</div>
+          <div class="seg-group" role="group" aria-label="DTA status">
+            <button type="button" class="seg-btn is-active" data-dta="dta_cor" id="seg-dta-cor">DTA + COR Proof</button>
+            <button type="button" class="seg-btn" data-dta="dta_nocor" id="seg-dta-nocor">DTA (No COR yet)</button>
+            <button type="button" class="seg-btn" data-dta="no_dta" id="seg-no-dta">Non-DTA Country</button>
+          </div>
+        </div>
+
+        <div id="treaty-rate-box" style="display:none;">
+          <div class="block-label" id="t-trate-lbl">Applicable DTA Treaty Cap Rate</div>
+          <div class="seg-group" role="group" aria-label="Treaty rate">
+            <button type="button" class="seg-btn" data-trate="5">5%</button>
+            <button type="button" class="seg-btn" data-trate="8">8%</button>
+            <button type="button" class="seg-btn is-active" data-trate="10">10%</button>
+            <button type="button" class="seg-btn" data-trate="15">15%</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="block-label" id="t-burden-lbl">Who Bears Thai WHT (ภ.ง.ด.54)?</div>
+          <div class="seg-group" role="group" aria-label="WHT burden">
+            <button type="button" class="seg-btn is-active" data-burden="deduct" id="seg-deduct">Deduct from Vendor</button>
+            <button type="button" class="seg-btn" data-burden="grossup" id="seg-grossup">Thai Payer Absorbs (Gross-Up)</button>
+          </div>
+        </div>
+
+        <div id="vat-used-box">
+          <div class="block-label" id="t-used-lbl">Service Used in Thailand? (ภ.พ.36)</div>
+          <div class="seg-group" role="group" aria-label="Used in Thailand">
+            <button type="button" class="seg-btn is-active" data-used="yes" id="seg-used-yes">Yes (7% VAT)</button>
+            <button type="button" class="seg-btn" data-used="no" id="seg-used-no">Not used in Thailand (no ภ.พ.36)</button>
+          </div>
+        </div>
+
+        <div id="vat-reg-box">
+          <div class="block-label" id="t-vatreg-lbl">Thai Payer VAT Registered?</div>
+          <div class="seg-group" role="group" aria-label="VAT registered">
+            <button type="button" class="seg-btn is-active" data-vatreg="yes" id="seg-vat-yes">Yes (Claimable Input VAT)</button>
+            <button type="button" class="seg-btn" data-vatreg="no" id="seg-vat-no">No (7% is Cash Cost)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="amount-row">
+        <label for="in-amt" id="t-amt-lbl" style="font-size:13px; font-weight:600; color:var(--ink);">Invoice Amount (THB equivalent):</label>
+        <input id="in-amt" class="num-input" type="number" min="0" step="5000" value="250000">
+        <button type="button" class="preset-btn" data-amt="50000">50k</button>
+        <button type="button" class="preset-btn" data-amt="100000">100k</button>
+        <button type="button" class="preset-btn" data-amt="250000">250k</button>
+        <button type="button" class="preset-btn" data-amt="1000000">1M</button>
+      </div>
+
+      <div class="risk-checks" id="risk-checks">
+        <label class="check-label">
+          <input type="checkbox" id="chk-royalty-wording">
+          <span id="t-chk-royalty"><strong>Contract mentions "license", IP transfer, or proprietary know-how</strong> (triggers RD Royalty reclassification risk under DTA Art. 12)</span>
+        </label>
+        <label class="check-label">
+          <input type="checkbox" id="chk-pe-risk">
+          <span id="t-chk-pe"><strong>Foreign vendor sends staff physically to Thailand</strong> (may create a Permanent Establishment under DTA Art. 5)</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-label" id="t-kpi-wht">ภ.ง.ด.54 Withholding Tax (Sec. 70)</div>
+        <div class="kpi-val" id="out-wht">THB 0</div>
+        <div class="kpi-sub" id="out-wht-sub"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" id="t-kpi-vat">ภ.พ.36 Reverse-Charge VAT (Sec. 83/6)</div>
+        <div class="kpi-val" id="out-vat">THB 17,500</div>
+        <div class="kpi-sub" id="out-vat-sub"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" id="t-kpi-tot">Total Cash Outflow (Vendor + RD)</div>
+        <div class="kpi-val" id="out-total">THB 267,500</div>
+        <div class="kpi-sub" id="out-total-sub"></div>
+      </div>
+    </section>
+
+    <section class="risk-banner" id="risk-banner">
+      <div class="risk-head">
+        <span class="risk-title" id="risk-title"></span>
+        <span class="risk-badge" id="risk-badge"></span>
+      </div>
+      <ul class="risk-list" id="risk-list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title" id="t-sec2">2. Filing Calculation Ledger &amp; Audit-Defense Checklist</h2>
+      <div class="two-col">
+        <div class="sub-box">
+          <h3 class="sub-box-title" id="t-ledger-lbl">Tax Base &amp; Cashflow Breakdown</h3>
+          <table class="ledger-table"><tbody id="ledger-body"></tbody></table>
+        </div>
+        <div class="sub-box">
+          <h3 class="sub-box-title" id="t-check-lbl">Required Forms, Deadlines &amp; Evidentiary File</h3>
+          <ul class="doc-checklist" id="doc-checklist"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <button type="button" class="manual-toggle" id="btn-manual" aria-expanded="false">
+        <span id="t-manual-btn">3. Quick Audit-Defense Reference Manual (Click to Expand)</span>
+        <span id="manual-chevron">&#9660;</span>
+      </button>
+      <div class="manual-body is-hidden" id="manual-body">
+        <div class="manual-card">
+          <h4 id="m1-t">DTA Art. 7 vs. Art. 12 Defense</h4>
+          <p id="m1-p">To defend 0% WHT on SaaS or IT services, show that the contract grants only internal service access—not rights to copy, modify, or distribute source code or transfer secret know-how—and retain the vendor's Certificate of Residence (COR).</p>
+        </div>
+        <div class="manual-card">
+          <h4 id="m2-t">Gross-Up Deductibility (Sec. 65 ter)</h4>
+          <p id="m2-p">When absorbing WHT for a foreign vendor, compute both ภ.ง.ด.54 and ภ.พ.36 on Invoice ÷ (1 − WHT%). Ensure the written contract explicitly obligates the Thai company to bear the tax so corporate expense deductibility is protected.</p>
+        </div>
+        <div class="manual-card">
+          <h4 id="m3-t">Audit Summons &amp; Section 8 Envelope Rule</h4>
+          <p id="m3-p">If the Revenue Department issues a หนังสือเชิญพบ, หมายเรียก, or assessment notice, preserve the original registered-mail envelope and postmark under Section 8 to verify the 30-day Form ภ.ส.6 appeal clock (Sec. 30) and Section 31 tax-stay requirements.</p>
+        </div>
+        <div class="manual-card">
+          <h4 id="m4-t">Monthly Audit-Ready Evidence Pack</h4>
+          <p id="m4-p">Bundle 5 items per payment: (1) signed contract/SOW, (2) vendor invoice + SWIFT slip, (3) current-year COR &amp; no-PE confirmation, (4) filed ภ.ง.ด.54 &amp; ภ.พ.36 receipts, and (5) proof of actual service usage/benefit in Thailand.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footnote" id="t-footer"></footer>
+  </div>
+
+  <script>
+    const CATS = {
+      saas: {
+        domWht: 0.15, dtaExemptArt7: true, isServiceVat: true,
+        en: {
+          chip: 'SaaS / Cloud Subscription',
+          note: 'Standard cloud/SaaS access without source-code rights or know-how transfer is generally classified as Business Profits (DTA Art. 7 — 0% WHT with no PE). Reverse-charge VAT (ภ.พ.36) still applies at 7% if used in Thailand.'
+        },
+        th: {
+          chip: 'ค่าบริการ SaaS / Cloud',
+          note: 'การใช้งานซอฟต์แวร์บนคลาวด์ทั่วไปโดยไม่มีสิทธิคัดลอก แก้ไข ซอร์สโค้ด หรือรับถ่ายทอด Know-How มักจัดเป็นกำไรจากธุรกิจ (DTA ข้อ 7 — ยกเว้นหัก ณ ที่จ่าย 0% หากไม่มี PE) แต่ยังคงต้องนำส่ง VAT 7% ด้วยแบบ ภ.พ.36 หากใช้บริการในไทย'
+        }
+      },
+      ads: {
+        domWht: 0.15, dtaExemptArt7: true, isServiceVat: true,
+        en: {
+          chip: 'Digital Ads (Meta / Google)',
+          note: 'Cross-border online advertising fees paid to a foreign platform without a Thai PE generally qualify as DTA Art. 7 Business Profits (0% WHT), while remaining subject to 7% self-assessed VAT (ภ.พ.36) when used to market in Thailand.'
+        },
+        th: {
+          chip: 'ค่าโฆษณาออนไลน์ (Meta / Google)',
+          note: 'ค่าโฆษณาออนไลน์ที่จ่ายให้แพลตฟอร์มต่างประเทศที่ไม่มีสถานประกอบการถาวร (PE) ในไทย เข้าข่ายกำไรจากธุรกิจตาม DTA ข้อ 7 (หัก ณ ที่จ่าย 0%) แต่ต้องนำส่ง VAT 7% ด้วยแบบ ภ.พ.36 เมื่อนำมาใช้ทำการตลาดในไทย'
+        }
+      },
+      dev: {
+        domWht: 0.15, dtaExemptArt7: true, isServiceVat: true,
+        en: {
+          chip: 'Software Dev / IT Consulting',
+          note: 'Custom software development or IT consulting performed offshore with no Thai PE can qualify as DTA Art. 7 (0% WHT), but RD auditors closely scrutinize IP ownership and know-how wording for Art. 12 Royalty reclassification (15% / treaty rate).'
+        },
+        th: {
+          chip: 'จ้างพัฒนาซอฟต์แวร์ / ที่ปรึกษา IT',
+          note: 'งานพัฒนาซอฟต์แวร์หรือที่ปรึกษา IT ที่ทำในต่างประเทศและไม่มี PE ในไทยอาจเข้าข่าย DTA ข้อ 7 (0% WHT) แต่เจ้าพนักงานสรรพากรตรวจสอบถ้อยคำสัญญาเรื่องลิขสิทธิ์และ Know-How อย่างเข้มงวดเพื่อพิจารณาตีความเป็นค่าสิทธิ (ข้อ 12)'
+        }
+      },
+      royalty: {
+        domWht: 0.15, dtaExemptArt7: false, isServiceVat: true,
+        en: {
+          chip: 'IP License / Royalty / Know-How',
+          note: 'Payments for copyright, software distribution/modification licenses, trademarks, patents, or proprietary know-how fall under Sec. 40(3) (15% domestic WHT, or reduced DTA Art. 12 treaty cap — commonly 5%, 8%, 10%, or 15%) plus 7% ภ.พ.36 VAT.'
+        },
+        th: {
+          chip: 'ค่าสิทธิ / ลิขสิทธิ์ / Know-How',
+          note: 'การจ่ายค่าลิขสิทธิ์ สิทธิในการแก้ไข/จำหน่ายซอฟต์แวร์ เครื่องหมายการค้า สิทธิบัตร หรือสูตรลับ Know-How เข้าข่ายมาตรา 40(3) ต้องหัก ณ ที่จ่าย 15% (หรือลดตามเพดาน DTA ข้อ 12 เช่น 5%, 8%, 10% หรือ 15%) และนำส่ง ภ.พ.36 อัตรา 7%'
+        }
+      },
+      mgmt: {
+        domWht: 0.15, dtaExemptArt7: true, isServiceVat: true,
+        en: {
+          chip: 'Management / Commission Fee',
+          note: 'General management or commission fees paid to a foreign company without a Thai PE may qualify under DTA Art. 7 (0% WHT), but RD auditors frequently inspect related-party management fees for disguised royalties or non-deductible expenses.'
+        },
+        th: {
+          chip: 'ค่าบริหารจัดการ / ค่านายหน้า',
+          note: 'ค่าบริหารจัดการหรือค่านายหน้าที่จ่ายให้บริษัทต่างประเทศที่ไม่มี PE ในไทยอาจเข้าข่าย DTA ข้อ 7 (0% WHT) แต่หากเป็นบริษัทในเครือ สรรพากรมักตรวจพิสูจน์ประโยชน์จริงในไทยตามมาตรา 65 ตรี และความเสี่ยงค่าสิทธิแฝง'
+        }
+      },
+      div: {
+        domWht: 0.10, dtaExemptArt7: false, isServiceVat: false,
+        en: {
+          chip: 'Cross-Border Dividend',
+          note: 'Dividends paid by a Thai company to a foreign juristic person are subject to 10% domestic WHT under Sec. 70 (already at or below most DTA Art. 10 ceilings). Not subject to ภ.พ.36 VAT.'
+        },
+        th: {
+          chip: 'เงินปันผลจ่ายไปต่างประเทศ',
+          note: 'เงินปันผลที่บริษัทไทยจ่ายให้บริษัทต่างประเทศต้องหัก ณ ที่จ่าย 10% ตามมาตรา 70 (ไม่เกินเพดาน DTA ข้อ 10 ส่วนใหญ่) และไม่อยู่ในบังคับต้องนำส่ง VAT ตามแบบ ภ.พ.36'
+        }
+      },
+      int: {
+        domWht: 0.15, dtaExemptArt7: false, isServiceVat: false,
+        en: {
+          chip: 'Cross-Border Interest',
+          note: 'Interest paid to a foreign company is subject to 15% domestic WHT under Sec. 70 (often reduced to 10% under DTA Art. 11 if the recipient is a financial institution). Not subject to ภ.พ.36 VAT.'
+        },
+        th: {
+          chip: 'ดอกเบี้ยจ่ายไปต่างประเทศ',
+          note: 'ดอกเบี้ยที่จ่ายให้บริษัทต่างประเทศต้องหัก ณ ที่จ่าย 15% ตามมาตรา 70 (มักลดเหลือ 10% ตาม DTA ข้อ 11 หากผู้รับเป็นสถาบันการเงิน) และไม่อยู่ในบังคับต้องนำส่ง VAT ตามแบบ ภ.พ.36'
+        }
+      }
+    };
+
+    const UI = {
+      en: {
+        kicker: 'TeerisLaw · Thailand Tax Reference Tool (Revenue Code Sec. 70 & Sec. 83/6)',
+        title: 'Cross-Border Payment WHT & VAT Classifier (ภ.ง.ด.54 & ภ.พ.36)',
+        sub: 'Decision triage for foreign SaaS, digital ads, services, and royalties—modeling DTA Art. 7 vs. Art. 12, gross-up math, and audit red flags.',
+        reset: 'Reset', print: 'Print / PDF',
+        sec1: '1. Foreign Payment Classification & Treaty Inputs',
+        catLbl: 'Payment / Service Category',
+        dtaLbl: 'Vendor Country & DTA Proof',
+        dtaCor: 'DTA + COR Proof', dtaNoCor: 'DTA (No COR yet)', noDta: 'Non-DTA Country',
+        trateLbl: 'Applicable DTA Treaty Cap Rate',
+        burdenLbl: 'Who Bears Thai WHT (ภ.ง.ด.54)?',
+        deduct: 'Deduct from Vendor', grossup: 'Thai Payer Absorbs (Gross-Up)',
+        usedLbl: 'Service Used in Thailand? (ภ.พ.36)',
+        usedYes: 'Yes (7% VAT)', usedNo: 'Not used in Thailand (no ภ.พ.36)',
+        vatRegLbl: 'Thai Payer VAT Registered?',
+        vatYes: 'Yes (Claimable Input VAT)', vatNo: 'No (7% is Cash Cost)',
+        amtLbl: 'Invoice Amount (THB equivalent):',
+        chkRoyalty: '<strong>Contract mentions "license", IP transfer, or proprietary know-how</strong> (triggers RD Royalty reclassification risk under DTA Art. 12)',
+        chkPe: '<strong>Foreign vendor sends staff physically to Thailand</strong> (may create a Permanent Establishment under DTA Art. 5)',
+        kpiWht: 'ภ.ง.ด.54 Withholding Tax (Sec. 70)',
+        kpiVat: 'ภ.พ.36 Reverse-Charge VAT (Sec. 83/6)',
+        kpiTot: 'Total Cash Outflow (Vendor + RD)',
+        sec2: '2. Filing Calculation Ledger & Audit-Defense Checklist',
+        ledgerLbl: 'Tax Base & Cashflow Breakdown',
+        checkLbl: 'Required Forms, Deadlines & Evidentiary File',
+        manualBtnOpen: '3. Quick Audit-Defense Reference Manual (Click to Hide)',
+        manualBtnClosed: '3. Quick Audit-Defense Reference Manual (Click to Expand)',
+        m1t: 'DTA Art. 7 vs. Art. 12 Defense',
+        m1p: 'To defend 0% WHT on SaaS or IT services, show that the contract grants only internal service access—not rights to copy, modify, or distribute source code or transfer secret know-how—and retain the vendor\'s Certificate of Residence (COR).',
+        m2t: 'Gross-Up Deductibility (Sec. 65 ter)',
+        m2p: 'When absorbing WHT for a foreign vendor, compute both ภ.ง.ด.54 and ภ.พ.36 on Invoice ÷ (1 − WHT%). Ensure the written contract explicitly obligates the Thai company to bear the tax so corporate expense deductibility is protected.',
+        m3t: 'Audit Summons & Section 8 Envelope Rule',
+        m3p: 'If the Revenue Department issues a หนังสือเชิญพบ, หมายเรียก, or assessment notice, preserve the original registered-mail envelope and postmark under Section 8 to verify the 30-day Form ภ.ส.6 appeal clock (Sec. 30) and Section 31 tax-stay requirements.',
+        m4t: 'Monthly Audit-Ready Evidence Pack',
+        m4p: 'Bundle 5 items per payment: (1) signed contract/SOW, (2) vendor invoice + SWIFT slip, (3) current-year COR & no-PE confirmation, (4) filed ภ.ง.ด.54 & ภ.พ.36 receipts, and (5) proof of actual service usage/benefit in Thailand.',
+        asof: 'Rates, forms and filing dates as of 29 November 2026',
+        footer: '<strong>Educational notice:</strong> Prepared by Teeris Chatsiri, Attorney-at-Law (License No. 2401/2569, TeerisLaw Bangkok) strictly for general Thai tax law education under Sections 70 and 83/6 of the Thai Revenue Code and Departmental Instruction Paw 104/2544. Actual WHT rates depend on the exact Double Tax Agreement and operative contract wording. This tool does not constitute case-specific legal advice.' +
+          '<span class="tl-disclaimer-block"><strong>General information only:</strong> This tool provides general information on Thai tax law and illustrative calculations. It is not legal or tax advice for your situation. Using it, or contacting us, does not create a lawyer–client relationship; that exists only once an engagement is agreed in writing. Current to 29 November 2026; laws, rates, treaty positions and RD practice may change. Consult a lawyer or your tax adviser before acting. Figures you enter are calculated in your browser only and are not sent to or stored by us.</span>' +
+          '<span class="tl-disclaimer-block">© TeerisLaw · <a href="./">teerislaw.com</a></span>'
+      },
+      th: {
+        kicker: 'TeerisLaw · เครื่องมือข้อมูลอ้างอิงภาษีข้ามแดน (ประมวลรัษฎากร มาตรา 70 และ มาตรา 83/6)',
+        title: 'เครื่องมือคัดกรองภาษีหัก ณ ที่จ่ายข้ามแดน และ VAT นำส่งเอง (ภ.ง.ด.54 & ภ.พ.36)',
+        sub: 'ช่วยวิเคราะห์ค่าบริการ SaaS โฆษณาออนไลน์ บริการ และค่าสิทธิ พร้อมคำนวณฐานภาษีออกให้ (Gross-Up) และจุดเสี่ยงรับมือการตรวจสรรพากร',
+        reset: 'รีเซ็ตค่า', print: 'พิมพ์ / PDF',
+        sec1: '1. ประเภทการจ่ายเงินไปต่างประเทศ และเงื่อนไขอนุสัญญาภาษีซ้อน (DTA)',
+        catLbl: 'ประเภทค่าบริการ / เงินได้',
+        dtaLbl: 'ประเทศผู้รับเงิน และหลักฐานถิ่นที่อยู่ (COR)',
+        dtaCor: 'มี DTA + มี COR', dtaNoCor: 'มี DTA (ยังไม่มี COR)', noDta: 'ไม่มี DTA กับไทย',
+        trateLbl: 'อัตราเพดานตามอนุสัญญาภาษีซ้อน (DTA)',
+        burdenLbl: 'ผู้รับภาระภาษีหัก ณ ที่จ่าย (ภ.ง.ด.54)',
+        deduct: 'หักจากผู้ขายต่างประเทศ', grossup: 'บริษัทไทยออกภาษีให้ (Gross-Up)',
+        usedLbl: 'มีการใช้บริการในประเทศไทยหรือไม่? (ภ.พ.36)',
+        usedYes: 'ใช้ในไทย (VAT 7%)', usedNo: 'ไม่ได้ใช้บริการในไทย (ไม่ต้องยื่น ภ.พ.36)',
+        vatRegLbl: 'บริษัทไทยจดทะเบียน VAT หรือไม่?',
+        vatYes: 'จดทะเบียน VAT (ขอคืน/เคลมภาษีซื้อได้)', vatNo: 'ไม่ได้จด VAT (7% เป็นต้นทุนจริง)',
+        amtLbl: 'ยอดเงินตามใบแจ้งหนี้ (เทียบเท่าบาท):',
+        chkRoyalty: '<strong>ในสัญญามีถ้อยคำ "grant of license", โอนสิทธิ IP หรือถ่ายทอด Know-How</strong> (เสี่ยงถูกสรรพากรตีความเป็นค่าสิทธิตาม DTA ข้อ 12)',
+        chkPe: '<strong>ผู้ให้บริการส่งบุคลากรเข้ามาทำงานในประเทศไทย</strong> (อาจก่อให้เกิดสถานประกอบการถาวร PE ตาม DTA ข้อ 5)',
+        kpiWht: 'ภาษีหัก ณ ที่จ่าย ภ.ง.ด.54 (มาตรา 70)',
+        kpiVat: 'ภาษีมูลค่าเพิ่มนำส่งเอง ภ.พ.36 (มาตรา 83/6)',
+        kpiTot: 'กระแสเงินสดจ่ายรวม (ผู้ขาย + สรรพากร)',
+        sec2: '2. ตารางคำนวณฐานภาษี และรายการเอกสารรับมือการตรวจสอบ',
+        ledgerLbl: 'รายละเอียดฐานภาษีและกระแสเงินสด',
+        checkLbl: 'แบบแสดงรายการ กำหนดยื่น และแฟ้มหลักฐาน',
+        manualBtnOpen: '3. คู่มือย่อรับมือการตรวจภาษีข้ามแดน (คลิกเพื่อซ่อน)',
+        manualBtnClosed: '3. คู่มือย่อรับมือการตรวจภาษีข้ามแดน (คลิกเพื่อเปิดอ่าน)',
+        m1t: 'แนวทางชี้แจง DTA ข้อ 7 เทียบข้อ 12',
+        m1p: 'หากใช้สิทธิยกเว้น WHT 0% สำหรับ SaaS หรือบริการ IT ต้องพิสูจน์ว่าสัญญาให้สิทธิเพียงเข้าใช้งานภายในองค์กร มิได้โอนสิทธิคัดลอก/ดัดแปลงซอร์สโค้ดหรือสูตรลับ Know-How พร้อมแนบหนังสือรับรองถิ่นที่อยู่ทางภาษี (COR)',
+        m2t: 'การหักรายจ่ายภาษีออกให้ (Gross-Up) ตามมาตรา 65 ตรี',
+        m2p: 'กรณีบริษัทไทยออกภาษีให้ ต้องคำนวณทั้ง ภ.ง.ด.54 และ ภ.พ.36 จากฐาน Gross-Up = ยอดใบแจ้งหนี้ ÷ (1 − อัตรา WHT) และต้องมีข้อสัญญาชัดเจนว่าผู้จ่ายมีหน้าที่รับภาระภาษีแทน จึงจะลงเป็นรายจ่ายทางภาษีได้',
+        m3t: 'ข้อควรระวังเมื่อได้รับหมายเรียก (มาตรา 8 / 30 / 31)',
+        m3p: 'เมื่อได้รับหนังสือเชิญพบ หมายเรียก หรือใบประเมิน ห้ามทิ้งซองจดหมายลงทะเบียนและตราประทับไปรษณีย์ (มาตรา 8) เพื่อตรวจสอบกรอบอุทธรณ์ ภ.ส.6 ภายใน 30 วัน (มาตรา 30) และคำขอทุเลาการเสียภาษี (มาตรา 31)',
+        m4t: 'แฟ้มหลักฐาน 5 รายการต่อธุรกรรม',
+        m4p: 'จัดเก็บให้ครบทุกเดือน: (1) สัญญา/SOW (2) ใบแจ้งหนี้ + หลักฐานโอนเงิน SWIFT (3) หนังสือ COR ปีปัจจุบัน + คำยืนยันไม่มี PE (4) แบบและใบเสร็จ ภ.ง.ด.54 / ภ.พ.36 (5) หลักฐานการใช้ประโยชน์จริงในกิจการที่ไทย',
+        asof: 'อัตรา แบบแสดงรายการ และกำหนดยื่น ณ วันที่ 29 พฤศจิกายน 2569',
+        footer: '<strong>หมายเหตุ:</strong> จัดทำโดย ทนายความ ธีริศ ฉัตรศิริ (ใบอนุญาตว่าความเลขที่ 2401/2569, TeerisLaw กรุงเทพฯ) เพื่อเผยแพร่ความรู้ทางกฎหมายภาษีอากรทั่วไปตามประมวลรัษฎากร มาตรา 70, 83/6 และคำสั่ง ป. 104/2544 เท่านั้น อัตราภาษีจริงขึ้นอยู่กับอนุสัญญาภาษีซ้อนและข้อเท็จจริงในสัญญาแต่ละฉบับ มิใช่คำแนะนำทางกฎหมายเฉพาะกรณี' +
+          '<span class="tl-disclaimer-block"><strong>ข้อมูลทั่วไปเท่านั้น:</strong> เครื่องมือนี้จัดทำเพื่อให้ข้อมูลทางกฎหมายภาษีอากรทั่วไปและตัวอย่างการคำนวณ มิใช่คำปรึกษาทางกฎหมายหรือภาษีสำหรับกรณีของท่าน การใช้เครื่องมือนี้หรือการติดต่อสอบถามไม่ก่อให้เกิดความสัมพันธ์ระหว่างทนายความกับลูกความ จนกว่าจะได้ตกลงว่าจ้างกันเป็นลายลักษณ์อักษร ข้อมูลเป็นปัจจุบัน ณ วันที่ 29 พฤศจิกายน 2569 กฎหมาย อัตราภาษี การตีความอนุสัญญา และแนวปฏิบัติของกรมสรรพากรอาจเปลี่ยนแปลงได้ โปรดปรึกษาทนายความหรือที่ปรึกษาภาษีของท่านก่อนดำเนินการ ตัวเลขที่ท่านกรอกจะคำนวณในเบราว์เซอร์ของท่านเท่านั้น และไม่ได้ถูกส่งมาหรือบันทึกไว้ที่เรา</span>' +
+          '<span class="tl-disclaimer-block">© TeerisLaw · <a href="./">teerislaw.com</a></span>'
+      }
+    };
+
+    // Honour ?lang=th|en passed by the homepage "Launch Tool" button (previously ignored).
+    function getInitialLang() {
+      try {
+        const q = new URLSearchParams(window.location.search).get('lang');
+        if (q === 'th' || q === 'en') return q;
+      } catch (e) {}
+      return 'en';
+    }
+
+    const state = {
+      lang: getInitialLang(), cat: 'saas', dta: 'dta_cor', trate: 10,
+      burden: 'deduct', used: 'yes', vatreg: 'yes',
+      amt: 250000, royaltyWord: false, peRisk: false, manualOpen: false
+    };
+
+    const fmt = new Intl.NumberFormat('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const fmtInt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+
+    function setActive(selector, attr, val) {
+      document.querySelectorAll(selector).forEach(el => {
+        el.classList.toggle('is-active', el.dataset[attr] === String(val));
+      });
+    }
+
+    function applyStaticText() {
+      const t = UI[state.lang];
+      document.getElementById('t-kicker').textContent = t.kicker;
+      document.getElementById('t-title').textContent = t.title;
+      document.getElementById('t-sub').textContent = t.sub;
+      document.getElementById('t-asof').textContent = t.asof;
+      document.getElementById('btn-reset').textContent = t.reset;
+      document.getElementById('btn-print').textContent = t.print;
+      document.getElementById('t-sec1').textContent = t.sec1;
+      document.getElementById('t-cat-lbl').textContent = t.catLbl;
+      Object.keys(CATS).forEach(k => {
+        document.getElementById('chip-' + k).textContent = CATS[k][state.lang].chip;
+      });
+      document.getElementById('t-dta-lbl').textContent = t.dtaLbl;
+      document.getElementById('seg-dta-cor').textContent = t.dtaCor;
+      document.getElementById('seg-dta-nocor').textContent = t.dtaNoCor;
+      document.getElementById('seg-no-dta').textContent = t.noDta;
+      document.getElementById('t-trate-lbl').textContent = t.trateLbl;
+      document.getElementById('t-burden-lbl').textContent = t.burdenLbl;
+      document.getElementById('seg-deduct').textContent = t.deduct;
+      document.getElementById('seg-grossup').textContent = t.grossup;
+      document.getElementById('t-used-lbl').textContent = t.usedLbl;
+      document.getElementById('seg-used-yes').textContent = t.usedYes;
+      document.getElementById('seg-used-no').textContent = t.usedNo;
+      document.getElementById('t-vatreg-lbl').textContent = t.vatRegLbl;
+      document.getElementById('seg-vat-yes').textContent = t.vatYes;
+      document.getElementById('seg-vat-no').textContent = t.vatNo;
+      document.getElementById('t-amt-lbl').textContent = t.amtLbl;
+      document.getElementById('t-chk-royalty').innerHTML = t.chkRoyalty;
+      document.getElementById('t-chk-pe').innerHTML = t.chkPe;
+      document.getElementById('t-kpi-wht').textContent = t.kpiWht;
+      document.getElementById('t-kpi-vat').textContent = t.kpiVat;
+      document.getElementById('t-kpi-tot').textContent = t.kpiTot;
+      document.getElementById('t-sec2').textContent = t.sec2;
+      document.getElementById('t-ledger-lbl').textContent = t.ledgerLbl;
+      document.getElementById('t-check-lbl').textContent = t.checkLbl;
+      document.getElementById('t-manual-btn').textContent = state.manualOpen ? t.manualBtnOpen : t.manualBtnClosed;
+      document.getElementById('m1-t').textContent = t.m1t; document.getElementById('m1-p').textContent = t.m1p;
+      document.getElementById('m2-t').textContent = t.m2t; document.getElementById('m2-p').textContent = t.m2p;
+      document.getElementById('m3-t').textContent = t.m3t; document.getElementById('m3-p').textContent = t.m3p;
+      document.getElementById('m4-t').textContent = t.m4t; document.getElementById('m4-p').textContent = t.m4p;
+      document.getElementById('t-footer').innerHTML = t.footer;
+    }
+
+    function update() {
+      applyStaticText();
+      const th = state.lang === 'th';
+      const cfg = CATS[state.cat];
+      document.getElementById('cat-note').textContent = cfg[state.lang].note;
+
+      const isTreatyCapped = (state.cat === 'royalty' || state.cat === 'int' || (cfg.dtaExemptArt7 && state.royaltyWord)) && state.dta !== 'no_dta';
+      document.getElementById('treaty-rate-box').style.display = isTreatyCapped ? 'block' : 'none';
+      document.getElementById('vat-used-box').style.display = cfg.isServiceVat ? 'block' : 'none';
+      document.getElementById('vat-reg-box').style.display = cfg.isServiceVat ? 'block' : 'none';
+      document.getElementById('risk-checks').style.display = cfg.isServiceVat ? 'grid' : 'none';
+
+      let whtRate = cfg.domWht;
+      let whtBasis = '';
+      if (state.cat === 'div') {
+        whtRate = 0.10;
+        whtBasis = th ? '10% · มาตรา 70 / DTA ข้อ 10' : '10% · Sec. 70 / DTA Art. 10';
+      } else if (state.dta === 'no_dta') {
+        whtRate = cfg.domWht;
+        whtBasis = Math.round(whtRate * 100) + (th ? '% · อัตราปกติ มาตรา 70 (ไม่มี DTA)' : '% · Non-DTA Domestic Sec. 70');
+      } else if (state.dta === 'dta_nocor') {
+        whtRate = cfg.domWht;
+        whtBasis = Math.round(whtRate * 100) + (th ? '% · อัตราปกติ มาตรา 70 จนกว่าจะได้รับ COR' : '% · Domestic Sec. 70 rate until a COR is held');
+      } else if (cfg.dtaExemptArt7 && !state.royaltyWord && !state.peRisk) {
+        whtRate = 0;
+        whtBasis = th ? '0% · กำไรจากธุรกิจ DTA ข้อ 7 (ไม่มี PE)' : '0% · DTA Art. 7 Business Profits (No PE)';
+      } else if (cfg.dtaExemptArt7 && state.royaltyWord) {
+        whtRate = state.trate / 100;
+        whtBasis = state.trate + (th ? '% · ความเสี่ยงตีความเป็นค่าสิทธิ DTA ข้อ 12' : '% · DTA Art. 12 Royalty Risk Applied');
+      } else if (cfg.dtaExemptArt7 && state.peRisk) {
+        whtRate = cfg.domWht;
+        whtBasis = th ? '15% · ความเสี่ยง PE ไม่ได้รับยกเว้นตามข้อ 7' : '15% · PE Risk Disqualifies Art. 7 Relief';
+      } else {
+        whtRate = state.trate / 100;
+        const art = state.cat === 'royalty' ? (th ? 'ข้อ 12' : 'Art. 12') : (th ? 'ข้อ 11' : 'Art. 11');
+        whtBasis = state.trate + (th ? '% · เพดาน DTA ' : '% · DTA ') + art;
+      }
+
+      const invoice = Math.max(0, parseFloat(state.amt) || 0);
+      const isGrossUp = state.burden === 'grossup' && whtRate > 0;
+      const taxBase = isGrossUp ? invoice / (1 - whtRate) : invoice;
+      const whtAmt = taxBase * whtRate;
+      const cashToVendor = isGrossUp ? invoice : invoice - whtAmt;
+
+      const vatApplies = cfg.isServiceVat && state.used === 'yes';
+      const vatAmt = vatApplies ? taxBase * 0.07 : 0;
+
+      const totalCashOut = cashToVendor + whtAmt + vatAmt;
+      const netTrueCost = cashToVendor + whtAmt + (vatApplies && state.vatreg === 'no' ? vatAmt : 0);
+      const extraGrossUpCost = isGrossUp ? (taxBase - invoice) : 0;
+
+      document.getElementById('out-wht').textContent = 'THB ' + fmtInt.format(Math.round(whtAmt));
+      document.getElementById('out-wht-sub').textContent = isGrossUp
+        ? whtBasis + (th ? ' (อัตราแท้จริง ' : ' (Eff. ') + ((whtAmt / (invoice || 1)) * 100).toFixed(2) + (th ? '% หลัง Gross-Up)' : '% grossed-up)')
+        : whtBasis;
+
+      document.getElementById('out-vat').textContent = 'THB ' + fmtInt.format(Math.round(vatAmt));
+      if (!cfg.isServiceVat) {
+        document.getElementById('out-vat-sub').textContent = th ? 'ไม่เข้าข่าย ภ.พ.36 (เงินปันผล / ดอกเบี้ย)' : 'Not applicable to dividends / interest';
+      } else if (!vatApplies) {
+        document.getElementById('out-vat-sub').textContent = th ? '0% · ใช้บริการในต่างประเทศทั้งหมด' : '0% · Service wholly used outside Thailand';
+      } else {
+        document.getElementById('out-vat-sub').textContent = state.vatreg === 'yes'
+          ? (th ? '7% · ใช้ใบเสร็จเคลมภาษีซื้อ (ภ.พ.30) ได้' : '7% · Claimable as Input VAT (ภ.พ.30)')
+          : (th ? '7% · เคลมภาษีซื้อไม่ได้ (เป็นต้นทุนจริง)' : '7% · Non-recoverable cash cost (Non-VAT)');
+      }
+
+      document.getElementById('out-total').textContent = 'THB ' + fmtInt.format(Math.round(totalCashOut));
+      document.getElementById('out-total-sub').textContent = (th ? 'ต้นทุนสุทธิหลังหัก VAT ซื้อ: THB ' : 'Net economic cost: THB ') + fmtInt.format(Math.round(netTrueCost)) + (extraGrossUpCost > 0 ? ' (+THB ' + fmtInt.format(Math.round(extraGrossUpCost)) + ' gross-up)' : '');
+
+      const flags = [];
+      let riskLevel = 'low';
+      if (cfg.isServiceVat && state.royaltyWord && cfg.dtaExemptArt7) {
+        riskLevel = 'red';
+        flags.push(th
+          ? '<strong>ความเสี่ยงสูงในการถูกตีความเป็นค่าสิทธิ (DTA ข้อ 7 เทียบข้อ 12):</strong> ถ้อยคำสัญญาที่มีคำว่า "license" หรือ "know-how" อาจทำให้เจ้าพนักงานสรรพากรประเมิน WHT ย้อนหลังพร้อมเงินเพิ่ม ควรตรวจแก้ข้อสัญญาเรื่อง IP ก่อนลงนาม'
+          : '<strong>High Royalty Reclassification Risk (DTA Art. 7 vs. Art. 12):</strong> Boilerplate "license" or "know-how" wording gives Revenue Department auditors grounds to reclassify service/SaaS fees as royalties. Redline IP/license clauses before signing.');
+      }
+      if (cfg.isServiceVat && state.peRisk) {
+        riskLevel = 'red';
+        flags.push(th
+          ? '<strong>ความเสี่ยงสถานประกอบการถาวร (PE):</strong> การส่งบุคลากรต่างชาติเข้ามาทำงานในไทยอาจเข้าข่าย Service PE ตาม DTA ทำให้เสียสิทธิยกเว้นตามข้อ 7 และเกิดภาระภาษีในไทย'
+          : '<strong>Permanent Establishment (PE) Exposure:</strong> Physical presence of vendor personnel in Thailand can trigger a Service PE under the DTA, removing Art. 7 exemption.');
+      }
+      if (state.dta === 'dta_nocor' && state.cat !== 'div') {
+        if (riskLevel !== 'red') riskLevel = 'amber';
+        flags.push(th
+          ? '<strong>ยังไม่มีหนังสือรับรองถิ่นที่อยู่ทางภาษี (COR):</strong> การใช้สิทธิลดหย่อนหรือยกเว้นภาษีตาม DTA โดยไม่มี COR จากสรรพากรต่างประเทศ เสี่ยงให้ผู้จ่ายเงินในไทยต้องรับผิดภาษีหัก ณ ที่จ่ายแทนเมื่อถูกตรวจสอบ'
+          : '<strong>Missing Certificate of Residence (COR):</strong> Applying 0% or reduced DTA rates without a valid Certificate of Residence exposes the Thai payer to secondary WHT liability during an RD audit.');
+      }
+      if (isGrossUp) {
+        if (riskLevel === 'low') riskLevel = 'amber';
+        flags.push(th
+          ? '<strong>ฐานภาษีเพิ่มขึ้นจาก Gross-Up:</strong> การออกภาษีแทนผู้ขายทำให้ฐานคำนวณทั้ง ภ.ง.ด.54 และ ภ.พ.36 สูงขึ้น (WHT แท้จริงเพิ่มจาก ' + (whtRate * 100).toFixed(0) + '% เป็น ' + ((whtRate / (1 - whtRate)) * 100).toFixed(2) + '%) ต้องระบุข้อผูกพันออกภาษีให้ชัดเจนในสัญญาเพื่อป้องกันรายจ่ายต้องห้ามตามมาตรา 65 ตรี'
+          : '<strong>Gross-Up Multiplier Active:</strong> Absorbing WHT increases the tax base for both ภ.ง.ด.54 and ภ.พ.36 (effective WHT rises from ' + (whtRate * 100).toFixed(0) + '% to ' + ((whtRate / (1 - whtRate)) * 100).toFixed(2) + '%). Confirm your contract explicitly obligates gross-up for Sec. 65 ter deductibility.');
+      }
+      if (state.cat === 'mgmt') {
+        if (riskLevel === 'low') riskLevel = 'amber';
+        flags.push(th
+          ? '<strong>การตรวจสอบธุรกรรมบริษัทในเครือ:</strong> ค่าบริหารจัดการที่จ่ายให้บริษัทในเครือต่างประเทศต้องมีหลักฐานผลงานและประโยชน์จริงในไทยเพื่อป้องกันรายจ่ายต้องห้ามตามมาตรา 65 ตรี'
+          : '<strong>Related-Party Scrutiny:</strong> Management fees paid to overseas affiliates require proof of actual benefit/deliverables in Thailand to avoid Section 65 ter expense disallowance.');
+      }
+      if (flags.length === 0) {
+        flags.push(th
+          ? '<strong>ไม่พบประเด็นที่ต้องตรวจเพิ่มจากข้อมูลที่กรอก:</strong> จัดเก็บสัญญา ใบแจ้งหนี้ หลักฐานโอนเงิน SWIFT และหนังสือ COR ไว้ในแฟ้ม ภ.ง.ด.54 / ภ.พ.36 ประจำเดือนเพื่อพร้อมรับการตรวจสอบ'
+          : '<strong>No red flags from the inputs given:</strong> Keep the signed contract, vendor invoice, remittance slip, and Certificate of Residence together in your monthly ภ.ง.ด.54 / ภ.พ.36 audit folder.');
+      }
+
+      const banner = document.getElementById('risk-banner');
+      const badge = document.getElementById('risk-badge');
+      const title = document.getElementById('risk-title');
+      banner.className = 'risk-banner' + (riskLevel === 'red' ? ' level-red' : riskLevel === 'amber' ? ' level-amber' : '');
+      if (riskLevel === 'red') {
+        badge.textContent = th ? 'ความเสี่ยงสูง · ควรให้ทนายความตรวจสัญญา' : 'High Risk · Legal Review Recommended';
+        title.textContent = th ? 'พบจุดเสี่ยงสำคัญด้านสัญญาหรือสถานประกอบการถาวร (PE)' : 'Contract or Permanent Establishment Red Flag Detected';
+      } else if (riskLevel === 'amber') {
+        badge.textContent = th ? 'ความเสี่ยงปานกลาง · ตรวจสอบเอกสาร' : 'Medium Risk · Verify Documentation';
+        title.textContent = th ? 'พบประเด็นเอกสารหลักฐานหรือภาษีออกให้ (Gross-Up)' : 'Documentary or Gross-Up Watchpoints Flagged';
+      } else {
+        badge.textContent = th ? 'ไม่พบประเด็นที่ต้องตรวจเพิ่มจากข้อมูลที่กรอก' : 'No red flags from the inputs given';
+        title.textContent = th ? 'ผลคัดกรองเบื้องต้นตามข้อมูลที่กรอก' : 'Screening result from the inputs given';
+      }
+      document.getElementById('risk-list').innerHTML = flags.map(f => '<li>' + f + '</li>').join('');
+
+      const lRows = [];
+      lRows.push('<tr><td>' + (th ? 'ยอดเงินตามใบแจ้งหนี้ผู้ขายต่างประเทศ' : 'Foreign Vendor Invoice Amount') + '</td><td>THB ' + fmt.format(invoice) + '</td></tr>');
+      if (isGrossUp) {
+        lRows.push('<tr><td>' + (th ? 'ฐานภาษี Gross-Up: ยอดใบแจ้งหนี้ ÷ (1 − ' : 'Gross-Up Formula: Invoice ÷ (1 − ') + (whtRate * 100).toFixed(0) + '%)</td><td>THB ' + fmt.format(taxBase) + '</td></tr>');
+      } else {
+        lRows.push('<tr><td>' + (th ? 'ฐานคำนวณภาษีตามกฎหมาย (มาตรา 70 & 83/6)' : 'Statutory Tax Base (Sec. 70 & Sec. 83/6)') + '</td><td>THB ' + fmt.format(taxBase) + '</td></tr>');
+      }
+      lRows.push('<tr><td>' + (th ? 'ยอดเงินโอนสุทธิให้ผู้ขายต่างประเทศ' : 'Net Wire Transfer to Foreign Vendor') + '</td><td>THB ' + fmt.format(cashToVendor) + '</td></tr>');
+      lRows.push('<tr><td>' + (th ? 'ภาษีหัก ณ ที่จ่าย ภ.ง.ด.54 นำส่งสรรพากร (' : 'ภ.ง.ด.54 Payable to Revenue Dept (') + (whtRate * 100).toFixed(0) + '%)</td><td>THB ' + fmt.format(whtAmt) + '</td></tr>');
+      lRows.push('<tr><td>' + (th ? 'ภาษีมูลค่าเพิ่ม ภ.พ.36 นำส่งสรรพากร (' : 'ภ.พ.36 Reverse-Charge VAT Payable (') + (vatApplies ? '7%' : '0%') + ')</td><td>THB ' + fmt.format(vatAmt) + '</td></tr>');
+      lRows.push('<tr class="row-total"><td>' + (th ? 'กระแสเงินสดจ่ายรวมทั้งหมด' : 'Total Immediate Cash Outflow') + '</td><td>THB ' + fmt.format(totalCashOut) + '</td></tr>');
+      document.getElementById('ledger-body').innerHTML = lRows.join('');
+
+      const checks = [];
+      const forms = [whtAmt > 0 ? 'ภ.ง.ด.54' : '', vatApplies ? 'ภ.พ.36' : ''].filter(Boolean).map(f => '<strong>' + f + '</strong>');
+      if (forms.length) {
+        checks.push(th
+          ? '<strong>กำหนดยื่นแบบ:</strong> ยื่น ' + forms.join(' และ ') + ' ภายใน <strong>7 วัน</strong>นับแต่วันสิ้นเดือนที่จ่ายเงิน (ยื่นทางอินเทอร์เน็ตได้รับขยายอีก 8 วันตามประกาศกระทรวงการคลัง สำหรับแบบที่ครบกำหนดยื่นไม่เกินวันที่ 31 มกราคม 2570)'
+          : '<strong>Filing Deadlines:</strong> File ' + forms.join(' and ') + ' within <strong>7 days</strong> after the end of the month of payment (e-Filing: a further 8 days under a Ministry of Finance announcement, for returns due up to 31 January 2027).');
+      }
+      if (state.dta !== 'no_dta' && (whtRate < cfg.domWht)) {
+        checks.push(th
+          ? '<strong>หนังสือรับรองถิ่นที่อยู่ทางภาษี (COR):</strong> เก็บ COR ปีภาษีปัจจุบันที่ออกโดยหน่วยงานภาษีต่างประเทศเพื่อยืนยันสิทธิ DTA'
+          : '<strong>Certificate of Residence (COR):</strong> Retain current-year tax residency certificate from the vendor\'s home tax authority to substantiate DTA relief.');
+      }
+      if (vatApplies) {
+        checks.push(th
+          ? '<strong>ใบเสร็จรับเงิน ภ.พ.36:</strong> ใช้เป็นใบกำกับภาษีซื้อได้' + (state.vatreg === 'yes' ? ' (นำมาเครดิตใน ภ.พ.30 เดือนที่จ่ายชำระ)' : ' (ไม่สามารถขอคืนได้สำหรับผู้ไม่จดทะเบียน VAT)')
+          : '<strong>ภ.พ.36 Receipt as Tax Invoice:</strong> The official RD receipt serves as your input tax invoice' + (state.vatreg === 'yes' ? '—claim in ภ.พ.30 for the month paid.' : ' (non-creditable for non-VAT operators).'));
+      }
+      checks.push(th
+        ? '<strong>แฟ้มหลักฐานพร้อมตรวจ:</strong> แนบสัญญา/ToS ใบแจ้งหนี้ หลักฐานโอนเงิน SWIFT และหลักฐานการใช้บริการจริงในประเทศไทย'
+        : '<strong>Audit-Proof File:</strong> Keep the underlying contract/ToS, invoice, bank SWIFT slip, and proof of service deliverables used in Thailand.');
+      document.getElementById('doc-checklist').innerHTML = checks.map(c => '<li>' + c + '</li>').join('');
+    }
+
+    document.getElementById('btn-lang').addEventListener('click', () => {
+      state.lang = state.lang === 'en' ? 'th' : 'en';
+      update();
+    });
+    document.getElementById('btn-manual').addEventListener('click', () => {
+      state.manualOpen = !state.manualOpen;
+      document.getElementById('manual-body').classList.toggle('is-hidden', !state.manualOpen);
+      document.getElementById('btn-manual').setAttribute('aria-expanded', String(state.manualOpen));
+      document.getElementById('manual-chevron').innerHTML = state.manualOpen ? '&#9650;' : '&#9660;';
+      applyStaticText();
+    });
+    document.querySelectorAll('[data-cat]').forEach(btn => btn.addEventListener('click', () => { state.cat = btn.dataset.cat; setActive('[data-cat]', 'cat', state.cat); update(); }));
+    document.querySelectorAll('[data-dta]').forEach(btn => btn.addEventListener('click', () => { state.dta = btn.dataset.dta; setActive('[data-dta]', 'dta', state.dta); update(); }));
+    document.querySelectorAll('[data-trate]').forEach(btn => btn.addEventListener('click', () => { state.trate = parseFloat(btn.dataset.trate); setActive('[data-trate]', 'trate', state.trate); update(); }));
+    document.querySelectorAll('[data-burden]').forEach(btn => btn.addEventListener('click', () => { state.burden = btn.dataset.burden; setActive('[data-burden]', 'burden', state.burden); update(); }));
+    document.querySelectorAll('[data-used]').forEach(btn => btn.addEventListener('click', () => { state.used = btn.dataset.used; setActive('[data-used]', 'used', state.used); update(); }));
+    document.querySelectorAll('[data-vatreg]').forEach(btn => btn.addEventListener('click', () => { state.vatreg = btn.dataset.vatreg; setActive('[data-vatreg]', 'vatreg', state.vatreg); update(); }));
+    document.getElementById('in-amt').addEventListener('input', e => { state.amt = e.target.value; update(); });
+    document.querySelectorAll('[data-amt]').forEach(btn => btn.addEventListener('click', () => { state.amt = parseFloat(btn.dataset.amt); document.getElementById('in-amt').value = state.amt; update(); }));
+    document.getElementById('chk-royalty-wording').addEventListener('change', e => { state.royaltyWord = e.target.checked; update(); });
+    document.getElementById('chk-pe-risk').addEventListener('change', e => { state.peRisk = e.target.checked; update(); });
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state.cat = 'saas'; state.dta = 'dta_cor'; state.trate = 10;
+      state.burden = 'deduct'; state.used = 'yes'; state.vatreg = 'yes';
+      state.amt = 250000; state.royaltyWord = false; state.peRisk = false;
+      document.getElementById('in-amt').value = 250000;
+      document.getElementById('chk-royalty-wording').checked = false;
+      document.getElementById('chk-pe-risk').checked = false;
+      setActive('[data-cat]', 'cat', 'saas');
+      setActive('[data-dta]', 'dta', 'dta_cor');
+      setActive('[data-trate]', 'trate', 10);
+      setActive('[data-burden]', 'burden', 'deduct');
+      setActive('[data-used]', 'used', 'yes');
+      setActive('[data-vatreg]', 'vatreg', 'yes');
+      update();
+    });
+
+    update();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thailand Tax Structure Comparator: Individual vs. SME Limited Company | TeerisLaw</title>
+  <meta name="description" content="General-information model comparing Thai personal income tax with SME company tax and dividend extraction, using the same expense assumptions on both sides. Not legal or tax advice.">
+  <!-- G4: canonical omitted until teerislaw.com serves the site (runbook §G). -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <style>
+    .tl-attrib { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--ink-secondary); margin-bottom:10px; }
+    .tl-attrib a { color:var(--navy); font-weight:600; text-decoration:none; }
+    .tl-attrib a:hover { text-decoration:underline; }
+    .tl-asof { margin:8px 0 0; font-size:12px; color:#cbd5e1; }
+    .tl-disclaimer { font-size:12px; color:var(--ink-secondary); background:var(--card); border:1px solid var(--border); border-radius:var(--radius-md); padding:12px 14px; margin-top:12px; line-height:1.6; }
+    .tl-disclaimer p { margin:0 0 8px; }
+    .tl-disclaimer p:last-child { margin-bottom:0; }
+    .tl-mismatch { display:block; margin-top:6px; color:var(--amber); font-weight:600; }
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --card-subtle: #f8fafc;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #1e3a5f;
+      --navy-light: #e8eff7;
+      --blue: #2563eb;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 20px 44px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* Official Header */
+    .doc-header {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .doc-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+    .doc-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+    .doc-subtitle {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #dbeafe;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-outline {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.2); }
+
+    /* Cards & Panels */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .panel-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .panel-head-row .panel-title { margin: 0; }
+    .method-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--navy-light);
+      color: var(--navy);
+    }
+
+    /* Rate Chips */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .rate-chip {
+      appearance: none;
+      background: var(--card-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .rate-chip:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+    .rate-chip.is-active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .chip-note {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      background: var(--card-subtle);
+      border-left: 3px solid var(--navy);
+      padding: 8px 12px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    /* Segmented Controls */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .mode-block-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: var(--card-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      appearance: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      border: none;
+      border-radius: 4px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.is-active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .kpi-strip { grid-template-columns: 1fr; }
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      margin-top: 4px;
+      line-height: 1.25;
+    }
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Salary Customizer & Recommended Banner */
+    .salary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 11px 14px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+    .salary-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .num-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .num-input-wrap.is-hidden { display: none; }
+    .num-input {
+      width: 132px;
+      padding: 6px 9px;
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+    .num-input:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+    .btn-mini {
+      appearance: none;
+      background: var(--navy-light);
+      color: var(--navy);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-mini:hover { border-color: var(--navy); }
+    .rec-banner {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .rec-banner strong { color: var(--navy); }
+    .rec-gap {
+      display: inline-block;
+      margin-left: 6px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+    .rec-gap.is-warn { background: var(--amber-bg); color: var(--amber); }
+    .rec-gap.is-ok { background: var(--green-bg); color: var(--green); }
+
+    /* Extraction Breakdown Grid */
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .breakdown-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .bd-box {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+    .bd-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .bd-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-top: 3px;
+    }
+    .bd-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    /* Expandable Detailed Calculation Ledger */
+    .ledger-toggle-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-expand {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--card-subtle);
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-expand:hover {
+      background: var(--navy-light);
+      border-color: var(--navy);
+    }
+    .btn-expand-chevron {
+      display: inline-block;
+      transition: transform 0.18s ease;
+      font-size: 10px;
+    }
+    .btn-expand[aria-expanded="true"] .btn-expand-chevron {
+      transform: rotate(180deg);
+    }
+    .ledger-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .ledger-body {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .ledger-body.is-hidden { display: none; }
+    @media (max-width: 720px) {
+      .ledger-body { grid-template-columns: 1fr; }
+    }
+    .ledger-col {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 15px;
+    }
+    .ledger-col-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ledger-table td {
+      padding: 4.5px 0;
+      vertical-align: top;
+      border-bottom: 1px dashed var(--border);
+    }
+    .ledger-table td:last-child {
+      text-align: right;
+      font-weight: 500;
+      white-space: nowrap;
+      padding-left: 10px;
+    }
+    .ledger-table tr.row-sub td {
+      color: var(--ink-secondary);
+      font-size: 12px;
+      padding-left: 10px;
+    }
+    .ledger-table tr.row-subtotal td {
+      font-weight: 600;
+      color: var(--ink);
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+    .ledger-table tr.row-total td {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--navy);
+      border-top: 2px solid var(--navy);
+      border-bottom: none;
+      padding-top: 8px;
+    }
+
+    /* Chart Panel - Controlled, Balanced Proportions */
+    .chart-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .legend-row {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .breakeven-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--navy-light);
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-frame {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .chart-svg {
+      width: 100%;
+      max-height: 260px;
+      height: auto;
+      display: block;
+    }
+
+    /* Sliders */
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px 24px;
+    }
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .slider-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .slider-badge {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--navy-light);
+      padding: 2px 9px;
+      border-radius: var(--radius-sm);
+      font-variant-numeric: tabular-nums;
+      min-width: 58px;
+      text-align: center;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+      cursor: pointer;
+    }
+
+    /* Methodology Footnote */
+    .footnote {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-top: 8px;
+      padding: 0 4px;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .header-actions, .btn-mini, .btn-expand, .ledger-hint { display: none; }
+      .panel, .kpi-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="tl-attrib">
+      <span>TeerisLaw · ทนายความ ธีริศ ฉัตรศิริ (ใบอนุญาตเลขที่ 2401/2569) · Teeris Chatsiri, Attorney-at-law</span>
+      <a href="./">← teerislaw.com</a>
+    </div>
+    <header class="doc-header">
+      <div>
+        <div class="doc-kicker">General-information model · Thai Revenue Code</div>
+        <h1 class="doc-title">Individual (PIT) vs. SME Limited Company (CIT) Comparator</h1>
+        <p class="doc-subtitle">Break-even model incorporating Section 40 expense deductions, SME CIT tiers, Section 47 bis credit, and Section 48(2) minimum tax.</p>
+        <p class="tl-asof">อัตราและเกณฑ์ ณ วันที่ 29 พฤศจิกายน 2569 · Rates and thresholds as of 29 November 2026</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-outline" id="btn-reset">Reset Defaults</button>
+        <button type="button" class="btn-outline" onclick="window.print()">Print / PDF</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2 class="panel-title">1. Structure &amp; Tax Election</h2>
+
+      <div class="mode-block-label">Individual Expense Deduction Rate (Grouped by Sec. 40)</div>
+      <div class="chip-wrap" role="group" aria-label="Individual expense deduction rate">
+        <button type="button" class="rate-chip" data-ind="flat60">60% Flat</button>
+        <button type="button" class="rate-chip" data-ind="flat40">40% Flat</button>
+        <button type="button" class="rate-chip" data-ind="flat30">30% Flat</button>
+        <button type="button" class="rate-chip" data-ind="flat20">20% Flat</button>
+        <button type="button" class="rate-chip" data-ind="flat15">15% Flat</button>
+        <button type="button" class="rate-chip" data-ind="flat10">10% Flat</button>
+        <button type="button" class="rate-chip" data-ind="cap100k">50% (max 100k)</button>
+        <button type="button" class="rate-chip is-active" data-ind="actual">Actual Expenses</button>
+      </div>
+      <div class="chip-note" id="ind-rule-note">Covers: Any Sec. 40(3) or 40(5)–40(8) income electing Actual Documented Expenses (matches slider)</div>
+
+      <div class="mode-grid">
+        <div>
+          <div class="mode-block-label">Company Profit Extraction</div>
+          <div class="seg-group" role="group" aria-label="Company profit strategy">
+            <button type="button" class="seg-btn is-active" data-corp="split">Salary + Dividend</button>
+            <button type="button" class="seg-btn" data-corp="retain">Retain in Co.</button>
+            <button type="button" class="seg-btn" data-corp="dividend">100% Dividend</button>
+          </div>
+        </div>
+        <div>
+          <div class="mode-block-label">Dividend Tax Filing</div>
+          <div class="seg-group" role="group" aria-label="Dividend tax treatment">
+            <button type="button" class="seg-btn is-active" data-div="auto">Auto-Best</button>
+            <button type="button" class="seg-btn" data-div="wht10">10% Final WHT</button>
+            <button type="button" class="seg-btn" data-div="credit">Sec. 47 bis Credit</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-label">Individual (PIT)</div>
+        <div class="kpi-val" id="out-ind">THB —</div>
+        <div class="kpi-sub" id="out-ind-sub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">SME Company (Actual)</div>
+        <div class="kpi-val" id="out-corp">THB —</div>
+        <div class="kpi-sub" id="out-corp-sub">—</div>
+      </div>
+      <div class="kpi-card" id="card-diff">
+        <div class="kpi-label" id="out-diff-label">Difference in this scenario</div>
+        <div class="kpi-val" id="out-diff">THB —</div>
+        <div class="kpi-sub" id="out-verdict">—</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head-row">
+        <h2 class="panel-title">2. Company Extraction Breakdown (Active Scenario)</h2>
+        <span class="method-badge" id="bd-method-badge">Optimal Salary + 10% Final WHT</span>
+      </div>
+
+      <div class="salary-bar" id="salary-bar">
+        <div class="salary-controls">
+          <div class="seg-group" role="group" aria-label="Director salary mode">
+            <button type="button" class="seg-btn is-active" data-salmode="auto">Auto-Optimal</button>
+            <button type="button" class="seg-btn" data-salmode="custom">Custom Salary</button>
+          </div>
+          <div class="num-input-wrap is-hidden" id="custom-sal-wrap">
+            <label for="in-custom-sal" style="font-size:12.5px; color:var(--ink-secondary); font-weight:500;">Annual (THB):</label>
+            <input id="in-custom-sal" class="num-input" type="number" min="0" max="10000000" step="10000" value="1220000">
+            <button type="button" class="btn-mini" id="btn-apply-rec">Use Recommended</button>
+          </div>
+        </div>
+        <div class="rec-banner" id="rec-banner">
+          Recommended: <strong id="rec-sal-val">THB 1,220,000 / yr</strong> (<span id="rec-sal-mo">THB 101,667 / mo</span>)
+          <span class="rec-gap is-ok" id="rec-gap-pill">At optimal</span>
+        </div>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="bd-box">
+          <div class="bd-label">Director Salary Used</div>
+          <div class="bd-val" id="bd-sal-yr">THB 1,220,000 / yr</div>
+          <div class="bd-sub" id="bd-sal-mo">THB 101,667 / mo</div>
+        </div>
+        <div class="bd-box">
+          <div class="bd-label">Remaining Corp. Profit</div>
+          <div class="bd-val" id="bd-corp-prof">THB 682,000</div>
+          <div class="bd-sub" id="bd-cit">SME CIT: THB 57,300</div>
+        </div>
+        <div class="bd-box">
+          <div class="bd-label">Dividend Paid Out</div>
+          <div class="bd-val" id="bd-div-amt">THB 624,700</div>
+          <div class="bd-sub" id="bd-div-tax">10% WHT: THB 62,470</div>
+        </div>
+        <div class="bd-box">
+          <div class="bd-label">Personal Tax + Overhead</div>
+          <div class="bd-val" id="bd-pit-sal">PIT: THB 115,000</div>
+          <div class="bd-sub" id="bd-overhead">Overhead: THB 48,000</div>
+        </div>
+      </div>
+
+      <div class="ledger-toggle-row">
+        <button type="button" class="btn-expand" id="btn-toggle-ledger" aria-expanded="false" aria-controls="ledger-body">
+          <span id="btn-toggle-text">Show Detailed Calculation</span>
+          <span class="btn-expand-chevron">&#9660;</span>
+        </button>
+        <span class="ledger-hint">Step-by-step bracket math for both Individual (PIT) and SME Company</span>
+      </div>
+
+      <div class="ledger-body is-hidden" id="ledger-body">
+        <div class="ledger-col">
+          <h3 class="ledger-col-title">Individual (PIT) Calculation</h3>
+          <table class="ledger-table"><tbody id="ledger-ind"></tbody></table>
+        </div>
+        <div class="ledger-col">
+          <h3 class="ledger-col-title">SME Company Calculation</h3>
+          <table class="ledger-table"><tbody id="ledger-corp"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="chart-top">
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-dot" style="background: var(--amber);"></span>Individual PIT</span>
+          <span class="legend-item"><span class="legend-dot" style="background: var(--blue);"></span>SME Company (Tax + Overhead)</span>
+        </div>
+        <div class="breakeven-pill" id="out-breakeven">Break-even: ~THB 6.8M rev</div>
+      </div>
+      <div class="chart-frame">
+        <svg id="curve-svg" class="chart-svg" viewBox="0 0 680 245" role="img" aria-label="Total annual tax and compliance cost curve comparing Individual PIT versus SME Company across gross revenue"></svg>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">3. Financial Assumptions</h2>
+      <div class="slider-grid">
+        <div class="slider-item">
+          <div class="slider-head">
+            <label class="slider-label" for="in-rev">Annual Gross Revenue (THB)</label>
+            <span class="slider-badge" id="val-rev">3.0M</span>
+          </div>
+          <input id="in-rev" type="range" min="500000" max="10000000" step="100000" value="3000000">
+        </div>
+        <div class="slider-item">
+          <div class="slider-head">
+            <label class="slider-label" for="in-exp">Actual Documented Expenses (% of Revenue)</label>
+            <span class="slider-badge" id="val-exp">35%</span>
+          </div>
+          <input id="in-exp" type="range" min="10" max="85" step="5" value="35">
+        </div>
+        <div class="slider-item">
+          <div class="slider-head">
+            <label class="slider-label" for="in-allow">Personal Allowances (THB)</label>
+            <span class="slider-badge" id="val-allow">120k</span>
+          </div>
+          <input id="in-allow" type="range" min="60000" max="500000" step="20000" value="120000">
+        </div>
+        <div class="slider-item">
+          <div class="slider-head">
+            <label class="slider-label" for="in-overhead">Annual Accounting &amp; Audit Overhead (THB)</label>
+            <span class="slider-badge" id="val-overhead">48k</span>
+          </div>
+          <input id="in-overhead" type="range" min="20000" max="150000" step="5000" value="48000">
+        </div>
+      </div>
+    </section>
+
+    <footer class="footnote">
+      <strong>Notes &amp; Statutory Basis:</strong> PIT applies 2026 progressive brackets (0%–35%) plus the Section 48(2) 0.5% minimum tax on gross Sec. 40(2)–(8) income &ge; THB 1,000,000 (not payable where the 0.5% amount is THB 5,000 or less, Royal Decree No. 480; the model treats all revenue as Sec. 40(2)–(8) income). Flat-rate deductions depend on the type of income under Sec. 40 and the Royal Decree; they are not freely chosen. For a like-for-like comparison, the default uses the same documented-expense ratio for both structures. SME CIT applies 0% on the first THB 300k, 15% up to THB 3M, and 20% above (requires paid-up capital &le; THB 5M and annual revenue &le; THB 30M). In Salary + Dividend mode, Auto-Optimal searches director salaries in THB 10,000 increments to minimize total tax; Custom Salary lets you enter any annual salary (capped at available pre-tax profit) while still displaying the recommended optimal salary and tax difference. Auto-Best selects the lower cost between 10% Final WHT and the Section 47 bis dividend tax credit. Social security contributions, VAT and the individual's own bookkeeping costs are not modelled; set the overhead slider to your actual quotes.
+    </footer>
+
+    <section class="tl-disclaimer" aria-label="Disclaimer">
+      <p><strong>ข้อมูลทั่วไปเท่านั้น:</strong> เครื่องมือนี้จัดทำเพื่อให้ข้อมูลทางกฎหมายภาษีอากรทั่วไปและตัวอย่างการคำนวณ มิใช่คำปรึกษาทางกฎหมายหรือภาษีสำหรับกรณีของท่าน การใช้เครื่องมือนี้หรือการติดต่อสอบถามไม่ก่อให้เกิดความสัมพันธ์ระหว่างทนายความกับลูกความ จนกว่าจะได้ตกลงว่าจ้างกันเป็นลายลักษณ์อักษร ข้อมูลเป็นปัจจุบัน ณ วันที่ 29 พฤศจิกายน 2569 กฎหมาย อัตราภาษี และแนวปฏิบัติอาจเปลี่ยนแปลงได้ โปรดปรึกษาทนายความหรือผู้สอบบัญชีของท่านก่อนตัดสินใจหรือดำเนินการใด ๆ ตัวเลขที่ท่านกรอกจะคำนวณในเบราว์เซอร์ของท่านเท่านั้น และไม่ได้ถูกส่งมาหรือบันทึกไว้ที่เรา</p>
+      <p><strong>General information only:</strong> This tool provides general information on Thai tax law and illustrative calculations. It is not legal or tax advice for your situation. Using it, or contacting us, does not create a lawyer–client relationship; that exists only once an engagement is agreed in writing. Current to 29 November 2026; laws, rates and practice may change. Consult a lawyer or your auditor before deciding or acting. Figures you enter are calculated in your browser only and are not sent to or stored by us.</p>
+      <p>© TeerisLaw · <a href="./">teerislaw.com</a></p><!-- G1: privacy link removed until the privacy-notice page resolves (W2). -->
+    </section>
+  </div>
+
+  <script>
+    const PIT_BRACKETS = [
+      [150000, 0.00, '0 – 150k'],
+      [300000, 0.05, '150k – 300k'],
+      [500000, 0.10, '300k – 500k'],
+      [750000, 0.15, '500k – 750k'],
+      [1000000, 0.20, '750k – 1M'],
+      [2000000, 0.25, '1M – 2M'],
+      [5000000, 0.30, '2M – 5M'],
+      [Infinity, 0.35, 'Over 5M']
+    ];
+
+    function calcPIT(taxable) {
+      if (taxable <= 150000) return 0;
+      let tax = 0, prev = 0;
+      for (const [cap, rate] of PIT_BRACKETS) {
+        if (taxable <= prev) break;
+        tax += (Math.min(taxable, cap) - prev) * rate;
+        prev = cap;
+      }
+      return tax;
+    }
+
+    function getPITBreakdown(taxable) {
+      const rows = [];
+      let prev = 0;
+      for (const [cap, rate, label] of PIT_BRACKETS) {
+        if (taxable <= prev) break;
+        const slice = Math.min(taxable, cap) - prev;
+        if (slice > 0) {
+          rows.push({ label: `${label} @ ${Math.round(rate * 100)}%`, slice, tax: slice * rate });
+        }
+        prev = cap;
+      }
+      return rows;
+    }
+
+    function calcSmeCIT(profit) {
+      if (profit <= 300000) return 0;
+      if (profit <= 3000000) return (profit - 300000) * 0.15;
+      return (3000000 - 300000) * 0.15 + (profit - 3000000) * 0.20;
+    }
+
+    function getSmeCITBreakdown(profit) {
+      const rows = [];
+      if (profit <= 0) return rows;
+      const t1 = Math.min(profit, 300000);
+      rows.push({ label: '0 – 300k @ 0%', slice: t1, tax: 0 });
+      if (profit > 300000) {
+        const t2 = Math.min(profit, 3000000) - 300000;
+        rows.push({ label: '300k – 3M @ 15%', slice: t2, tax: t2 * 0.15 });
+      }
+      if (profit > 3000000) {
+        const t3 = profit - 3000000;
+        rows.push({ label: 'Over 3M @ 20%', slice: t3, tax: t3 * 0.20 });
+      }
+      return rows;
+    }
+
+    const IND_PROFILES = {
+      flat60:  { label: '60% flat',     note: 'Covers: Sec. 40(6) Medicine & Fine Arts (Royal Decree No. 11 s.6, as amended by Royal Decree No. 803 B.E. 2569), Sec. 40(7) Construction, Sec. 40(8) Trading & Eligible Business (Royal Decree No. 629 B.E. 2560)', calcDed: (r) => r * 0.60 },
+      flat40:  { label: '40% flat',     note: 'Covers: Sec. 40(8) Other Listed Business Categories (Royal Decree No. 629 B.E. 2560)', calcDed: (r) => r * 0.40 },
+      flat30:  { label: '30% flat',     note: 'Covers: Sec. 40(5) Buildings & Vehicles Rental, Sec. 40(6) Law, Accounting, Engineering & Architecture (Fine Arts moved to 60% from tax year 2568)', calcDed: (r) => r * 0.30 },
+      flat20:  { label: '20% flat',     note: 'Covers: Sec. 40(5) Agricultural Land Rental', calcDed: (r) => r * 0.20 },
+      flat15:  { label: '15% flat',     note: 'Covers: Sec. 40(5) Non-Agricultural Land Rental', calcDed: (r) => r * 0.15 },
+      flat10:  { label: '10% flat',     note: 'Covers: Sec. 40(5) Other Property Rental', calcDed: (r) => r * 0.10 },
+      cap100k: { label: '50% max 100k', note: 'Covers: Sec. 40(1)/(2) Salary, Consulting & Commissions; Sec. 40(3) Copyright, Goodwill & Royalties', calcDed: (r) => Math.min(r * 0.5, 100000) },
+      actual:  { label: 'actual',       note: 'Covers: Any Sec. 40(3) or 40(5)–40(8) income electing Actual Documented Expenses (matches slider)', calcDed: (r, e) => r * (e / 100) }
+    };
+
+    function calcIndCost(rev, expPct, allowances, indMode) {
+      const prof = IND_PROFILES[indMode] || IND_PROFILES.actual;
+      const ded = prof.calcDed(rev, expPct);
+      const taxable = Math.max(0, rev - ded - allowances);
+      const progTax = calcPIT(taxable);
+      // Sec. 48(2): 0.5% of gross Sec. 40(2)-(8) income; THB 1,000,000 threshold (verification log s.11).
+      // Not payable where the 0.5% amount is THB 5,000 or less (Royal Decree No. 480 B.E. 2552).
+      const minTax = (rev >= 1000000 && rev * 0.005 > 5000) ? rev * 0.005 : 0;
+      const tax = Math.max(progTax, minTax);
+      const tag = indMode === 'actual' ? `${expPct}% actual` : prof.label;
+      return { rev, ded, allowances, taxable, progTax, minTax, tax, tag, hitMin: minTax > progTax };
+    }
+
+    function evalSplitAtSalary(rev, expPct, preTaxProfit, avail, allowances, overhead, fixedDivMode, rawSalary, isCustom) {
+      const s = Math.max(0, Math.min(rawSalary, avail));
+      const salDed = Math.min(s * 0.5, 100000);
+      const corpProfit = Math.max(0, avail - s);
+      const cit = calcSmeCIT(corpProfit);
+      const dividend = Math.max(0, corpProfit - cit);
+      let total = 0;
+      let pitOnReturn = 0;
+      let divWht = 0;
+      let personalTaxable = 0;
+
+      if (fixedDivMode === 'credit') {
+        personalTaxable = Math.max(0, (s - salDed) + corpProfit - allowances);
+        pitOnReturn = calcPIT(personalTaxable);
+        total = pitOnReturn + overhead;
+      } else {
+        personalTaxable = Math.max(0, s - salDed - allowances);
+        pitOnReturn = calcPIT(personalTaxable);
+        divWht = dividend * 0.10;
+        total = pitOnReturn + cit + divWht + overhead;
+      }
+
+      const prefix = isCustom ? 'Custom Salary' : 'Optimal Salary';
+      return {
+        rev,
+        expAmt: rev * (expPct / 100),
+        expPct,
+        avail,
+        total,
+        preTaxProfit,
+        method: fixedDivMode === 'credit' ? `${prefix} + Sec. 47 bis Credit` : `${prefix} + 10% Final WHT`,
+        fixedDivMode,
+        salary: s,
+        salDed,
+        corpProfit,
+        cit,
+        dividend,
+        divWht,
+        personalTaxable,
+        divTaxLabel: fixedDivMode === 'credit'
+          ? `47 bis credit: THB ${fmtTHB.format(Math.round(cit))}`
+          : `10% WHT: THB ${fmtTHB.format(Math.round(divWht))}`,
+        pitOnReturn,
+        overhead,
+        detail: fixedDivMode === 'credit'
+          ? `Sal ${fmtShort(s)} · 47 bis credit ${fmtShort(cit)}`
+          : `Sal ${fmtShort(s)} · 10% final WHT`
+      };
+    }
+
+    function calcCorpSingle(rev, expPct, allowances, overhead, corpMode, fixedDivMode, customSalary) {
+      const expAmt = rev * (expPct / 100);
+      const preTaxProfit = rev - expAmt;
+      const avail = Math.max(0, preTaxProfit - overhead);
+
+      if (corpMode === 'retain') {
+        const cit = calcSmeCIT(avail);
+        return {
+          rev, expAmt, expPct, avail,
+          total: cit + overhead,
+          preTaxProfit,
+          method: 'Retain in Company',
+          fixedDivMode: 'retain',
+          salary: 0, salDed: 0,
+          corpProfit: avail,
+          cit,
+          dividend: 0, divWht: 0, personalTaxable: 0,
+          divTaxLabel: 'No dividend paid',
+          pitOnReturn: 0,
+          overhead,
+          detail: `Profit ${fmtShort(preTaxProfit)} · CIT ${fmtShort(cit)} (retained)`
+        };
+      }
+
+      if (corpMode === 'dividend') {
+        const cit = calcSmeCIT(avail);
+        const dividend = Math.max(0, avail - cit);
+        if (fixedDivMode === 'credit') {
+          const personalTaxable = Math.max(0, avail - allowances);
+          const pitGrossed = calcPIT(personalTaxable);
+          return {
+            rev, expAmt, expPct, avail,
+            total: pitGrossed + overhead,
+            preTaxProfit,
+            method: '100% Dividend · Sec. 47 bis Credit',
+            fixedDivMode: 'credit',
+            salary: 0, salDed: 0,
+            corpProfit: avail,
+            cit,
+            dividend, divWht: 0, personalTaxable,
+            divTaxLabel: `47 bis credit: THB ${fmtTHB.format(Math.round(cit))}`,
+            pitOnReturn: pitGrossed,
+            overhead,
+            detail: `47 bis credit ${fmtShort(cit)} · Net tax ${fmtShort(pitGrossed)}`
+          };
+        }
+        const divWht = dividend * 0.10;
+        return {
+          rev, expAmt, expPct, avail,
+          total: cit + divWht + overhead,
+          preTaxProfit,
+          method: '100% Dividend · 10% Final WHT',
+          fixedDivMode: 'wht10',
+          salary: 0, salDed: 0,
+          corpProfit: avail,
+          cit,
+          dividend, divWht, personalTaxable: 0,
+          divTaxLabel: `10% WHT: THB ${fmtTHB.format(Math.round(divWht))}`,
+          pitOnReturn: 0,
+          overhead,
+          detail: `Profit ${fmtShort(preTaxProfit)} · CIT+WHT ${fmtShort(cit + divWht)}`
+        };
+      }
+
+      if (customSalary !== null && customSalary !== undefined) {
+        return evalSplitAtSalary(rev, expPct, preTaxProfit, avail, allowances, overhead, fixedDivMode, customSalary, true);
+      }
+
+      let best = null;
+      const step = 10000;
+      for (let s = 0; s <= avail; s += step) {
+        const res = evalSplitAtSalary(rev, expPct, preTaxProfit, avail, allowances, overhead, fixedDivMode, s, false);
+        if (!best || res.total < best.total) {
+          best = res;
+        }
+      }
+      return best || evalSplitAtSalary(rev, expPct, preTaxProfit, avail, allowances, overhead, fixedDivMode, 0, false);
+    }
+
+    function calcCorpCost(rev, expPct, allowances, overhead, corpMode, divMode, customSalary) {
+      if (corpMode === 'retain' || divMode !== 'auto') {
+        return calcCorpSingle(rev, expPct, allowances, overhead, corpMode, divMode === 'auto' ? 'wht10' : divMode, customSalary);
+      }
+      const whtRes = calcCorpSingle(rev, expPct, allowances, overhead, corpMode, 'wht10', customSalary);
+      const credRes = calcCorpSingle(rev, expPct, allowances, overhead, corpMode, 'credit', customSalary);
+      if (credRes.total < whtRes.total) {
+        return {
+          ...credRes,
+          method: `Auto-Best → ${credRes.method}`,
+          detail: `Auto: 47 bis · ${corpMode === 'split' ? 'Sal ' + fmtShort(credRes.salary) : '100% Div'}`
+        };
+      }
+      return {
+        ...whtRes,
+        method: `Auto-Best → ${whtRes.method}`,
+        detail: `Auto: 10% WHT · ${corpMode === 'split' ? 'Sal ' + fmtShort(whtRes.salary) : '100% Div'}`
+      };
+    }
+
+    const fmtTHB = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+    function fmtNum(n) { return fmtTHB.format(Math.round(n)); }
+    function fmtShort(n) {
+      if (n >= 1000000) return `${(n / 1000000).toFixed(2).replace(/\.00$/, '')}M`;
+      if (n >= 1000) return `${Math.round(n / 1000)}k`;
+      return `${Math.round(n)}`;
+    }
+
+    function renderLedgers(ind, corp, allowances) {
+      const indRows = [];
+      indRows.push(`<tr><td>Annual Gross Revenue</td><td>${fmtNum(ind.rev)}</td></tr>`);
+      indRows.push(`<tr><td>Less: Sec. 40 Expense Deduction (${ind.tag})</td><td>−${fmtNum(ind.ded)}</td></tr>`);
+      indRows.push(`<tr><td>Less: Personal Allowances</td><td>−${fmtNum(ind.allowances)}</td></tr>`);
+      indRows.push(`<tr class="row-subtotal"><td>Net Taxable Income</td><td>${fmtNum(ind.taxable)}</td></tr>`);
+
+      const pitTiers = getPITBreakdown(ind.taxable);
+      if (pitTiers.length === 0) {
+        indRows.push(`<tr class="row-sub"><td>Exempt bracket (≤ 150k)</td><td>0</td></tr>`);
+      } else {
+        for (const t of pitTiers) {
+          indRows.push(`<tr class="row-sub"><td>${t.label} (${fmtNum(t.slice)})</td><td>${fmtNum(t.tax)}</td></tr>`);
+        }
+      }
+      indRows.push(`<tr class="row-subtotal"><td>Progressive PIT Subtotal</td><td>${fmtNum(ind.progTax)}</td></tr>`);
+      indRows.push(`<tr class="row-sub"><td>Sec. 48(2) 0.5% Min. Tax on Sec. 40(2)–(8) (${ind.hitMin ? 'Applies' : 'Below PIT'})</td><td>${fmtNum(ind.minTax)}</td></tr>`);
+      indRows.push(`<tr class="row-total"><td>Total Individual Annual Cost</td><td>THB ${fmtNum(ind.tax)}</td></tr>`);
+      document.getElementById('ledger-ind').innerHTML = indRows.join('');
+
+      const cRows = [];
+      cRows.push(`<tr><td>Annual Gross Revenue</td><td>${fmtNum(corp.rev)}</td></tr>`);
+      cRows.push(`<tr><td>Less: Actual Documented Expenses (${corp.expPct}%)</td><td>−${fmtNum(corp.expAmt)}</td></tr>`);
+      cRows.push(`<tr><td>Less: Accounting &amp; Audit Overhead</td><td>−${fmtNum(corp.overhead)}</td></tr>`);
+      cRows.push(`<tr class="row-subtotal"><td>Profit Available Before Salary</td><td>${fmtNum(corp.avail)}</td></tr>`);
+
+      if (corp.salary > 0) {
+        cRows.push(`<tr><td>Less: Director Salary (Deductible)</td><td>−${fmtNum(corp.salary)}</td></tr>`);
+      }
+      cRows.push(`<tr class="row-subtotal"><td>Corporate Taxable Profit</td><td>${fmtNum(corp.corpProfit)}</td></tr>`);
+
+      const citTiers = getSmeCITBreakdown(corp.corpProfit);
+      if (citTiers.length === 0) {
+        cRows.push(`<tr class="row-sub"><td>SME CIT (No taxable profit)</td><td>0</td></tr>`);
+      } else {
+        for (const t of citTiers) {
+          cRows.push(`<tr class="row-sub"><td>SME CIT ${t.label} (${fmtNum(t.slice)})</td><td>${fmtNum(t.tax)}</td></tr>`);
+        }
+      }
+      cRows.push(`<tr class="row-subtotal"><td>Corporate Income Tax (SME CIT)</td><td>${fmtNum(corp.cit)}</td></tr>`);
+
+      if (corp.fixedDivMode === 'retain') {
+        cRows.push(`<tr class="row-sub"><td>After-Tax Retained Earnings (No dividend)</td><td>${fmtNum(corp.corpProfit - corp.cit)}</td></tr>`);
+        cRows.push(`<tr><td>Plus: Accounting &amp; Audit Overhead</td><td>${fmtNum(corp.overhead)}</td></tr>`);
+      } else if (corp.fixedDivMode === 'credit') {
+        cRows.push(`<tr><td>Net Dividend Distributed (Profit − CIT)</td><td>${fmtNum(corp.dividend)}</td></tr>`);
+        cRows.push(`<tr class="row-sub"><td>Sec. 47 bis Gross-Up Credit (= CIT paid)</td><td>+${fmtNum(corp.cit)}</td></tr>`);
+        if (corp.salary > 0) {
+          cRows.push(`<tr class="row-sub"><td>Salary − Sec. 40(1) Ded. (${fmtNum(corp.salDed)})</td><td>${fmtNum(corp.salary - corp.salDed)}</td></tr>`);
+        }
+        cRows.push(`<tr class="row-sub"><td>Personal Taxable After Allowances (${fmtNum(allowances)})</td><td>${fmtNum(corp.personalTaxable)}</td></tr>`);
+        cRows.push(`<tr><td>PIT on Return (After Crediting CIT &amp; WHT)</td><td>${fmtNum(corp.pitOnReturn - corp.cit)}</td></tr>`);
+        cRows.push(`<tr class="row-subtotal"><td>Combined Tax (CIT + Net PIT)</td><td>${fmtNum(corp.pitOnReturn)}</td></tr>`);
+        cRows.push(`<tr><td>Plus: Accounting &amp; Audit Overhead</td><td>${fmtNum(corp.overhead)}</td></tr>`);
+      } else {
+        if (corp.salary > 0) {
+          cRows.push(`<tr><td>Director Salary PIT (Taxable: ${fmtNum(corp.personalTaxable)})</td><td>${fmtNum(corp.pitOnReturn)}</td></tr>`);
+        }
+        cRows.push(`<tr><td>10% Final WHT on Dividend (${fmtNum(corp.dividend)})</td><td>${fmtNum(corp.divWht)}</td></tr>`);
+        cRows.push(`<tr><td>Plus: Accounting &amp; Audit Overhead</td><td>${fmtNum(corp.overhead)}</td></tr>`);
+      }
+
+      cRows.push(`<tr class="row-total"><td>Total SME Company Annual Cost</td><td>THB ${fmtNum(corp.total)}</td></tr>`);
+      document.getElementById('ledger-corp').innerHTML = cRows.join('');
+    }
+
+    let indMode = 'actual'; // neutral default: same documented-expense ratio on both sides
+    let corpMode = 'split';
+    let divMode = 'auto';
+    let salMode = 'auto';
+    let lastRecSalary = 1220000;
+
+    const revEl = document.getElementById('in-rev');
+    const expEl = document.getElementById('in-exp');
+    const allowEl = document.getElementById('in-allow');
+    const overheadEl = document.getElementById('in-overhead');
+    const customSalEl = document.getElementById('in-custom-sal');
+    const toggleBtn = document.getElementById('btn-toggle-ledger');
+    const ledgerBody = document.getElementById('ledger-body');
+
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!expanded));
+      ledgerBody.classList.toggle('is-hidden', expanded);
+      document.getElementById('btn-toggle-text').textContent = expanded
+        ? 'Show Detailed Calculation'
+        : 'Hide Detailed Calculation';
+    });
+
+    function setActive(selector, attr, val) {
+      document.querySelectorAll(selector).forEach(b => {
+        b.classList.toggle('is-active', b.dataset[attr] === val);
+      });
+    }
+
+    document.querySelectorAll('[data-ind]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        indMode = btn.dataset.ind;
+        setActive('[data-ind]', 'ind', indMode);
+        update();
+      });
+    });
+
+    document.querySelectorAll('[data-corp]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        corpMode = btn.dataset.corp;
+        setActive('[data-corp]', 'corp', corpMode);
+        update();
+      });
+    });
+
+    document.querySelectorAll('[data-div]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        divMode = btn.dataset.div;
+        setActive('[data-div]', 'div', divMode);
+        update();
+      });
+    });
+
+    document.querySelectorAll('[data-salmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        salMode = btn.dataset.salmode;
+        setActive('[data-salmode]', 'salmode', salMode);
+        if (salMode === 'custom' && (!customSalEl.value || parseFloat(customSalEl.value) === 0)) {
+          customSalEl.value = Math.round(lastRecSalary);
+        }
+        update();
+      });
+    });
+
+    document.getElementById('btn-apply-rec').addEventListener('click', () => {
+      customSalEl.value = Math.round(lastRecSalary);
+      update();
+    });
+
+    customSalEl.addEventListener('input', update);
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      indMode = 'actual';
+      corpMode = 'split';
+      divMode = 'auto';
+      salMode = 'auto';
+      setActive('[data-ind]', 'ind', indMode);
+      setActive('[data-corp]', 'corp', corpMode);
+      setActive('[data-div]', 'div', divMode);
+      setActive('[data-salmode]', 'salmode', salMode);
+      revEl.value = 3000000;
+      expEl.value = 35;
+      allowEl.value = 120000;
+      overheadEl.value = 48000;
+      customSalEl.value = 1220000;
+      update();
+    });
+
+    function getActiveCustomSalary() {
+      if (corpMode !== 'split' || salMode !== 'custom') return null;
+      const v = parseFloat(customSalEl.value);
+      return isNaN(v) || v < 0 ? 0 : v;
+    }
+
+    function renderChart(revNow, expPct, allowances, overhead, customSalary) {
+      const svg = document.getElementById('curve-svg');
+      const W = 680, H = 245;
+      const padL = 66, padR = 22, padT = 16, padB = 42;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const minX = 500000, maxX = 10000000;
+
+      const ptsInd = [];
+      const ptsCorp = [];
+      let maxY = 0;
+      let breakEvenX = null;
+      let prevDiff = null;
+
+      for (let x = minX; x <= maxX; x += 250000) {
+        const yInd = calcIndCost(x, expPct, allowances, indMode).tax;
+        const yCorp = calcCorpCost(x, expPct, allowances, overhead, corpMode, divMode, customSalary).total;
+        ptsInd.push([x, yInd]);
+        ptsCorp.push([x, yCorp]);
+        if (yInd > maxY) maxY = yInd;
+        if (yCorp > maxY) maxY = yCorp;
+
+        const diff = yInd - yCorp;
+        if (breakEvenX === null && prevDiff !== null && prevDiff <= 0 && diff > 0) {
+          const frac = (0 - prevDiff) / (diff - prevDiff);
+          breakEvenX = (x - 250000) + frac * 250000;
+        }
+        prevDiff = diff;
+      }
+
+      const niceMaxY = Math.ceil(maxY / 250000) * 250000 || 250000;
+      const sx = x => padL + ((x - minX) / (maxX - minX)) * plotW;
+      const sy = y => padT + plotH - (y / niceMaxY) * plotH;
+      const pathOf = pts => pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${sx(p[0]).toFixed(1)} ${sy(p[1]).toFixed(1)}`).join(' ');
+
+      let html = '';
+      const ySteps = 4;
+      for (let i = 0; i <= ySteps; i++) {
+        const val = (niceMaxY / ySteps) * i;
+        const yy = sy(val).toFixed(1);
+        html += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>`;
+        html += `<text x="${padL - 9}" y="${yy}" text-anchor="end" dominant-baseline="central" font-size="11.5" fill="#64748b">${fmtShort(val)}</text>`;
+      }
+
+      const xTicks = [1000000, 2000000, 4000000, 6000000, 8000000, 10000000];
+      for (const xt of xTicks) {
+        const xx = sx(xt).toFixed(1);
+        html += `<text x="${xx}" y="${padT + plotH + 16}" text-anchor="middle" font-size="11.5" fill="#64748b">${(xt / 1000000).toFixed(0)}M</text>`;
+      }
+      html += `<text x="${padL + plotW / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" fill="#475569" font-weight="500">Annual Gross Revenue (THB)</text>`;
+
+      html += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" fill="none" stroke="#94a3b8" stroke-width="1.2"/>`;
+      html += `<line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" fill="none" stroke="#94a3b8" stroke-width="1.2"/>`;
+
+      if (breakEvenX !== null) {
+        const bx = sx(breakEvenX).toFixed(1);
+        html += `<line x1="${bx}" y1="${padT}" x2="${bx}" y2="${padT + plotH}" fill="none" stroke="#047857" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+      }
+
+      html += `<path d="${pathOf(ptsInd)}" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round"/>`;
+      html += `<path d="${pathOf(ptsCorp)}" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/>`;
+
+      const curX = sx(revNow);
+      const curIndY = sy(calcIndCost(revNow, expPct, allowances, indMode).tax);
+      const curCorpY = sy(calcCorpCost(revNow, expPct, allowances, overhead, corpMode, divMode, customSalary).total);
+
+      html += `<line x1="${curX.toFixed(1)}" y1="${padT}" x2="${curX.toFixed(1)}" y2="${padT + plotH}" fill="none" stroke="#64748b" stroke-width="1" stroke-opacity="0.4"/>`;
+      html += `<circle cx="${curX.toFixed(1)}" cy="${curIndY.toFixed(1)}" r="4.8" fill="#b45309" stroke="#ffffff" stroke-width="1.5"/>`;
+      html += `<circle cx="${curX.toFixed(1)}" cy="${curCorpY.toFixed(1)}" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>`;
+
+      svg.innerHTML = html;
+
+      const beEl = document.getElementById('out-breakeven');
+      const startDiff = calcIndCost(minX, expPct, allowances, indMode).tax - calcCorpCost(minX, expPct, allowances, overhead, corpMode, divMode, customSalary).total;
+      const endDiff = calcIndCost(maxX, expPct, allowances, indMode).tax - calcCorpCost(maxX, expPct, allowances, overhead, corpMode, divMode, customSalary).total;
+      if (breakEvenX !== null) {
+        beEl.textContent = `Modelled break-even in this scenario: ~THB ${(breakEvenX / 1000000).toFixed(1)}M revenue`;
+      } else if (startDiff > 0 && endDiff > 0) {
+        beEl.textContent = 'In this scenario the company model is lower across THB 0.5M–10M';
+      } else {
+        beEl.textContent = 'In this scenario the individual model is lower up to THB 10M';
+      }
+    }
+
+    function update() {
+      const rev = parseFloat(revEl.value);
+      const expPct = parseFloat(expEl.value);
+      const allowances = parseFloat(allowEl.value);
+      const overhead = parseFloat(overheadEl.value);
+
+      document.getElementById('val-rev').textContent = `${(rev / 1000000).toFixed(1)}M`;
+      document.getElementById('val-exp').textContent = `${expPct}%`;
+      document.getElementById('val-allow').textContent = `${Math.round(allowances / 1000)}k`;
+      document.getElementById('val-overhead').textContent = `${Math.round(overhead / 1000)}k`;
+
+      const prof = IND_PROFILES[indMode] || IND_PROFILES.actual;
+      const noteEl = document.getElementById('ind-rule-note');
+      noteEl.textContent = prof.note;
+      if (indMode !== 'actual' && rev > 0) {
+        const indPct = Math.round((prof.calcDed(rev, expPct) / rev) * 100);
+        if (indPct !== Math.round(expPct)) {
+          const warn = document.createElement('span');
+          warn.className = 'tl-mismatch';
+          warn.textContent = `Not like-for-like: the individual side deducts ${indPct}% (${prof.label}) while the company side deducts ${expPct}% documented expenses. Use the flat rate only if your income type qualifies for it.`;
+          noteEl.appendChild(warn);
+        }
+      }
+
+      const salaryBar = document.getElementById('salary-bar');
+      const customWrap = document.getElementById('custom-sal-wrap');
+      salaryBar.style.display = corpMode === 'split' ? 'flex' : 'none';
+      customWrap.classList.toggle('is-hidden', salMode !== 'custom');
+
+      const optCorp = calcCorpCost(rev, expPct, allowances, overhead, 'split', divMode, null);
+      lastRecSalary = optCorp.salary;
+
+      const customSalary = getActiveCustomSalary();
+      const ind = calcIndCost(rev, expPct, allowances, indMode);
+      const corp = calcCorpCost(rev, expPct, allowances, overhead, corpMode, divMode, customSalary);
+      const savings = ind.tax - corp.total;
+
+      document.getElementById('out-ind').textContent = `THB ${fmtNum(ind.tax)}`;
+      document.getElementById('out-ind-sub').textContent = ind.hitMin
+        ? `0.5% min tax applies (${ind.tag})`
+        : `Taxable: ${fmtShort(ind.taxable)} (${ind.tag})`;
+
+      document.getElementById('out-corp').textContent = `THB ${fmtNum(corp.total)}`;
+      document.getElementById('out-corp-sub').textContent = corp.detail;
+
+      document.getElementById('rec-sal-val').textContent = `THB ${fmtNum(optCorp.salary)} / yr`;
+      document.getElementById('rec-sal-mo').textContent = `THB ${fmtNum(optCorp.salary / 12)} / mo`;
+      const gapPill = document.getElementById('rec-gap-pill');
+      const taxGap = Math.round(corp.total - optCorp.total);
+      if (salMode === 'auto' || taxGap <= 50) {
+        gapPill.textContent = 'At optimal';
+        gapPill.className = 'rec-gap is-ok';
+      } else {
+        gapPill.textContent = `+THB ${fmtNum(taxGap)} / yr vs. optimal`;
+        gapPill.className = 'rec-gap is-warn';
+      }
+
+      document.getElementById('bd-method-badge').textContent = corp.method;
+      document.getElementById('bd-sal-yr').textContent = `THB ${fmtNum(corp.salary)} / yr`;
+      document.getElementById('bd-sal-mo').textContent = `THB ${fmtNum(corp.salary / 12)} / mo`;
+      document.getElementById('bd-corp-prof').textContent = `THB ${fmtNum(corp.corpProfit)}`;
+      document.getElementById('bd-cit').textContent = `SME CIT: THB ${fmtNum(corp.cit)}`;
+      document.getElementById('bd-div-amt').textContent = `THB ${fmtNum(corp.dividend)}`;
+      document.getElementById('bd-div-tax').textContent = corp.divTaxLabel;
+      const isCreditMode = corp.method.includes('47 bis');
+      document.getElementById('bd-pit-sal').textContent = isCreditMode
+        ? `Combined Tax: THB ${fmtNum(corp.pitOnReturn)}`
+        : `Salary PIT: THB ${fmtNum(corp.pitOnReturn)}`;
+      document.getElementById('bd-overhead').textContent = `Overhead: THB ${fmtNum(corp.overhead)}`;
+
+      const diffEl = document.getElementById('out-diff');
+      const labelEl = document.getElementById('out-diff-label');
+      const verdictEl = document.getElementById('out-verdict');
+      const cardDiff = document.getElementById('card-diff');
+
+      // Neutral presentation: same colour either way; wording limited to "in this scenario".
+      diffEl.style.color = 'var(--ink)';
+      cardDiff.style.background = 'var(--card)';
+      labelEl.textContent = 'Difference in this scenario / Yr';
+      if (savings > 0) {
+        diffEl.textContent = `THB ${fmtNum(savings)}`;
+        verdictEl.textContent = 'In this scenario, the company model shows lower modelled tax + overhead';
+      } else if (savings < 0) {
+        diffEl.textContent = `THB ${fmtNum(Math.abs(savings))}`;
+        verdictEl.textContent = 'In this scenario, the individual model shows lower modelled tax';
+      } else {
+        diffEl.textContent = 'THB 0';
+        verdictEl.textContent = 'In this scenario, both models are equal';
+      }
+
+      renderLedgers(ind, corp, allowances);
+      renderChart(rev, expPct, allowances, overhead, customSalary);
+    }
+
+    revEl.addEventListener('input', update);
+    expEl.addEventListener('input', update);
+    allowEl.addEventListener('input', update);
+    overheadEl.addEventListener('input', update);
+    update();
+  </script>
+</body>
+</html>
