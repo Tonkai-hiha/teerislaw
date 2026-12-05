@@ -1,19 +1,7 @@
 <!DOCTYPE html>
-<!-- RELEASE R1.1 (proposal, ops\web\R1.1): R1 plus a link to the interim privacy notice (./bot-privacy.html). Upload only together with bot-privacy.html, after QA and the release condition in R1.1-diff.md. -->
-<html lang="th">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TEERISLAW | อุทธรณ์การประเมิน ดำเนินคดีภาษีอากร และที่ปรึกษากฎหมายภาษี</title>
-  <meta name="description" content="ทนายความ เน้นงานด้านข้อพิพาทภาษีอากร ตั้งแต่การชี้แจงหมายเรียก การอุทธรณ์การประเมิน จนถึงคดีในศาลภาษีอากรกลาง เคยปฏิบัติงานในกรมสรรพากร ไม่มีบริการรับทำบัญชี">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <!-- G4: canonical, og:url and JSON-LD "url" omitted until teerislaw.com serves the site (runbook §G; website-fixes.md W4). -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="TeerisLaw | ทนายความ ธีริศ ฉัตรศิริ">
-  <meta property="og:description" content="ทนายความ เน้นงานด้านข้อพิพาทภาษีอากร ตั้งแต่การชี้แจงหมายเรียก การอุทธรณ์การประเมิน จนถึงคดีในศาลภาษีอากรกลาง เคยปฏิบัติงานในกรมสรรพากร">
-  <meta property="og:locale" content="th_TH">
-  <meta property="og:locale:alternate" content="en_US">
-  <script type="application/ld+json">
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEERISLAW | อุทธรณ์การประเมิน ดำเนินคดีภาษีอากร และที่ปรึกษากฎหมายภาษี</title><meta name="description" content="ทนายความ ธีริศ ฉัตรศิริ ดูแลเรื่องภาษีอากร ตั้งแต่การชี้แจงหมายเรียก การอุทธรณ์การประเมิน จนถึงคดีในศาลภาษีอากรกลาง">
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LegalService",
@@ -48,1006 +36,130 @@
     "sameAs": ["https://line.me/R/ti/p/@625vbgya"]
   }
   </script>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --sand: #FAF6F0;
-      --linen: #F3ECE2;
-      --ivory: #FFFDF9;
-      --terracotta: #C85A3A;
-      --amber: #D98A3C;
-      --espresso: #231A16;
-      --dusk-deep: #1C1512;
-      --driftwood: #6E5E53;
-      --hairline: #E4D7C5;
-    }
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--sand);
-      color: var(--espresso);
-    }
-    body {
-      font-family: 'Inter', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--sand);
-      color: var(--espresso);
-      line-height: 1.75;
-    }
-    html[lang="en"] body {
-      line-height: 1.65;
-    }
-    .font-serif-editorial {
-      font-family: 'Cormorant Garamond', 'Noto Serif Thai', Georgia, serif;
-    }
-    html[lang="th"] .font-serif-editorial {
-      font-family: 'Noto Serif Thai', 'Cormorant Garamond', Georgia, serif;
-      line-height: 1.38;
-    }
-    .font-mono-code {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-variant-numeric: tabular-nums;
-    }
-    .sunset-rule {
-      background: linear-gradient(90deg, #D98A3C 0%, #C85A3A 60%, #E8B986 100%);
-    }
-    .hero-wash {
-      background: radial-gradient(52% 62% at 88% 12%, rgba(217, 138, 60, 0.14) 0%, rgba(200, 90, 58, 0.04) 48%, rgba(250, 246, 240, 0) 76%);
-    }
-    .nav-blur {
-      background: rgba(250, 246, 240, 0.90);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .nav-link {
-      position: relative;
-      padding-bottom: 3px;
-    }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 1.5px;
-      background-color: var(--terracotta);
-      transition: width 0.22s ease;
-    }
-    .nav-link:hover::after,
-    .nav-link.is-active::after {
-      width: 100%;
-    }
-    .nav-link.is-active {
-      color: var(--espresso);
-    }
-    .practice-row {
-      position: relative;
-      transition: padding-left 0.22s ease, background-color 0.22s ease;
-    }
-    .practice-row::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 1.25rem;
-      bottom: 1.25rem;
-      width: 2px;
-      background-color: var(--terracotta);
-      opacity: 0;
-      transition: opacity 0.22s ease;
-    }
-    .practice-row:hover {
-      padding-left: 1rem;
-    }
-    .practice-row:hover::before {
-      opacity: 1;
-    }
-    .tool-card {
-      background-color: var(--ivory);
-      border: 1px solid var(--hairline);
-      transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-    .tool-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--terracotta);
-    }
-    .article-row {
-      transition: background-color 0.2s ease, padding-left 0.2s ease;
-    }
-    .article-row:hover {
-      background-color: var(--ivory);
-      padding-left: 0.75rem;
-    }
-  </style>
-</head>
-<body class="antialiased selection:bg-[#D98A3C]/20 selection:text-[#231A16]">
-
-  <!-- Persistent Minimalist Header (72px) -->
-  <header class="sticky top-0 z-40 nav-blur border-b border-[#E4D7C5]">
-    <div class="max-w-[1120px] mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-4">
-      <button type="button" id="brand-home-btn" class="flex items-center gap-3 text-left group shrink-0">
-        <span class="w-9 h-9 rounded-full bg-[#231A16] border border-[#D98A3C]/70 text-[#FAF6F0] flex items-center justify-center font-serif-editorial font-semibold text-sm tracking-wider group-hover:bg-[#C85A3A] group-hover:border-[#C85A3A] transition-colors">
-          TL
-        </span>
-        <span class="font-semibold text-[#231A16] text-sm tracking-[0.14em]">TEERISLAW</span>
-      </button>
-
-      <!-- Desktop 5-Item Navigation -->
-      <nav class="hidden md:flex items-center gap-7 text-xs font-medium tracking-wide text-[#6E5E53]" aria-label="Primary navigation">
-        <button type="button" data-nav="practice" class="nav-link hover:text-[#231A16] transition-colors" data-i18n="nav_practice">ขอบเขตงาน</button>
-        <button type="button" data-nav="tools" class="nav-link hover:text-[#231A16] transition-colors" data-i18n="nav_tools">เครื่องมือ</button>
-        <button type="button" data-nav="articles" class="nav-link hover:text-[#231A16] transition-colors" data-i18n="nav_articles">บทความ</button>
-        <button type="button" data-nav="about" class="nav-link hover:text-[#231A16] transition-colors" data-i18n="nav_about">เกี่ยวกับเรา</button>
-        <button type="button" data-nav="contact" class="px-3.5 py-1.5 rounded-full border border-[#D9C7B2] text-[#231A16] hover:border-[#C85A3A] hover:text-[#C85A3A] transition-colors" data-i18n="nav_contact">ติดต่อ</button>
-      </nav>
-
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="inline-flex rounded-full border border-[#E4D7C5] bg-[#FFFDF9] p-0.5 text-[11px] font-medium" role="group" aria-label="Language switch">
-          <button id="btn-lang-th" type="button" class="px-2.5 py-1 rounded-full transition-colors bg-[#231A16] text-[#FAF6F0]">ไทย</button>
-          <button id="btn-lang-en" type="button" class="px-2.5 py-1 rounded-full transition-colors text-[#6E5E53] hover:text-[#231A16]">EN</button>
-        </div>
-        <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#E4D7C5] bg-[#FFFDF9] text-[#231A16]" aria-label="Toggle menu" aria-expanded="false">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-[#E4D7C5] bg-[#FAF6F0] px-6 py-4 space-y-2 text-sm font-medium text-[#231A16]">
-      <button type="button" data-nav="practice" class="mobile-nav-btn block w-full text-left py-2 border-b border-[#E4D7C5]/60" data-i18n="nav_practice">ขอบเขตงาน</button>
-      <button type="button" data-nav="tools" class="mobile-nav-btn block w-full text-left py-2 border-b border-[#E4D7C5]/60" data-i18n="nav_tools">เครื่องมือ</button>
-      <button type="button" data-nav="articles" class="mobile-nav-btn block w-full text-left py-2 border-b border-[#E4D7C5]/60" data-i18n="nav_articles">บทความ</button>
-      <button type="button" data-nav="about" class="mobile-nav-btn block w-full text-left py-2 border-b border-[#E4D7C5]/60" data-i18n="nav_about">เกี่ยวกับเรา</button>
-      <button type="button" data-nav="contact" class="mobile-nav-btn block w-full text-left py-2 text-[#C85A3A] font-semibold" data-i18n="nav_contact">ติดต่อ</button>
-    </div>
-  </header>
-
-  <!-- ======================================================================= -->
-  <!-- VIEW 1: HOME (Ultra-Clean 4-Section Architectural Layout)               -->
-  <!-- ======================================================================= -->
-  <main id="view-home" class="page-view" data-view="home">
-
-    <!-- Section 1: Architectural Sunset Hero (Zero Contact Buttons) -->
-    <section class="relative overflow-hidden hero-wash border-b border-[#E4D7C5]">
-      <!-- Subtle Abstract Geometric Horizon Sun-Arc Watermark (Pure SVG, 12% opacity) -->
-      <svg class="pointer-events-none absolute -top-16 -right-24 w-[440px] h-[440px] text-[#D98A3C] opacity-[0.14]" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-        <circle cx="240" cy="180" r="145" stroke="currentColor" stroke-width="1"/>
-        <circle cx="240" cy="180" r="102" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 5"/>
-        <line x1="20" y1="245" x2="390" y2="245" stroke="#C85A3A" stroke-width="1"/>
-      </svg>
-
-      <div class="max-w-[1120px] mx-auto px-5 sm:px-8 py-20 sm:py-28 lg:py-32 relative">
-        <div class="grid lg:grid-cols-12 gap-8 items-end">
-          <div class="lg:col-span-10 space-y-7">
-            <div class="flex items-center gap-3 text-[11px] font-mono-code uppercase tracking-[0.18em] text-[#C85A3A]">
-              <span>BANGKOK · THAILAND</span>
-              <span class="w-8 h-px bg-[#D98A3C]"></span>
-              <span>LICENSE NO. 2401/2569</span>
-            </div>
-
-            <h1 class="font-serif-editorial text-4xl sm:text-5xl lg:text-[3.05rem] font-semibold text-[#231A16] tracking-[-0.015em]" data-i18n="hero_title">
-              อุทธรณ์การประเมิน <span class="whitespace-nowrap">ดำเนินคดีภาษีอากร</span><br>และที่ปรึกษากฎหมายภาษี
-            </h1>
-
-            <!-- Single Factual Credential Line (5-second institutional trust) -->
-            <p class="text-sm sm:text-base text-[#6E5E53] max-w-2xl" data-i18n="hero_cred">
-              ธีริศ ฉัตรศิริ — ทนายความ (ใบอนุญาตเลขที่ 2401/2569) · เคยปฏิบัติงานในกรมสรรพากร และเคยเป็นเจ้าหน้าที่กำกับดูแลการปฏิบัติตามกฎเกณฑ์ (AML/FATCA/CRS)
-            </p>
-
-            <!-- Quiet Architectural Scroll Wayfinding (Zero Sales CTAs) -->
-            <div class="pt-3 flex flex-wrap items-center gap-7 text-xs font-medium tracking-wide">
-              <button type="button" data-nav="practice" class="inline-flex items-center gap-2 text-[#231A16] pb-1 border-b border-[#231A16] hover:text-[#C85A3A] hover:border-[#C85A3A] transition-colors" data-i18n="hero_scroll">
-                ขอบเขตการให้บริการ ↓
-              </button>
-              <button type="button" data-nav="about" class="inline-flex items-center gap-1.5 text-[#6E5E53] hover:text-[#231A16] transition-colors" data-i18n="hero_about_link">
-                เกี่ยวกับเราและขั้นตอนการทำงาน →
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Practice Scope (12-Col Swiss Grid · ONLY 3 Crisp Items) -->
-    <section id="practice" class="max-w-[1120px] mx-auto px-5 sm:px-8 py-20 sm:py-24 scroll-mt-20">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12">
-        <div class="lg:col-span-4 space-y-2 lg:sticky lg:top-28 lg:self-start">
-          <div class="text-[11px] font-mono-code uppercase tracking-[0.18em] text-[#C85A3A]" data-i18n="prac_eyebrow">PRACTICE SCOPE</div>
-          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#231A16]" data-i18n="prac_title">ขอบเขตงาน</h2>
-          <p class="text-xs text-[#6E5E53] pt-1 max-w-xs" data-i18n="prac_note">ทนายความ เน้นงานด้านข้อพิพาทภาษีอากร ตั้งแต่การชี้แจงหมายเรียก การอุทธรณ์การประเมิน จนถึงคดีในศาลภาษีอากรกลาง เคยปฏิบัติงานในกรมสรรพากร · ไม่มีบริการรับทำบัญชี</p>
-        </div>
-
-        <div class="lg:col-span-8 divide-y divide-[#E4D7C5] border-y border-[#E4D7C5]">
-          <!-- Pillar 1 -->
-          <div class="practice-row py-7 sm:py-8">
-            <div class="flex items-baseline gap-5">
-              <span class="font-serif-editorial text-2xl sm:text-3xl text-[#D98A3C] font-medium shrink-0">01</span>
-              <div class="space-y-1.5">
-                <h3 class="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#231A16]" data-i18n="p1_title">อุทธรณ์การประเมินและดำเนินคดีภาษีอากร</h3>
-                <p class="text-sm text-[#6E5E53]" data-i18n="p1_sub">อุทธรณ์การประเมินภาษีอากร อุทธรณ์คำสั่งไม่คืนเงินภาษีอากร ดำเนินคดีภาษีอากร</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Pillar 2 -->
-          <div class="practice-row py-7 sm:py-8">
-            <div class="flex items-baseline gap-5">
-              <span class="font-serif-editorial text-2xl sm:text-3xl text-[#D98A3C] font-medium shrink-0">02</span>
-              <div class="space-y-1.5">
-                <h3 class="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#231A16]" data-i18n="p2_title">ที่ปรึกษากฎหมายภาษีอากร</h3>
-                <p class="text-sm text-[#6E5E53]" data-i18n="p2_sub">ชี้แจงหมายเรียกสรรพากร วิเคราะห์โครงสร้างภาษี ให้คำปรึกษากฎหมายภาษีอากร ภาษีข้ามแดน เงินได้จากต่างประเทศ และอนุสัญญาภาษีซ้อน</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Pillar 3 -->
-          <div class="practice-row py-7 sm:py-8">
-            <div class="flex items-baseline gap-5">
-              <span class="font-serif-editorial text-2xl sm:text-3xl text-[#D98A3C] font-medium shrink-0">03</span>
-              <div class="space-y-1.5">
-                <h3 class="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#231A16]" data-i18n="p3_title">คดีแพ่ง คดีพาณิชย์ และคดีปกครอง ที่เกี่ยวกับธุรกิจ SME</h3>
-                <p class="text-sm text-[#6E5E53]" data-i18n="p3_sub">รับเป็นรายกรณีในกรุงเทพฯ และปริมณฑล ภายหลังตรวจสอบข้อเท็จจริงและความขัดแย้งทางผลประโยชน์ ไม่รับคดีอาญาเป็นเรื่องแยกต่างหาก ประเด็นทางอาญาจะพิจารณาเฉพาะที่เกิดขึ้นในเรื่องภาษีอากรที่เรารับดำเนินการ</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3: Tools (Sunlit Linen Surface · Scalable Grid for Live Tools) -->
-    <section id="tools" class="bg-[#F3ECE2] border-y border-[#E4D7C5] py-20 sm:py-24 scroll-mt-20">
-      <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12">
-          <div class="lg:col-span-4 space-y-2">
-            <div class="text-[11px] font-mono-code uppercase tracking-[0.18em] text-[#C85A3A]" data-i18n="tools_eyebrow">TOOLS</div>
-            <h2 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#231A16]" data-i18n="tools_title">เครื่องมืออ้างอิงเบื้องต้น</h2>
-            <p class="text-xs text-[#6E5E53] pt-1 max-w-xs" data-i18n="tools_sub">จัดทำขึ้นเพื่อการศึกษาและตรวจสอบหลักเกณฑ์กฎหมายเบื้องต้นเท่านั้น มิใช่คำปรึกษาเฉพาะกรณี</p>
-          </div>
-
-          <div class="lg:col-span-8 grid sm:grid-cols-2 gap-5">
-            <!-- Live Tool 1 -->
-            <article class="tool-card rounded-xl p-6 flex flex-col justify-between gap-6">
-              <div class="space-y-2.5">
-                <div class="text-[11px] font-mono-code tracking-wider text-[#C85A3A]">TAX STRUCTURE · EN</div>
-                <h3 class="font-serif-editorial text-xl font-semibold text-[#231A16]" data-i18n="tool1_title">เปรียบเทียบภาษีบุคคลธรรมดา vs. บริษัท SME</h3>
-                <p class="text-xs text-[#6E5E53]" data-i18n="tool1_desc">ประเมินจุดคุ้มทุนระหว่างโครงสร้างบุคคลธรรมดากับนิติบุคคล SME ตามประมวลรัษฎากร</p>
-              </div>
-              <button type="button" data-tool-file="thailand_tax_structure_comparator_individual_vs_sme_limited_company.html" class="launch-tool-btn self-start inline-flex items-center gap-1.5 text-xs font-semibold text-[#231A16] hover:text-[#C85A3A] transition-colors" data-i18n="btn_launch_tool">
-                เปิดเครื่องมือ ↗
-              </button>
-            </article>
-
-            <!-- Live Tool 2 -->
-            <article class="tool-card rounded-xl p-6 flex flex-col justify-between gap-6">
-              <div class="space-y-2.5">
-                <div class="text-[11px] font-mono-code tracking-wider text-[#C85A3A]">ภ.ง.ด.54 · ภ.พ.36 · TH / EN</div>
-                <h3 class="font-serif-editorial text-xl font-semibold text-[#231A16]" data-i18n="tool2_title">คัดกรองภาษีจ่ายต่างประเทศ (ภ.ง.ด.54 &amp; ภ.พ.36)</h3>
-                <p class="text-xs text-[#6E5E53]" data-i18n="tool2_desc">คัดกรองภาระภาษีหัก ณ ที่จ่ายและ VAT ข้ามแดนเมื่อจ่ายค่าซอฟต์แวร์หรือบริการต่างประเทศ</p>
-              </div>
-              <button type="button" data-tool-file="thailand_cross_border_wht_vat_classifier.html" class="launch-tool-btn self-start inline-flex items-center gap-1.5 text-xs font-semibold text-[#231A16] hover:text-[#C85A3A] transition-colors" data-i18n="btn_launch_tool">
-                เปิดเครื่องมือ ↗
-              </button>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: CONTACT SECTION (Deep Espresso Dusk) -->
-    <section id="contact" class="bg-[#231A16] text-[#FAF6F0] scroll-mt-16">
-      <div class="h-0.5 w-full sunset-rule"></div>
-      <div class="max-w-[1120px] mx-auto px-5 sm:px-8 py-20 sm:py-24">
-        <div class="grid lg:grid-cols-12 gap-12">
-
-          <!-- Left Column: Standing, Hours & Intake Protocol -->
-          <div class="lg:col-span-5 space-y-5">
-            <div class="text-[11px] font-mono-code uppercase tracking-[0.18em] text-[#D98A3C]" data-i18n="ct_eyebrow">CONTACT</div>
-            <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#FAF6F0]" data-i18n="ct_title">ติดต่อนัดหมายปรึกษา</h2>
-            <p class="text-sm text-[#C7B9AE] leading-relaxed" data-i18n="ct_protocol">
-              วันจันทร์–ศุกร์ 09:00–17:00 น. (เวลากรุงเทพฯ) ติดต่อได้ทางโทรศัพท์ LINE OA หรืออีเมล กรุณายังไม่ส่งเอกสารจนกว่าจะตรวจสอบความขัดแย้งทางผลประโยชน์แล้วเสร็จ
-            </p>
-          </div>
-
-          <!-- Right Column: Unified Hairline Contact Ledger -->
-          <div class="lg:col-span-7 divide-y divide-[#FAF6F0]/15 border-y border-[#FAF6F0]/15">
-            <!-- Row 1: Telephone & LINE OA -->
-            <div class="py-5 grid sm:grid-cols-2 gap-5">
-              <div>
-                <div class="text-[11px] font-mono-code uppercase tracking-wider text-[#D98A3C]" data-i18n="ct_phone_k">TELEPHONE · โทรศัพท์</div>
-                <div class="flex items-center gap-3 mt-1">
-                  <a href="tel:+66917797410" class="font-mono-code text-base text-[#FAF6F0] hover:text-[#D98A3C] transition-colors">091-779-7410</a>
-                  <button type="button" class="copy-btn text-[11px] text-[#A59487] hover:text-white underline" data-copy="091-779-7410" data-i18n="btn_copy">คัดลอก</button>
-                </div>
-              </div>
-              <div>
-                <div class="text-[11px] font-mono-code uppercase tracking-wider text-[#D98A3C]" data-i18n="ct_r1_k">LINE OFFICIAL ACCOUNT</div>
-                <div class="flex items-center gap-3 mt-1">
-                  <a href="https://line.me/R/ti/p/@625vbgya" target="_blank" rel="noopener" class="font-mono-code text-base text-[#FAF6F0] hover:text-[#D98A3C] transition-colors">@625vbgya ↗</a>
-                  <button type="button" class="copy-btn text-[11px] text-[#A59487] hover:text-white underline" data-copy="@625vbgya" data-i18n="btn_copy">คัดลอก</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Row 2: Email -->
-            <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="text-[11px] font-mono-code uppercase tracking-wider text-[#D98A3C]">EMAIL</div>
-                <div class="flex items-center gap-3 mt-1">
-                  <a href="mailto:teeris.ch@teerislaw.com" class="font-mono-code text-sm text-[#FAF6F0] hover:text-[#D98A3C] transition-colors">teeris.ch@teerislaw.com</a>
-                  <button type="button" class="copy-btn text-[11px] text-[#A59487] hover:text-white underline" data-copy="teeris.ch@teerislaw.com" data-i18n="btn_copy">คัดลอก</button>
-                </div>
-              </div>
-              <a href="https://line.me/R/ti/p/@625vbgya" target="_blank" rel="noopener" class="self-start sm:self-auto px-4 py-2 rounded-full bg-[#C85A3A] text-white text-xs font-medium hover:bg-[#b24d30] transition-colors" data-i18n="ct_r1_btn">เปิด LINE OA ↗</a>
-            </div>
-
-            <!-- Row 3: New enquiry (names-only conflict check via LINE; no documents before clearance) -->
-            <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="text-[11px] font-mono-code uppercase tracking-wider text-[#D98A3C]" data-i18n="ct_r2_k">NEW ENQUIRY · เริ่มต้นสอบถามเรื่องใหม่</div>
-                <div class="text-xs text-[#C7B9AE] mt-1" data-i18n="ct_r2_v">แจ้งชื่อคู่กรณีเพื่อตรวจสอบความขัดแย้งทางผลประโยชน์ก่อน ยังไม่ต้องส่งเอกสาร หลังตรวจสอบแล้วจะแจ้งช่องทางส่งเอกสารสำหรับเรื่องของท่านให้ทราบเป็นการเฉพาะ</div>
-              </div>
-              <a id="portal-cta-btn" href="https://line.me/R/ti/p/@625vbgya" target="_blank" rel="noopener" class="self-start sm:self-auto px-4 py-2 rounded-full border border-[#D98A3C]/70 text-[#FAF6F0] text-xs font-medium hover:bg-[#D98A3C] hover:text-[#231A16] transition-colors" data-i18n="ct_r2_btn">เริ่มทาง LINE OA ↗</a>
-            </div>
-            <!-- R1.1: G1 is met by the interim notice (bot-privacy.html ships in the same upload). R2 repoints this link to ./privacy.html. -->
-            <div class="py-3 text-[11px] text-[#A59487]">
-              <a href="./bot-privacy.html" class="underline hover:text-white" data-i18n="ct_privacy_link">ประกาศความเป็นส่วนตัว (ฉบับชั่วคราว)</a>
-            </div>
-
-            <!-- Row 4: Office location (district and postcode only, Teeris decision 29 Nov 2026; label per senior-attorney sign-off item 4).
-                 [ยืนยัน] If this is not Teeris's home, the full address may be restored (here, in I18N ct_addr_v TH/EN, and in the JSON-LD streetAddress). -->
-            <div class="py-5">
-              <div class="text-[11px] font-mono-code uppercase tracking-wider text-[#D98A3C]" data-i18n="ct_addr_k">ที่ตั้งสำนักงาน (พบได้โดยนัดหมายล่วงหน้า)</div>
-              <p class="text-xs text-[#C7B9AE] mt-1" data-i18n="ct_addr_v">เขตคันนายาว กรุงเทพมหานคร 10230 (แจ้งที่อยู่เต็มเมื่อนัดหมาย)</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ======================================================================= -->
-  <!-- VIEW 2: ABOUT US (Profile, 4-Step Process, Integrity & Ethics Charter)  -->
-  <!-- ======================================================================= -->
-  <section id="view-about" class="page-view hidden" data-view="about">
-    <div class="max-w-[1120px] mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-20">
-
-      <!-- 1. Attorney Profile & Institutional Background -->
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 border-b border-[#E4D7C5] pb-16">
-        <div class="lg:col-span-4 space-y-2">
-          <div class="text-[11px] font-mono-code uppercase tracking-[0.18em] text-[#C85A3A]" data-i18n="ab_eyebrow">ABOUT US</div>
-          <h1 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#231A16]" data-i18n="ab_title">เกี่ยวกับ TeerisLaw</h1>
-          <div class="font-mono-code text-xs text-[#6E5E53] pt-1">LICENSE NO. 2401/2569</div>
-        </div>
-        <div class="lg:col-span-8 space-y-6">
-          <p class="text-base text-[#231A16]" data-i18n="ab_lead">
-            <strong>ทนายความ ธีริศ ฉัตรศิริ (Teeris Chatsiri)</strong> ผู้ประกอบวิชาชีพทนายความอิสระในกรุงเทพมหานคร มุ่งเน้นงานอุทธรณ์การประเมิน การดำเนินคดีภาษีอากร และที่ปรึกษากฎหมายภาษีอากร
-          </p>
-          <div class="divide-y divide-[#E4D7C5] border-y border-[#E4D7C5]">
-            <div class="py-5 grid sm:grid-cols-12 gap-2">
-              <div class="sm:col-span-4 font-mono-code text-xs text-[#C85A3A]" data-i18n="ab_b1_t">ปัจจุบัน · กรุงเทพฯ</div>
-              <div class="sm:col-span-8 text-sm text-[#6E5E53]" data-i18n="ab_b1_d"><strong class="text-[#231A16]">ทนายความผู้ก่อตั้ง TeerisLaw</strong> — ดำเนินคดีข้อพิพาทภาษีอากร อุทธรณ์ ภ.ส.6 ศาลภาษีอากรกลาง ภาษีข้ามแดน และร่วมดูแลคดีให้ลูกค้าของสำนักงานบัญชี</div>
-            </div>
-            <div class="py-5 grid sm:grid-cols-12 gap-2">
-              <div class="sm:col-span-4 font-mono-code text-xs text-[#6E5E53]" data-i18n="ab_b2_t">ภาคการเงิน</div>
-              <div class="sm:col-span-8 text-sm text-[#6E5E53]" data-i18n="ab_b2_d"><strong class="text-[#231A16]">อดีตเจ้าหน้าที่กำกับดูแลการปฏิบัติตามกฎหมายในธุรกิจประกันชีวิต (Compliance Officer)</strong> — ดูแลกรอบกฎหมายป้องกันการฟอกเงิน (AML/CFT) และมาตรฐานรายงานภาษีระหว่างประเทศ FATCA และ CRS</div>
-            </div>
-            <div class="py-5 grid sm:grid-cols-12 gap-2">
-              <div class="sm:col-span-4 font-mono-code text-xs text-[#6E5E53]" data-i18n="ab_b3_t">ภาครัฐ</div>
-              <div class="sm:col-span-8 text-sm text-[#6E5E53]" data-i18n="ab_b3_d"><strong class="text-[#231A16]">เคยปฏิบัติงานในกรมสรรพากร</strong> — ทุกเรื่องผ่านการตรวจสอบความขัดแย้งทางผลประโยชน์ และไม่รับเรื่องที่เคยดำเนินการหรือได้ทราบจากการปฏิบัติหน้าที่ในกรมสรรพากร</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Working Process (4-Step Hairline Grid) -->
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 border-b border-[#E4D7C5] pb-16">
-        <div class="lg:col-span-4 space-y-2">
-          <div class="text-[11px] font-mono-code uppercase tracking-[0.18em] text-[#C85A3A]" data-i18n="ab_proc_eyebrow">WORKING PROCESS</div>
-          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#231A16]" data-i18n="ab_proc_title">ขั้นตอนการทำงาน</h2>
-          <p class="text-xs text-[#6E5E53]" data-i18n="ab_proc_sub">แยกขั้นที่ 1 (ตรวจวินิจฉัย) และขั้นที่ 2 (ดำเนินการ) ออกจากกันอย่างชัดเจน ไม่มีข้อผูกมัดล่วงหน้า</p>
-        </div>
-        <div class="lg:col-span-8 space-y-6">
-          <div class="grid sm:grid-cols-2 gap-6">
-            <div class="border-t border-[#E4D7C5] pt-4 space-y-1.5">
-              <div class="font-serif-editorial text-2xl text-[#D98A3C]">01</div>
-              <h3 class="font-semibold text-sm text-[#231A16]" data-i18n="ab_s1_t">คัดกรองประเด็นเบื้องต้น</h3>
-              <p class="text-xs text-[#6E5E53]" data-i18n="ab_s1_d">ส่งข้อมูลภาพรวมโดยย่อ ยังไม่จำเป็นต้องส่งเอกสารความลับจนกว่าจะตรวจคู่กรณีแล้วเสร็จ</p>
-            </div>
-            <div class="border-t border-[#E4D7C5] pt-4 space-y-1.5">
-              <div class="font-serif-editorial text-2xl text-[#D98A3C]">02</div>
-              <h3 class="font-semibold text-sm text-[#231A16]" data-i18n="ab_s2_t">ตรวจคู่กรณีและยืนยันขอบเขต</h3>
-              <p class="text-xs text-[#6E5E53]" data-i18n="ab_s2_d">ตรวจสอบความขัดแย้งทางผลประโยชน์ (รวมถึงหน่วยงานเดิมของกรมสรรพากร) และยืนยันขอบเขตงานพร้อมสัญญาว่าจ้างเป็นลายลักษณ์อักษร</p>
-            </div>
-            <div class="border-t border-[#E4D7C5] pt-4 space-y-1.5">
-              <div class="font-serif-editorial text-2xl text-[#D98A3C]">03</div>
-              <h3 class="font-semibold text-sm text-[#231A16]" data-i18n="ab_s3_t">ขั้นที่ 1 — ตรวจวินิจฉัยข้อกฎหมาย</h3>
-              <p class="text-xs text-[#6E5E53]" data-i18n="ab_s3_d">วิเคราะห์เอกสาร กำหนดเวลาตามกฎหมาย และทางเลือกที่ชอบด้วยกฎหมาย แยกขาดชัดเจนไม่มีข้อผูกมัดให้ต้องว่าจ้างต่อ</p>
-            </div>
-            <div class="border-t border-[#E4D7C5] pt-4 space-y-1.5">
-              <div class="font-serif-editorial text-2xl text-[#D98A3C]">04</div>
-              <h3 class="font-semibold text-sm text-[#231A16]" data-i18n="ab_s4_t">ขั้นที่ 2 — ดำเนินการทางกฎหมาย</h3>
-              <p class="text-xs text-[#6E5E53]" data-i18n="ab_s4_d">ตกลงขอบเขตแยกต่างหากสำหรับชี้แจงหมายเรียก ยื่นอุทธรณ์ ภ.ส.6 หรือดำเนินคดีศาล พร้อมส่งมอบงานบัญชีคืนสำนักงานบัญชีเดิม</p>
-            </div>
-          </div>
-
-          <div class="bg-[#F3ECE2] border-l-2 border-[#C85A3A] px-5 py-4 text-xs text-[#231A16]" data-i18n="ab_rd_notice">
-            <strong>ข้อควรระวังเมื่อได้รับหนังสือจากกรมสรรพากร:</strong> กรุณาเก็บรักษาซองจดหมายลงทะเบียนและใบตอบรับฉบับจริงไว้ให้ครบถ้วน เนื่องจากวันที่ได้รับหนังสือเป็นวันเริ่มนับกำหนดเวลาตามกฎหมาย เช่น การอุทธรณ์การประเมินต้องยื่นภายใน 30 วันนับแต่วันได้รับแจ้งการประเมิน (ประมวลรัษฎากร มาตรา 30) และคำสั่งบางประเภทมีกำหนดเวลาสั้นกว่านั้น
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Ethics & Practice Boundaries -->
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12">
-        <div class="lg:col-span-4 space-y-2">
-          <div class="text-[11px] font-mono-code uppercase tracking-[0.18em] text-[#C85A3A]" data-i18n="ab_eth_eyebrow">ETHICS &amp; STANDARDS</div>
-          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#231A16]" data-i18n="ab_eth_title">มาตรฐานวิชาชีพและขอบเขตงาน</h2>
-        </div>
-        <div class="lg:col-span-8 space-y-6">
-          <div class="grid sm:grid-cols-2 gap-6 text-sm text-[#6E5E53]">
-            <div class="space-y-1.5">
-              <h3 class="font-semibold text-[#231A16]" data-i18n="ab_e1_t">มาตรฐานความสุจริต</h3>
-              <p class="text-xs leading-relaxed" data-i18n="ab_e1_d">ดำเนินการผ่านช่องทางและพยานหลักฐานที่ชอบด้วยกฎหมายเท่านั้น ขอสงวนสิทธิ์ไม่รับกรณีที่เกี่ยวข้องกับการหลีกเลี่ยงภาษีโดยเจตนา การสร้างหลักฐานเท็จ หรือการให้ผลประโยชน์อันมิชอบ</p>
-            </div>
-            <div class="space-y-1.5">
-              <h3 class="font-semibold text-[#231A16]" data-i18n="ab_e2_t">ความเป็นอิสระทางวิชาชีพ (ข้อ 19)</h3>
-              <p class="text-xs leading-relaxed" data-i18n="ab_e2_d">ไม่มีบริการรับทำบัญชี สอบบัญชี หรือยื่นแบบภาษีประจำเดือน ออกใบแจ้งหนี้ตรงแก่ลูกความ และไม่มีการจ่ายค่านายหน้าหรือแบ่งส่วนค่าวิชาชีพตามข้อบังคับสภาทนายความ ข้อ 19</p>
-            </div>
-            <div class="space-y-1.5">
-              <h3 class="font-semibold text-[#231A16]" data-i18n="ab_e3_t">สถานะการประกอบวิชาชีพ</h3>
-              <p class="text-xs leading-relaxed" data-i18n="ab_e3_d">ประกอบวิชาชีพทนายความอิสระ (ใบอนุญาตเลขที่ 2401/2569) มิได้จดทะเบียนภาษีมูลค่าเพิ่ม ไม่เผยแพร่อัตราค่าวิชาชีพเป็นการทั่วไป (ข้อบังคับสภาทนายความว่าด้วยมรรยาททนายความ ข้อ 17) ขอบเขตงานและค่าวิชาชีพจะแจ้งเป็นลายลักษณ์อักษรเฉพาะราย</p>
-            </div>
-            <div class="space-y-1.5">
-              <h3 class="font-semibold text-[#231A16]" data-i18n="ab_e4_t">บริการที่ไม่ได้เปิดรับ</h3>
-              <p class="text-xs leading-relaxed" data-i18n="ab_e4_d">ไม่มีบริการทนายความผู้ทำคำรับรองลายมือชื่อและเอกสาร (Notarial Services Attorney) และไม่มีบริการรับทำบัญชี</p>
-            </div>
-          </div>
-
-          <div class="pt-6 border-t border-[#E4D7C5]">
-            <button type="button" data-nav="contact" class="inline-flex items-center gap-2 text-xs font-semibold text-[#231A16] pb-1 border-b border-[#231A16] hover:text-[#C85A3A] hover:border-[#C85A3A] transition-colors" data-i18n="ab_to_contact">
-              ไปยังช่องทางติดต่อ →
-            </button>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ======================================================================= -->
-  <!-- VIEW 3: ARTICLES (Numbered Editorial Reference Library + Reader)        -->
-  <!-- ======================================================================= -->
-  <section id="view-articles" class="page-view hidden" data-view="articles">
-    <div class="max-w-[1120px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
-
-      <!-- Index View -->
-      <div id="articles-index" class="space-y-10">
-        <div class="grid lg:grid-cols-12 gap-8 border-b border-[#E4D7C5] pb-10">
-          <div class="lg:col-span-5 space-y-2">
-            <div class="text-[11px] font-mono-code uppercase tracking-[0.18em] text-[#C85A3A]" data-i18n="art_eyebrow">ARTICLES &amp; NOTES</div>
-            <h1 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#231A16]" data-i18n="art_title">บทความและบันทึกหลักกฎหมาย</h1>
-          </div>
-          <div class="lg:col-span-7 flex items-end">
-            <p class="text-sm text-[#6E5E53]" data-i18n="art_sub">บันทึกข้อสังเกตทางกฎหมายภาษีอากรและแนวปฏิบัติตามประมวลรัษฎากร เพื่อเป็นข้อมูลอ้างอิงทั่วไปสำหรับผู้ประกอบการและสำนักงานบัญชี</p>
-          </div>
-        </div>
-
-        <div id="article-list" class="divide-y divide-[#E4D7C5] border-b border-[#E4D7C5]">
-          <!-- Populated dynamically by JS -->
-        </div>
-      </div>
-
-      <!-- Single-Column Reader View (65ch) -->
-      <article id="article-reader" class="hidden max-w-[68ch] mx-auto space-y-8">
-        <button type="button" id="back-to-articles-btn" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#6E5E53] hover:text-[#C85A3A] transition-colors" data-i18n="art_back">
-          ← กลับไปหน้ารวมบทความ
-        </button>
-
-        <div id="reader-content" class="space-y-6">
-          <!-- Populated dynamically by JS -->
-        </div>
-
-        <div class="border-t border-[#E4D7C5] pt-6 space-y-4">
-          <p class="text-xs text-[#6E5E53]" data-i18n="art_disclaimer">
-            หมายเหตุ: บทความนี้จัดทำขึ้นเพื่อเผยแพร่ความรู้ทางกฎหมายทั่วไปเท่านั้น มิใช่คำแนะนำทางกฎหมายเฉพาะกรณี กรุณาปรึกษาทนายความหรือผู้เชี่ยวชาญก่อนดำเนินการตามข้อเท็จจริงเฉพาะเรื่อง
-          </p>
-          <div class="flex flex-wrap items-center justify-between gap-4 text-xs">
-            <button type="button" data-nav="about" class="text-[#231A16] font-medium hover:text-[#C85A3A] transition-colors" data-i18n="art_author_link">
-              ผู้เขียน: ทนายความ ธีริศ ฉัตรศิริ (ใบอนุญาตเลขที่ 2401/2569) →
-            </button>
-            <button type="button" data-nav="contact" class="text-[#C85A3A] font-semibold hover:text-[#231A16] transition-colors" data-i18n="art_contact_link">
-              ติดต่อทนายความ →
-            </button>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- Minimal 1-Row Legal Footer (Deepest Dusk) -->
-  <footer class="bg-[#1C1512] text-[#A59487] border-t border-[#FAF6F0]/10">
-    <div class="max-w-[1120px] mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] leading-relaxed">
-      <div>&copy; 2026 TEERISLAW · Teeris Chatsiri (License No. 2401/2569) · <a href="./bot-privacy.html" class="underline hover:text-white" data-i18n="footer_privacy">ประกาศความเป็นส่วนตัว</a></div>
-      <div data-i18n="footer_clause17">เผยแพร่เพื่อเป็นข้อมูลทางกฎหมายทั่วไป มิใช่คำแนะนำสำหรับกรณีใดกรณีหนึ่ง · มิได้จดทะเบียนภาษีมูลค่าเพิ่ม · ไม่ให้บริการรับรองลายมือชื่อและเอกสาร (Notarial Services)</div>
-    </div>
-  </footer>
-
-  <!-- Subtle Copy Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2 rounded-full bg-[#231A16] border border-[#D98A3C]/60 text-[#FAF6F0] text-xs font-medium shadow-lg">
-    Copied
-  </div>
-
-  <script>
-    // =========================================================================
-    // CONFIGURATION
-    // =========================================================================
-    // The Apps Script web-app URL is intentionally NOT published here.
-    // New enquiries start on LINE OA, phone or email (names-only conflict check).
-    // There is no upload portal (retired, D-5). Documents are requested only after
-    // clearance, and the route is given to each client 1:1.
-
-    // =========================================================================
-    // BILINGUAL DICTIONARY (Thai Default + 100% English Parity)
-    // =========================================================================
-    const I18N = {
-      th: {
-        page_title: 'TEERISLAW | อุทธรณ์การประเมิน ดำเนินคดีภาษีอากร และที่ปรึกษากฎหมายภาษี',
-        nav_practice: 'ขอบเขตงาน',
-        nav_tools: 'เครื่องมือ',
-        nav_articles: 'บทความ',
-        nav_about: 'เกี่ยวกับเรา',
-        nav_contact: 'ติดต่อ',
-        hero_title: 'อุทธรณ์การประเมิน <span class="whitespace-nowrap">ดำเนินคดีภาษีอากร</span><br>และที่ปรึกษากฎหมายภาษี',
-        hero_cred: 'ธีริศ ฉัตรศิริ — ทนายความ (ใบอนุญาตเลขที่ 2401/2569) · เคยปฏิบัติงานในกรมสรรพากร และเคยเป็นเจ้าหน้าที่กำกับดูแลการปฏิบัติตามกฎเกณฑ์ (AML/FATCA/CRS)',
-        hero_scroll: 'ขอบเขตการให้บริการ ↓',
-        hero_about_link: 'เกี่ยวกับเราและขั้นตอนการทำงาน →',
-        prac_eyebrow: 'PRACTICE SCOPE',
-        prac_title: 'ขอบเขตงาน',
-        prac_note: 'ทนายความ เน้นงานด้านข้อพิพาทภาษีอากร ตั้งแต่การชี้แจงหมายเรียก การอุทธรณ์การประเมิน จนถึงคดีในศาลภาษีอากรกลาง เคยปฏิบัติงานในกรมสรรพากร · ไม่มีบริการรับทำบัญชี',
-        p1_title: 'อุทธรณ์การประเมินและดำเนินคดีภาษีอากร',
-        p1_sub: 'อุทธรณ์การประเมินภาษีอากร อุทธรณ์คำสั่งไม่คืนเงินภาษีอากร ดำเนินคดีภาษีอากร',
-        p2_title: 'ที่ปรึกษากฎหมายภาษีอากร',
-        p2_sub: 'ชี้แจงหมายเรียกสรรพากร วิเคราะห์โครงสร้างภาษี ให้คำปรึกษากฎหมายภาษีอากร ภาษีข้ามแดน เงินได้จากต่างประเทศ และอนุสัญญาภาษีซ้อน',
-        p3_title: 'คดีแพ่ง คดีพาณิชย์ และคดีปกครอง ที่เกี่ยวกับธุรกิจ SME',
-        p3_sub: 'รับเป็นรายกรณีในกรุงเทพฯ และปริมณฑล ภายหลังตรวจสอบข้อเท็จจริงและความขัดแย้งทางผลประโยชน์ ไม่รับคดีอาญาเป็นเรื่องแยกต่างหาก ประเด็นทางอาญาจะพิจารณาเฉพาะที่เกิดขึ้นในเรื่องภาษีอากรที่เรารับดำเนินการ',
-        tools_eyebrow: 'TOOLS',
-        tools_title: 'เครื่องมืออ้างอิงเบื้องต้น',
-        tools_sub: 'จัดทำขึ้นเพื่อการศึกษาและตรวจสอบหลักเกณฑ์กฎหมายเบื้องต้นเท่านั้น มิใช่คำปรึกษาเฉพาะกรณี',
-        tool1_title: 'เปรียบเทียบภาษีบุคคลธรรมดา vs. บริษัท SME',
-        tool1_desc: 'ประเมินจุดคุ้มทุนระหว่างโครงสร้างบุคคลธรรมดากับนิติบุคคล SME ตามประมวลรัษฎากร',
-        tool2_title: 'คัดกรองภาษีจ่ายต่างประเทศ (ภ.ง.ด.54 &amp; ภ.พ.36)',
-        tool2_desc: 'คัดกรองภาระภาษีหัก ณ ที่จ่ายและ VAT ข้ามแดนเมื่อจ่ายค่าซอฟต์แวร์หรือบริการต่างประเทศ',
-        btn_launch_tool: 'เปิดเครื่องมือ ↗',
-        ct_eyebrow: 'CONTACT',
-        ct_title: 'ติดต่อนัดหมายปรึกษา',
-        ct_protocol: 'วันจันทร์–ศุกร์ 09:00–17:00 น. (เวลากรุงเทพฯ) ติดต่อได้ทางโทรศัพท์ LINE OA หรืออีเมล กรุณายังไม่ส่งเอกสารจนกว่าจะตรวจสอบความขัดแย้งทางผลประโยชน์แล้วเสร็จ',
-        ct_r1_k: 'LINE OFFICIAL ACCOUNT',
-        ct_r1_btn: 'เปิด LINE OA ↗',
-        ct_r2_k: 'NEW ENQUIRY · เริ่มต้นสอบถามเรื่องใหม่',
-        ct_r2_v: 'แจ้งชื่อคู่กรณีเพื่อตรวจสอบความขัดแย้งทางผลประโยชน์ก่อน ยังไม่ต้องส่งเอกสาร หลังตรวจสอบแล้วจะแจ้งช่องทางส่งเอกสารสำหรับเรื่องของท่านให้ทราบเป็นการเฉพาะ',
-        ct_r2_btn: 'เริ่มทาง LINE OA ↗',
-        ct_privacy_link: 'ประกาศความเป็นส่วนตัว (ฉบับชั่วคราว)',
-        footer_privacy: 'ประกาศความเป็นส่วนตัว',
-        ct_phone_k: 'TELEPHONE · โทรศัพท์',
-        ct_addr_k: 'ที่ตั้งสำนักงาน (พบได้โดยนัดหมายล่วงหน้า)',
-        ct_addr_v: 'เขตคันนายาว กรุงเทพมหานคร 10230 (แจ้งที่อยู่เต็มเมื่อนัดหมาย)',
-        btn_copy: 'คัดลอก',
-        ab_eyebrow: 'ABOUT US',
-        ab_title: 'เกี่ยวกับ TeerisLaw',
-        ab_lead: '<strong>ทนายความ ธีริศ ฉัตรศิริ (Teeris Chatsiri)</strong> ผู้ประกอบวิชาชีพทนายความอิสระในกรุงเทพมหานคร มุ่งเน้นงานอุทธรณ์การประเมิน การดำเนินคดีภาษีอากร และที่ปรึกษากฎหมายภาษีอากร',
-        ab_b1_t: 'ปัจจุบัน · กรุงเทพฯ',
-        ab_b1_d: '<strong class="text-[#231A16]">ทนายความผู้ก่อตั้ง TeerisLaw</strong> — ดำเนินคดีข้อพิพาทภาษีอากร อุทธรณ์ ภ.ส.6 ศาลภาษีอากรกลาง ภาษีข้ามแดน และร่วมดูแลคดีให้ลูกค้าของสำนักงานบัญชี',
-        ab_b2_t: 'ภาคการเงิน',
-        ab_b2_d: '<strong class="text-[#231A16]">อดีตเจ้าหน้าที่กำกับดูแลการปฏิบัติตามกฎหมายในธุรกิจประกันชีวิต (Compliance Officer)</strong> — ดูแลกรอบกฎหมายป้องกันการฟอกเงิน (AML/CFT) และมาตรฐานรายงานภาษีระหว่างประเทศ FATCA และ CRS',
-        ab_b3_t: 'ภาครัฐ',
-        ab_b3_d: '<strong class="text-[#231A16]">เคยปฏิบัติงานในกรมสรรพากร</strong> — ทุกเรื่องผ่านการตรวจสอบความขัดแย้งทางผลประโยชน์ และไม่รับเรื่องที่เคยดำเนินการหรือได้ทราบจากการปฏิบัติหน้าที่ในกรมสรรพากร',
-        ab_proc_eyebrow: 'WORKING PROCESS',
-        ab_proc_title: 'ขั้นตอนการทำงาน',
-        ab_proc_sub: 'แยกขั้นที่ 1 (ตรวจวินิจฉัย) และขั้นที่ 2 (ดำเนินการ) ออกจากกันอย่างชัดเจน ไม่มีข้อผูกมัดล่วงหน้า',
-        ab_s1_t: 'คัดกรองประเด็นเบื้องต้น',
-        ab_s1_d: 'ส่งข้อมูลภาพรวมโดยย่อ ยังไม่จำเป็นต้องส่งเอกสารความลับจนกว่าจะตรวจคู่กรณีแล้วเสร็จ',
-        ab_s2_t: 'ตรวจคู่กรณีและยืนยันขอบเขต',
-        ab_s2_d: 'ตรวจสอบความขัดแย้งทางผลประโยชน์ (รวมถึงหน่วยงานเดิมของกรมสรรพากร) และยืนยันขอบเขตงานพร้อมสัญญาว่าจ้างเป็นลายลักษณ์อักษร',
-        ab_s3_t: 'ขั้นที่ 1 — ตรวจวินิจฉัยข้อกฎหมาย',
-        ab_s3_d: 'วิเคราะห์เอกสาร กำหนดเวลาตามกฎหมาย และทางเลือกที่ชอบด้วยกฎหมาย แยกขาดชัดเจนไม่มีข้อผูกมัดให้ต้องว่าจ้างต่อ',
-        ab_s4_t: 'ขั้นที่ 2 — ดำเนินการทางกฎหมาย',
-        ab_s4_d: 'ตกลงขอบเขตแยกต่างหากสำหรับชี้แจงหมายเรียก ยื่นอุทธรณ์ ภ.ส.6 หรือดำเนินคดีศาล พร้อมส่งมอบงานบัญชีคืนสำนักงานบัญชีเดิม',
-        ab_rd_notice: '<strong>ข้อควรระวังเมื่อได้รับหนังสือจากกรมสรรพากร:</strong> กรุณาเก็บรักษาซองจดหมายลงทะเบียนและใบตอบรับฉบับจริงไว้ให้ครบถ้วน เนื่องจากวันที่ได้รับหนังสือเป็นวันเริ่มนับกำหนดเวลาตามกฎหมาย เช่น การอุทธรณ์การประเมินต้องยื่นภายใน 30 วันนับแต่วันได้รับแจ้งการประเมิน (ประมวลรัษฎากร มาตรา 30) และคำสั่งบางประเภทมีกำหนดเวลาสั้นกว่านั้น',
-        ab_eth_eyebrow: 'ETHICS &amp; STANDARDS',
-        ab_eth_title: 'มาตรฐานวิชาชีพและขอบเขตงาน',
-        ab_e1_t: 'มาตรฐานความสุจริต',
-        ab_e1_d: 'ดำเนินการผ่านช่องทางและพยานหลักฐานที่ชอบด้วยกฎหมายเท่านั้น ขอสงวนสิทธิ์ไม่รับกรณีที่เกี่ยวข้องกับการหลีกเลี่ยงภาษีโดยเจตนา การสร้างหลักฐานเท็จ หรือการให้ผลประโยชน์อันมิชอบ',
-        ab_e2_t: 'ความเป็นอิสระทางวิชาชีพ (ข้อ 19)',
-        ab_e2_d: 'ไม่มีบริการรับทำบัญชี สอบบัญชี หรือยื่นแบบภาษีประจำเดือน ออกใบแจ้งหนี้ตรงแก่ลูกความ และไม่มีการจ่ายค่านายหน้าหรือแบ่งส่วนค่าวิชาชีพตามข้อบังคับสภาทนายความ ข้อ 19',
-        ab_e3_t: 'สถานะการประกอบวิชาชีพ',
-        ab_e3_d: 'ประกอบวิชาชีพทนายความอิสระ (ใบอนุญาตเลขที่ 2401/2569) มิได้จดทะเบียนภาษีมูลค่าเพิ่ม ไม่เผยแพร่อัตราค่าวิชาชีพเป็นการทั่วไป (ข้อบังคับสภาทนายความว่าด้วยมรรยาททนายความ ข้อ 17) ขอบเขตงานและค่าวิชาชีพจะแจ้งเป็นลายลักษณ์อักษรเฉพาะราย',
-        ab_e4_t: 'บริการที่ไม่ได้เปิดรับ',
-        ab_e4_d: 'ไม่มีบริการทนายความผู้ทำคำรับรองลายมือชื่อและเอกสาร (Notarial Services Attorney) และไม่มีบริการรับทำบัญชี',
-        ab_to_contact: 'ไปยังช่องทางติดต่อ →',
-        art_eyebrow: 'ARTICLES &amp; NOTES',
-        art_title: 'บทความและบันทึกหลักกฎหมาย',
-        art_sub: 'บันทึกข้อสังเกตทางกฎหมายภาษีอากรและแนวปฏิบัติตามประมวลรัษฎากร เพื่อเป็นข้อมูลอ้างอิงทั่วไปสำหรับผู้ประกอบการและสำนักงานบัญชี',
-        art_back: '← กลับไปหน้ารวมบทความ',
-        art_disclaimer: 'หมายเหตุ: บทความนี้จัดทำขึ้นเพื่อเผยแพร่ความรู้ทางกฎหมายทั่วไปเท่านั้น มิใช่คำแนะนำทางกฎหมายเฉพาะกรณี กรุณาปรึกษาทนายความหรือผู้เชี่ยวชาญก่อนดำเนินการตามข้อเท็จจริงเฉพาะเรื่อง',
-        art_author_link: 'ผู้เขียน: ทนายความ ธีริศ ฉัตรศิริ (ใบอนุญาตเลขที่ 2401/2569) →',
-        art_contact_link: 'ติดต่อทนายความ →',
-        footer_clause17: 'เผยแพร่เพื่อเป็นข้อมูลทางกฎหมายทั่วไป มิใช่คำแนะนำสำหรับกรณีใดกรณีหนึ่ง · มิได้จดทะเบียนภาษีมูลค่าเพิ่ม · ไม่ให้บริการรับรองลายมือชื่อและเอกสาร (Notarial Services)',
-        toast_copied: 'คัดลอกแล้ว: '
-      },
-      en: {
-        page_title: 'TEERISLAW | Tax Appeals, Tax Litigation & Legal Advisory',
-        nav_practice: 'Practice',
-        nav_tools: 'Tools',
-        nav_articles: 'Articles',
-        nav_about: 'About Us',
-        nav_contact: 'Contact',
-        hero_title: 'Tax Appeals, Tax Litigation<br>&amp; Tax Legal Advisory',
-        hero_cred: 'Teeris Chatsiri — Licensed Thai Attorney (No. 2401/2569) · Previously served at the Revenue Department · Former Compliance Officer (AML/FATCA/CRS)',
-        hero_scroll: 'Explore Practice ↓',
-        hero_about_link: 'About &amp; working process →',
-        prac_eyebrow: 'PRACTICE SCOPE',
-        prac_title: 'Practice',
-        prac_note: 'A lawyer focusing on tax disputes, from summons responses and assessment appeals to cases in the Central Tax Court. Previously served at the Revenue Department. No bookkeeping or accounting services.',
-        p1_title: 'Tax Appeals &amp; Tax Litigation',
-        p1_sub: 'Tax assessment appeals, tax refund denial appeals, and tax court litigation.',
-        p2_title: 'Tax Legal Advisory',
-        p2_sub: 'Revenue Department summons responses, tax structuring, tax law advisory, cross-border tax, foreign-sourced income, and Double Tax Agreements (DTAs).',
-        p3_title: 'SME-Related Civil, Commercial &amp; Administrative Litigation',
-        p3_sub: 'Accepted case by case in Bangkok and vicinity, after factual review and conflict-of-interest screening. No stand-alone criminal cases. A criminal issue is considered only where it arises in a tax matter we are handling.',
-        tools_eyebrow: 'TOOLS',
-        tools_title: 'Public Reference Tools',
-        tools_sub: 'Provided strictly for statutory education and preliminary illustration—not case-specific legal advice.',
-        tool1_title: 'Individual (PIT) vs. SME Company (CIT) Comparator',
-        tool1_desc: 'Model break-even tax between individual filing and an SME limited company under the Thai Revenue Code.',
-        tool2_title: 'Cross-Border WHT &amp; VAT Classifier (P.N.D. 54 &amp; P.P. 36)',
-        tool2_desc: 'Screen Thai outbound payments for offshore software, advertising, or services under Revenue Code &amp; DTA rules.',
-        btn_launch_tool: 'Launch Tool ↗',
-        ct_eyebrow: 'CONTACT',
-        ct_title: 'Contact &amp; Inquiries',
-        ct_protocol: 'Monday–Friday, 09:00–17:00 (Bangkok Time, GMT+7). Contact us by phone, LINE OA or email. Please do not send documents until the conflict-of-interest check is complete.',
-        ct_r1_k: 'LINE OFFICIAL ACCOUNT',
-        ct_r1_btn: 'Open LINE OA ↗',
-        ct_r2_k: 'NEW ENQUIRY',
-        ct_r2_v: 'Start with the names of the parties so we can check for conflicts of interest. No documents yet: after clearance we will tell you how to send documents for your matter.',
-        ct_r2_btn: 'Start on LINE OA ↗',
-        ct_privacy_link: 'Privacy notice (interim)',
-        footer_privacy: 'Privacy notice',
-        ct_phone_k: 'TELEPHONE',
-        ct_addr_k: 'OFFICE LOCATION (MEETINGS BY APPOINTMENT)',
-        ct_addr_v: 'Khan Na Yao, Bangkok 10230, Thailand (full address given when an appointment is made)',
-        btn_copy: 'Copy',
-        ab_eyebrow: 'ABOUT US',
-        ab_title: 'About TeerisLaw',
-        ab_lead: '<strong>Teeris Chatsiri</strong> practices as an independent licensed Thai attorney in Bangkok, focused on tax assessment appeals, tax litigation, and tax legal advisory.',
-        ab_b1_t: 'Present · Bangkok',
-        ab_b1_d: '<strong class="text-[#231A16]">Founder &amp; Principal Attorney, TeerisLaw</strong> — Tax appeals (Form ภ.ส.6), Central Tax Court representation, cross-border tax advisory, and non-competing escalation counsel for accounting firms.',
-        ab_b2_t: 'Financial Sector',
-        ab_b2_d: '<strong class="text-[#231A16]">Former Compliance Officer in Life Assurance</strong> — Managed institutional financial-crime compliance (AML/CFT) and cross-border tax transparency frameworks under FATCA and CRS.',
-        ab_b3_t: 'Public Sector',
-        ab_b3_d: '<strong class="text-[#231A16]">Previously served at the Revenue Department</strong> — Every matter is conflict-screened. No matter handled, or learned of, during Revenue Department service is accepted.',
-        ab_proc_eyebrow: 'WORKING PROCESS',
-        ab_proc_title: 'How We Work',
-        ab_proc_sub: 'Standalone Step 1 Diagnostic and Optional Step 2 Representation—clear boundaries with no upfront lock-in.',
-        ab_s1_t: 'Initial Triage',
-        ab_s1_d: 'Share basic matter context first; confidential files are not required until conflict screening is cleared.',
-        ab_s2_t: 'Conflict Check &amp; Written Scope',
-        ab_s2_d: 'Mandatory conflict-of-interest check (including prior Revenue Department unit screening) followed by written scope confirmation.',
-        ab_s3_t: 'Step 1 — Legal Diagnostic',
-        ab_s3_d: 'Focused review of notices, statutory deadlines, exposure, and lawful options—completely standalone with zero obligation to proceed.',
-        ab_s4_t: 'Step 2 — Representation',
-        ab_s4_d: 'Separate written engagement for RD representation, Form ภ.ส.6 appeal, or court proceedings, with routine bookkeeping returned to your accounting firm.',
-        ab_rd_notice: '<strong>Received a Revenue Department notice?</strong> Keep the original registered-mail envelope and AR card. The date you received the notice starts the legal clock: an assessment appeal must be filed within 30 days of receiving the assessment (Revenue Code s.30), and some other orders have shorter periods.',
-        ab_eth_eyebrow: 'ETHICS &amp; STANDARDS',
-        ab_eth_title: 'Professional Ethics &amp; Boundaries',
-        ab_e1_t: 'Integrity Standard',
-        ab_e1_d: 'Representation is limited strictly to lawful statutory remedies and verifiable evidence. Matters involving willful evasion, falsified records, or improper payments are declined.',
-        ab_e2_t: 'Professional Independence (Clause 19)',
-        ab_e2_d: 'No bookkeeping or accounting services. Clients are billed directly with zero referral commissions or fee-splitting under Lawyer Etiquette Clause 19.',
-        ab_e3_t: 'Independent Attorney Status',
-        ab_e3_d: 'Independent solo practice (Licence No. 2401/2569), not VAT-registered. Fee rates are not published (Lawyers\' Ethics Rules, clause 17); scope and fees are confirmed in writing for each matter.',
-        ab_e4_t: 'Services Not Offered',
-        ab_e4_d: 'Notarial Services Attorney certification and monthly bookkeeping services are not offered.',
-        ab_to_contact: 'Go to Contact →',
-        art_eyebrow: 'ARTICLES &amp; NOTES',
-        art_title: 'Legal Notes &amp; Articles',
-        art_sub: 'Concise legal observations on the Thai Revenue Code, tax dispute procedure, and cross-border compliance for businesses and accounting partners.',
-        art_back: '← Back to Articles',
-        art_disclaimer: 'Disclaimer: Provided strictly for general legal information and education. Does not constitute case-specific legal advice; consult qualified counsel before acting.',
-        art_author_link: 'Author: Teeris Chatsiri (Attorney License No. 2401/2569) →',
-        art_contact_link: 'Contact →',
-        footer_clause17: 'General legal information only, not advice on any particular case · Not VAT-registered · No notarial services',
-        toast_copied: 'Copied: '
-      }
-    };
-
-    // =========================================================================
-    // EDITORIAL REFERENCE LIBRARY (Numbered Notes — Ready to Replace With Your Drafts)
-    // =========================================================================
-    const ARTICLES = [
-      {
-        id: 'note-01',
-        num: 'Note 01',
-        tag: { th: 'ข้อพิพาทภาษีอากร', en: 'Tax Disputes' },
-        statutes: 'มาตรา 8 · มาตรา 30 · มาตรา 31',
-        title: {
-          th: '48 ชั่วโมงแรกเมื่อได้รับหมายเรียกหรือหนังสือแจ้งการประเมินจากกรมสรรพากร',
-          en: 'The First 48 Hours After Receiving a Revenue Department Assessment Notice'
-        },
-        summary: {
-          th: 'แนวทางตรวจสอบวันรับหนังสือตามมาตรา 8 การจัดลำดับเอกสาร และการรักษาสิทธิอุทธรณ์ภายใน 30 วัน',
-          en: 'Verifying Section 8 service dates, preserving documentary proof, and protecting the 30-day statutory appeal window.'
-        },
-        body: {
-          th: [
-            'เมื่อกิจการหรือบุคคลธรรมดาได้รับหนังสือแจ้งการประเมินภาษี (เช่น ภ.ง.ด.12 หรือ ภ.พ.73.1) สิ่งแรกที่ควรทำไม่ใช่การรีบโต้ตอบด้วยอารมณ์ แต่คือการตรวจสอบ <strong>วันที่ได้รับหนังสือโดยชอบด้วยกฎหมาย</strong> ตามมาตรา 8 แห่งประมวลรัษฎากร',
-            '<strong>1. เก็บซองจดหมายลงทะเบียนฉบับจริงไว้ทันที:</strong> ตราประทับไปรษณีย์และใบตอบรับลงทะเบียนคือพยานหลักฐานสำคัญในการนับกำหนดเวลาอุทธรณ์ 30 วันตามมาตรา 30',
-            '<strong>2. แยกข้อเท็จจริงออกจากข้อกฎหมาย:</strong> ตรวจสอบว่าประเด็นที่เจ้าพนักงานประเมินเป็นเรื่องตัวเลขทางบัญชีที่เอกสารยังไม่ครบ หรือเป็นข้อพิพาทด้านการตีความกฎหมายและอายุความประเมิน',
-            '<strong>3. ประเมินความจำเป็นในการขอทุเลาการเสียภาษี:</strong> การยื่นอุทธรณ์ (แบบ ภ.ส.6) ไม่เป็นการทุเลาการเสียภาษีโดยอัตโนมัติ หากไม่วางแผนคำขอทุเลาตามมาตรา 31 อาจกระทบสภาพคล่องของกิจการระหว่างรอคำวินิจฉัย'
-          ],
-          en: [
-            'When a business or individual receives a formal tax assessment notice from the Thai Revenue Department, the first priority is establishing the exact <strong>lawful date of service</strong> under Section 8 of the Revenue Code.',
-            '<strong>1. Preserve the Original Registered-Mail Envelope:</strong> Postal timestamps and delivery records directly govern the 30-day appeal deadline under Section 30.',
-            '<strong>2. Separate Accounting Facts from Statutory Law:</strong> Determine whether the issue stems from missing supporting vouchers or a legal disagreement over statutory interpretation and assessment limitation periods.',
-            '<strong>3. Plan Tax-Stay Strategy Early:</strong> Filing Form ภ.ส.6 does not automatically suspend collection; evaluating a Section 31 tax-stay application early protects business cash flow during the appeal.'
-          ]
-        }
-      },
-      {
-        id: 'note-02',
-        num: 'Note 02',
-        tag: { th: 'ภาษีข้ามแดน', en: 'Cross-Border Tax' },
-        statutes: 'มาตรา 70 · มาตรา 83/6 · DTA ข้อ 7 & 12',
-        title: {
-          th: 'หลักเกณฑ์เบื้องต้น ภ.ง.ด.54 และ ภ.พ.36 เมื่อจ่ายค่าซอฟต์แวร์หรือบริการต่างประเทศ',
-          en: 'P.N.D. 54 & P.P. 36 Framework for Cross-Border SaaS and Services'
-        },
-        summary: {
-          th: 'ความแตกต่างระหว่างค่าสิทธิ (Royalty) กับกำไรธุรกิจ (Business Profits) และหน้าที่นำส่ง VAT ด้วยตนเอง',
-          en: 'Distinguishing royalties from business profits under Double Tax Agreements alongside reverse-charge VAT duties.'
-        },
-        body: {
-          th: [
-            'ผู้ประกอบการไทยจำนวนมากมักสับสนเมื่อชำระค่าบริการซอฟต์แวร์คลาวด์ (SaaS) ค่าโฆษณาออนไลน์ หรือค่าที่ปรึกษาให้บริษัทต่างประเทศว่าต้องหักภาษี ณ ที่จ่ายตามมาตรา 70 (แบบ ภ.ง.ด.54) และนำส่งภาษีมูลค่าเพิ่มตามมาตรา 83/6 (แบบ ภ.พ.36) หรือไม่',
-            '<strong>1. แยกพิจารณา ภ.ง.ด.54 และ ภ.พ.36 ออกจากกัน:</strong> แม้บางกรณีจะได้รับยกเว้นภาษีหัก ณ ที่จ่ายตามอนุสัญญาภาษีซ้อน (DTA ข้อ 7 กำไรธุรกิจ) แต่หากบริการนั้นถูกนำมาใช้ในประเทศไทย ผู้จ่ายเงินยังคงมีหน้าที่ยื่นแบบ ภ.พ.36 ภายในวันที่ 7 ของเดือนถัดไป',
-            '<strong>2. ตรวจสอบถ้อยคำในสัญญา (DTA ข้อ 7 เทียบข้อ 12):</strong> การให้สิทธิใช้งานซอฟต์แวร์มาตรฐานโดยไม่มีการโอนลิขสิทธิ์กับการให้สิทธิใช้ทรัพย์สินทางปัญญา มีผลต่อภาระภาษี 15% แตกต่างกันอย่างมีนัยสำคัญ'
-          ],
-          en: [
-            'Thai businesses paying overseas vendors for SaaS subscriptions, online advertising, or technical services frequently encounter overlapping questions under Section 70 withholding tax (P.N.D. 54) and Section 83/6 reverse-charge VAT (P.P. 36).',
-            '<strong>1. Assess WHT and Reverse-Charge VAT Independently:</strong> Even where a Double Tax Agreement exempts business profits from withholding tax (Article 7), services used in Thailand generally still trigger P.P. 36 reverse-charge VAT.',
-            '<strong>2. Review Contract Language (Article 7 vs. Article 12):</strong> Distinguishing standard software access from licensed intellectual property rights can determine whether a 15% royalty withholding exposure arises.'
-          ]
-        }
-      },
-      {
-        id: 'note-03',
-        num: 'Note 03',
-        tag: { th: 'สำนักงานบัญชี', en: 'For Accounting Firms' },
-        statutes: 'มรรยาททนายความ ข้อ 19 · พ.ร.บ. จัดตั้งศาลภาษีอากร',
-        title: {
-          th: 'ขอบเขตระหว่างงานบัญชีกับการดำเนินคดีภาษีอากร: เมื่อไรควรมีทนายความร่วมดูแล',
-          en: 'Where Accounting Ends and Tax Litigation Begins'
-        },
-        summary: {
-          th: 'แนวทางการทำงานร่วมกันระหว่างสำนักงานบัญชีกับทนายความภาษีโดยไม่แข่งขันทางธุรกิจและสอดคล้องกับมรรยาททนายความ',
-          en: 'How accounting firms and tax-dispute counsel collaborate cleanly without client-poaching or Clause 19 friction.'
-        },
-        body: {
-          th: [
-            'ในชั้นการตรวจสอบเบื้องต้น สำนักงานบัญชีคือผู้ที่เข้าใจตัวเลขและเอกสารประกอบรายการของกิจการดีที่สุด แต่เมื่อประเด็นเริ่มเข้าสู่การตีความกฎหมาย การโต้แย้งอายุความ การจัดทำคำอุทธรณ์ ภ.ส.6 หรือการเตรียมพยานหลักฐานเพื่อขึ้นศาลภาษีอากรกลาง บทบาทของทนายความที่ทำคดีภาษีอากรจะเข้ามาเสริมได้อย่างชัดเจน',
-            '<strong>1. แบ่งบทบาทชัดเจน ไม่แข่งขันกัน:</strong> ทนายความดูแลเฉพาะข้อกฎหมาย การร่างคำอุทธรณ์ และกระบวนพิจารณาในศาล ขณะที่สำนักงานบัญชียังคงดูแลงานบัญชีและการยื่นแบบประจำเดือนของลูกค้าอย่างต่อเนื่อง',
-            '<strong>2. ความโปร่งใสตามข้อบังคับ ข้อ 19:</strong> ทนายความทำสัญญาว่าจ้างและออกใบแจ้งหนี้ตรงแก่ลูกความ โดยไม่มีการจ่ายค่านายหน้าหรือแบ่งส่วนค่าวิชาชีพ เพื่อความสง่างามและถูกต้องตามกฎหมายของทั้งสองวิชาชีพ'
-          ],
-          en: [
-            'During routine audits, a company’s accounting firm knows the ledgers and vouchers best. However, once a matter turns on statutory interpretation, limitation defenses, formal Form ภ.ส.6 drafting, or Central Tax Court readiness, tax-dispute counsel plays a distinct role.',
-            '<strong>1. Clean Division of Roles:</strong> Counsel focuses strictly on legal arguments, appeal petitions, and courtroom representation while the accounting firm retains all ongoing bookkeeping and monthly filings.',
-            '<strong>2. Full Clause 19 Compliance:</strong> Referred clients engage counsel directly under an independent written fee agreement, with zero referral commissions or fee-splitting.'
-          ]
-        }
-      }
-    ];
-
-    // =========================================================================
-    // STATE & PROGRESSIVE ROUTER (Single-File Preview + Multi-View Ready)
-    // =========================================================================
-    function getInitialLang() {
-      try {
-        const q = new URLSearchParams(window.location.search).get('lang');
-        if (q === 'en' || q === 'th') return q;
-        const saved = localStorage.getItem('teerislaw_lang');
-        if (saved === 'en' || saved === 'th') return saved;
-      } catch (e) {}
-      return 'th';
-    }
-
-    let currentLang = getInitialLang();
-    let currentView = 'home';
-    let currentArticleId = null;
-
-    function updateNavActive(activeKey) {
-      document.querySelectorAll('.nav-link').forEach(function(btn) {
-        btn.classList.toggle('is-active', btn.getAttribute('data-nav') === activeKey);
-      });
-    }
-
-    function showView(viewName, scrollTargetId) {
-      currentView = viewName;
-      document.querySelectorAll('.page-view').forEach(function(sec) {
-        sec.classList.toggle('hidden', sec.getAttribute('data-view') !== viewName);
-      });
-
-      if (viewName === 'articles') {
-        currentArticleId = null;
-        document.getElementById('articles-index').classList.remove('hidden');
-        document.getElementById('article-reader').classList.add('hidden');
-        renderArticleList();
-        updateNavActive('articles');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (viewName === 'about') {
-        updateNavActive('about');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        updateNavActive(scrollTargetId || '');
-        if (scrollTargetId) {
-          const el = document.getElementById(scrollTargetId);
-          if (el) {
-            setTimeout(function() { el.scrollIntoView({ behavior: 'smooth' }); }, 30);
-          }
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }
-    }
-
-    function navigateTo(key) {
-      document.getElementById('mobile-menu').classList.add('hidden');
-      document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
-      if (key === 'about') {
-        showView('about');
-      } else if (key === 'articles') {
-        showView('articles');
-      } else if (key === 'practice' || key === 'tools' || key === 'contact') {
-        showView('home', key);
-      } else {
-        showView('home');
-      }
-    }
-
-    function renderArticleList() {
-      const container = document.getElementById('article-list');
-      container.innerHTML = ARTICLES.map(function(art) {
-        return '<button type="button" data-article-id="' + art.id + '" class="article-row w-full text-left py-7 grid sm:grid-cols-12 gap-3 sm:gap-5 items-baseline">' +
-          '<div class="sm:col-span-2 font-mono-code text-xs text-[#C85A3A]">' + art.num + '</div>' +
-          '<div class="sm:col-span-3 text-xs text-[#6E5E53]">' + art.tag[currentLang] + '</div>' +
-          '<div class="sm:col-span-6 space-y-1">' +
-            '<div class="font-serif-editorial text-lg sm:text-xl font-semibold text-[#231A16]">' + art.title[currentLang] + '</div>' +
-            '<div class="text-xs text-[#6E5E53]">' + art.summary[currentLang] + '</div>' +
-          '</div>' +
-          '<div class="sm:col-span-1 text-right text-sm text-[#C85A3A] font-medium">→</div>' +
-        '</button>';
-      }).join('');
-
-      container.querySelectorAll('[data-article-id]').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          openArticle(btn.getAttribute('data-article-id'));
-        });
-      });
-    }
-
-    function openArticle(id) {
-      const art = ARTICLES.find(function(a) { return a.id === id; });
-      if (!art) return;
-      currentArticleId = id;
-      document.getElementById('articles-index').classList.add('hidden');
-      document.getElementById('article-reader').classList.remove('hidden');
-
-      const paragraphs = art.body[currentLang].map(function(p) {
-        return '<p class="text-sm sm:text-base text-[#231A16]/90 leading-relaxed">' + p + '</p>';
-      }).join('');
-
-      document.getElementById('reader-content').innerHTML =
-        '<div class="space-y-3 border-b border-[#E4D7C5] pb-6">' +
-          '<div class="flex flex-wrap items-center gap-3 text-xs font-mono-code text-[#C85A3A]">' +
-            '<span>' + art.num + '</span>' +
-            '<span>·</span>' +
-            '<span>' + art.tag[currentLang] + '</span>' +
-          '</div>' +
-          '<h1 class="font-serif-editorial text-2xl sm:text-4xl font-semibold text-[#231A16]">' + art.title[currentLang] + '</h1>' +
-          '<div class="inline-block px-3 py-1 rounded bg-[#F3ECE2] font-mono-code text-[11px] text-[#6E5E53]">' + art.statutes + '</div>' +
-        '</div>' +
-        '<div class="space-y-5">' + paragraphs + '</div>';
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function applyLanguage(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      const dict = I18N[lang];
-      document.title = dict.page_title;
-      document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        const k = el.getAttribute('data-i18n');
-        if (dict[k] !== undefined) el.innerHTML = dict[k];
-      });
-      const thBtn = document.getElementById('btn-lang-th');
-      const enBtn = document.getElementById('btn-lang-en');
-      thBtn.className = lang === 'th'
-        ? 'px-2.5 py-1 rounded-full transition-colors bg-[#231A16] text-[#FAF6F0]'
-        : 'px-2.5 py-1 rounded-full transition-colors text-[#6E5E53] hover:text-[#231A16]';
-      enBtn.className = lang === 'en'
-        ? 'px-2.5 py-1 rounded-full transition-colors bg-[#231A16] text-[#FAF6F0]'
-        : 'px-2.5 py-1 rounded-full transition-colors text-[#6E5E53] hover:text-[#231A16]';
-      try { localStorage.setItem('teerislaw_lang', lang); } catch (e) {}
-      if (currentView === 'articles') {
-        if (currentArticleId) openArticle(currentArticleId);
-        else renderArticleList();
-      }
-    }
-
-    // Event Listeners
-    document.getElementById('brand-home-btn').addEventListener('click', function() { navigateTo('home'); });
-    document.querySelectorAll('[data-nav]').forEach(function(btn) {
-      btn.addEventListener('click', function() { navigateTo(btn.getAttribute('data-nav')); });
-    });
-
-    document.getElementById('btn-lang-th').addEventListener('click', function() { applyLanguage('th'); });
-    document.getElementById('btn-lang-en').addEventListener('click', function() { applyLanguage('en'); });
-
-    document.getElementById('back-to-articles-btn').addEventListener('click', function() {
-      currentArticleId = null;
-      document.getElementById('article-reader').classList.add('hidden');
-      document.getElementById('articles-index').classList.remove('hidden');
-      renderArticleList();
-    });
-
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn.addEventListener('click', function() {
-      const isOpen = !mobileMenu.classList.contains('hidden');
-      mobileMenu.classList.toggle('hidden', isOpen);
-      mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-    });
-
-    document.querySelectorAll('.launch-tool-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        const f = btn.getAttribute('data-tool-file');
-        if (f) window.open('./' + f + '?lang=' + currentLang, '_blank', 'noopener');
-      });
-    });
-
-    const toast = document.getElementById('toast');
-    let toastTimer = null;
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function() { toast.classList.add('hidden'); }, 2000);
-    }
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast(I18N[currentLang].toast_copied + text); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-    document.querySelectorAll('.copy-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        const text = btn.getAttribute('data-copy');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text)
-            .then(function() { showToast(I18N[currentLang].toast_copied + text); })
-            .catch(function() { fallbackCopy(text); });
-        } else {
-          fallbackCopy(text);
-        }
-      });
-    });
-
-    // Initialize
-    applyLanguage(currentLang);
-  </script>
-</body>
-</html>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Trirong:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
+<style>:root{--bg:#fff;--ink:#22272b;--soft:#59626a;--deep:#17303b;--acc:#b4562c;--line:#d5dadd;--head:Trirong,"Noto Serif Thai",serif;--text:"IBM Plex Sans Thai","Noto Sans Thai",sans-serif;--hw:400;--r:30px}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--text);overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-family:var(--head);text-wrap:balance}
+h1 span{display:inline-block}
+h2{font-size:clamp(29px,3.6vw,42px);line-height:1.3;font-weight:var(--hw)}
+h3{font-size:20px;line-height:1.5;font-weight:var(--hw)}
+a{color:inherit}
+ol,ul{list-style:none}
+.in{max-width:1200px;margin:auto}
+.band{padding:clamp(52px,7vw,104px) max(5vw,20px)}
+.sub{max-width:46em;margin-top:8px}
+.two{display:grid;gap:clamp(28px,5vw,80px)}
+.top{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:8px 28px;padding:12px max(5vw,20px)}
+.brand{font:var(--hw) 25px/1.3 var(--head);text-decoration:none;letter-spacing:-.01em}
+.top nav{display:flex;gap:22px;margin-left:auto;font-size:16px}
+.top nav a{text-decoration:none;white-space:nowrap;padding:8px 0}
+.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.lang{display:flex}
+.lang button{font:inherit;font-size:15px;min-height:40px;min-width:44px;border:0;background:none;color:inherit;cursor:pointer;opacity:.75}
+.lang button[aria-pressed=true]{opacity:1;font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:6px 24px;font-weight:600;font-size:18px;text-decoration:none;white-space:nowrap;border:2px solid currentColor;border-radius:var(--r)}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.articles details{border-top:1px solid var(--line);padding:22px 44px 22px 0;position:relative}
+.articles summary::after,.std summary::after{content:"+";position:absolute;right:6px;top:18px;font-size:28px;line-height:1.2}
+details[open] summary::after{content:"–"}
+.articles summary span{display:block;color:var(--soft)}
+.articles .body{max-width:42em;padding-top:18px;display:grid;gap:14px}
+.std{position:relative;margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 44px 18px 0}
+.std summary{font-weight:600}
+.grid4{display:grid;gap:26px 48px;padding:22px 0 8px}
+.dock{display:none}
+.foot{padding:28px max(5vw,20px) 36px;font-size:14px}
+@media(min-width:700px){.grid4,.pair{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+@media(max-width:899px){.top{flex-wrap:wrap}.top nav{order:3;width:100%;margin:0;justify-content:space-between;gap:14px;overflow-x:auto;font-size:15px}.lang{margin-left:auto}}
+@media(max-width:600px){.top nav{scrollbar-width:none}.top nav a:last-child{display:none}body{padding-bottom:64px}.top{position:static}.btn{flex:1 1 100%}.dock{position:fixed;z-index:20;inset:auto 0 0 0;display:grid;grid-template-columns:1fr 1fr;font-weight:600}.dock a{min-height:60px;display:grid;place-items:center;text-decoration:none;font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+h2{font-size:clamp(28px,3vw,38px);line-height:1.4}h3{font-size:22px}
+.top{position:sticky;background:#fff;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;min-height:84px}
+.top nav{margin:0;gap:20px}
+.brand{font-size:32px;font-weight:500;color:var(--deep)}
+.right{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.right>a{text-decoration:none;white-space:nowrap}
+.photo{position:relative;display:grid;place-items:center;text-align:center;color:#fff;min-height:min(500px,64svh);padding:48px 20px;background:var(--deep);isolation:isolate}
+/* the crop leaves out the person on the balcony: keep it that way */
+.photo{overflow:hidden}.photo img{position:absolute;z-index:-2;left:0;top:0;max-width:none;width:134%;height:100%;object-fit:cover;object-position:0 50%}
+.photo::after{content:"";position:absolute;z-index:-1;inset:0;background:#0d1c2566}
+.photo h1{font-size:clamp(24px,3.5vw,44px);line-height:1.5;font-weight:400}.photo h1 span{display:block}.photo h1 b{display:inline-block;font-weight:400}
+.photo .cta{justify-content:center;align-items:center;gap:14px 26px;margin-top:26px}
+.photo .btn{background:#fff;color:var(--deep);border-color:#fff}
+.photo .alt{font-weight:600;font-size:18px;text-underline-offset:6px}
+.intro{display:grid;gap:36px 64px}
+.intro h2{font-size:clamp(34px,4.6vw,60px);line-height:1.4}
+.intro .lead{font-size:20px;max-width:34em;margin-top:22px}
+.facts{display:grid;gap:20px;align-content:center;font:400 21px/1.6 var(--head)}
+.facts p{border-left:2px solid var(--acc);padding-left:18px}
+.grey{background:#eff2f3}
+.letters{display:grid;gap:26px 40px;margin-top:26px}
+.letters li{display:grid;align-content:start;gap:4px}
+.letters b{font:400 22px/1.5 var(--head);color:var(--deep)}.letters span{color:var(--soft)}
+.env{margin-top:28px;font-weight:600}
+.list article{display:grid;gap:6px 64px;border-top:1px solid var(--line);padding:26px 0}
+.list h2{margin-bottom:26px}
+.list h3{color:var(--deep)}
+.who{display:grid;gap:36px 72px}
+.face{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;background:#dbe2e5;color:var(--soft);display:grid;place-items:center}
+.who .big{font-size:20px;margin:18px 0 26px}
+.who.solo{display:block;max-width:52em}
+.who dl{display:grid;gap:18px}dt{font-weight:600}
+.who .conf{margin-top:8px;padding-left:14px;border-left:2px solid var(--acc);font-size:16px;font-style:normal;color:#8f3f1c;font-weight:600}
+.steps2{background:var(--deep);color:#fff}
+.steps2 ol{display:grid;gap:32px 40px;margin-top:30px}
+.steps2 h3{margin-bottom:6px}
+.cards{display:grid;gap:28px;margin-top:28px}
+.card{display:block;background:#fff;text-decoration:none;box-shadow:0 10px 30px #17303b1f;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px #17303b33}
+.card h3{font-size:20px;color:var(--deep)}.card .tx{padding:calc(20px + 4%) 24px calc(26px + 8.5%);display:grid;gap:8px}.card .tx p{color:var(--soft);line-height:1.6}
+.pic{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--deep)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.45) brightness(.85)}
+.pic::after{content:"";position:absolute;inset:0;background:#17303b55}
+/* smaller picture, same box: the 4% + 8.5% text padding above takes up the height it gives back */
+.card .pic{margin:24px 24px 0;aspect-ratio:2/1}
+.more{margin-top:clamp(44px,5vw,68px)}.cards+.sub{margin-top:22px;font-size:15px;color:var(--soft)}
+.read .in{max-width:760px}.read h1{font-size:clamp(28px,3.6vw,42px);line-height:1.45;font-weight:400;margin:18px 0 10px}.read .pic{aspect-ratio:5/2;margin:26px 0 30px}
+.read .body{display:grid;gap:18px;font-size:18px;line-height:1.8}.read .sub{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.contact{background:var(--deep);color:#fff}
+.contact .two>div{display:grid;gap:16px;align-content:start}
+.contact ol{list-style:decimal;padding-left:1.3em;font-size:19px}.contact li{padding:5px 0}
+.contact .btn.main{background:#fff;color:var(--deep);border-color:#fff}
+.contact h2 span{display:inline-block}.contact .mail{font-size:clamp(15px,4.4vw,18px)}
+.foot{background:var(--deep);color:#fff}.foot .in{border-top:1px solid #ffffff44;padding-top:22px}
+.dock a{background:var(--acc);color:#fff}.dock a+a{background:var(--ink)}
+@media(min-width:640px){.letters,.steps2 ol,.cards{grid-template-columns:1fr 1fr}.list article{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+@media(min-width:840px){.intro{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}.who{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center}}
+@media(min-width:900px){.cards.three{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1040px){.letters,.steps2 ol{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1099px){.top{grid-template-columns:1fr auto;gap:4px 16px;min-height:0}.top nav{order:3;grid-column:1/-1;width:100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}}
+@media(max-width:600px){.right>a{display:none}.top nav{gap:20px}.top nav a:last-child{display:inline}.photo{min-height:430px}.photo img{object-position:25% 50%}.photo .btn{flex:0 1 auto}}</style></head><body id="top"><header class="top"><nav><a href="#services"><span data-i18n="n1">บริการ</span></a><a href="#lawyer"><span data-i18n="n3">ทนายความ</span></a><a href="#steps"><span data-i18n="n2">ขั้นตอน</span></a><a href="#articles"><span data-i18n="n5">บทความ</span></a><a href="#contact"><span data-i18n="n6">ติดต่อ</span></a></nav><a class="brand" href="#top">TeerisLaw</a><div class="right"><a href="tel:+66917797410">091-779-7410</a><div class="lang"><button type="button" data-l="th" aria-pressed="true">ไทย</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div></header><section class="photo"><img src="./bangkok.jpg" alt="" referrerpolicy="no-referrer"><div><h1 data-i18n="dh"><span><b>ได้รับหนังสือจากสรรพากร,</b> <b>ทำธุรกิจแต่ไม่มั่นใจเรื่องภาษี</b></span> <span>ปรึกษาทนายความด้านภาษีอากร</span></h1><p class="cta"><a class="btn" href="tel:+66917797410"><span data-i18n="call">โทร 091-779-7410</span></a><a class="alt" href="https://line.me/R/ti/p/@625vbgya" target="_blank" rel="noopener"><span data-i18n="line">ส่งข้อความทาง LINE</span></a></p></div></section><main><section class="band"><div class="in intro"><div><h2 data-i18n="dbig">ทนายความด้านภาษีอากร</h2><p data-i18n="lead" class="lead">ดูแลเรื่องภาษีอากรตั้งแต่เริ่มทำธุรกิจ ชี้แจงกับสรรพากร อุทธรณ์การประเมินภาษี จนถึงการดำเนินคดีในชั้นศาล</p></div><div class="facts"><p data-i18n="f1">ธีริศ ฉัตรศิริ</p><p data-i18n="f2">ใบอนุญาตทนายความ<br>เลขที่ 2401/2569</p><p data-i18n="f3">เคยปฏิบัติงาน<br>ในกรมสรรพากร</p></div></div></section>
+<section class="band grey"><div class="in"><h2 data-i18n="q">หนังสือที่ท่านได้รับ</h2><ul class="letters"><li><b data-i18n="q1">หนังสือเชิญพบ, หมายเรียก</b><span data-i18n="q1d">ดูวันนัดและเอกสารที่ขอ, สำรวจรายได้ และสาเหตุที่ได้รับหนังสือ</span></li><li><b data-i18n="q2">หนังสือแจ้งการประเมินภาษี</b><span data-i18n="q2d">ยื่นอุทธรณ์ภายในสามสิบวัน นับแต่วันที่ได้รับแจ้งการประเมิน</span></li><li><b data-i18n="q3">คำสั่งไม่คืนเงินภาษีอากร</b><span data-i18n="q3d">ยื่นอุทธรณ์ภายในสิบห้าวัน นับแต่วันที่ได้รับแจ้งคำสั่ง</span></li><li><b data-i18n="q4">ไม่ได้รับหนังสือ</b><span data-i18n="q4d">ระยะเวลาที่ดีที่สุดในการวางแผนภาษี</span></li></ul><p data-i18n="dkeep" class="env">เก็บซองจดหมาย จดวันและวิธีที่ได้รับ เพื่อคำนวณกำหนดเวลา</p></div></section>
+<section class="band" id="services"><div class="in list"><h2 data-i18n="sv">เรื่องที่ดูแล</h2><article><h3 data-i18n="p1_title">อุทธรณ์การประเมินและดำเนินคดีภาษีอากร</h3><p data-i18n="p1_sub">อุทธรณ์การประเมินภาษีอากรทุกประเภท อุทธรณ์คำสั่งไม่คืนเงินภาษีอากร ดำเนินคดีภาษีอากรในชั้นศาล วางแผนการชำระหรือขอทุเลาการเสียภาษี เพื่อลดความเสี่ยงถูกยึดหรืออายัดทรัพย์สิน</p></article><article><h3 data-i18n="p2_title">ปรึกษากฎหมายภาษีอากร</h3><p data-i18n="p2_sub">ชี้แจงหมายเรียกสรรพากรอย่างถูกต้องตามกฎหมาย วิเคราะห์โครงสร้างธุรกิจและผลทางภาษี วางแผนภาษีก่อนเริ่มกิจการ ให้คำปรึกษากฎหมายภาษีทุกประเภท อนุสัญญาภาษีซ้อน เงินได้จากต่างประเทศ</p></article><article><h3 data-i18n="p3_title">กฎหมายธุรกิจ คดีแพ่งพาณิชย์ และคดีปกครอง</h3><p data-i18n="p3_sub">จดทะเบียนจัดตั้งบริษัท หรือหน่วยธุรกิจอื่นๆ ที่เหมาะสม กำหนดแนวทางการดำเนินธุรกิจในนามบริษัทอย่างถูกต้องตามกฎหมาย ประเด็นทางกฎหมายอื่นๆ (ประเด็นทางอาญาเฉพาะที่เกี่ยวเนื่องกับภาษีอากร)</p></article></div></section>
+<section class="band grey" id="lawyer"><div class="in who solo"><div><h2 data-i18n="ab">ทนายความ ธีริศ ฉัตรศิริ</h2><p data-i18n="ab_lead" class="big">ทนายความอิสระในกรุงเทพมหานคร ดูแลเรื่องภาษีอากรเป็นหลัก มุ่งเน้นการเสียภาษีอย่างถูกต้อง เป็นธรรม ไม่เอาเปรียบภาครัฐ และปกป้องสิทธิของผู้เสียภาษี</p><dl><div><dt data-i18n="ab_b1_t">ปัจจุบัน</dt><dd data-i18n="ab_b1_d">ผู้ก่อตั้ง TeerisLaw ดูแลการอุทธรณ์ภาษี คดีในศาลภาษีอากรกลาง และภาษีข้ามแดน ทำงานร่วมกับสำนักงานบัญชีของลูกความได้</dd></div><div><dt data-i18n="ab_b2_t">ประสบการณ์ทำงานสถาบันการเงิน</dt><dd data-i18n="ab_b2_d">อดีตเจ้าหน้าที่กำกับการปฏิบัติตามกฎหมาย บริษัทประกันชีวิตในประเทศไทย ปฏิบัติงานด้านการป้องกันการฟอกเงิน และการรายงานข้อมูลภาษีอากรระหว่างประเทศ (FATCA และ CRS)</dd></div><div><dt data-i18n="ab_b3_t">ประสบการณ์ทำงานภาครัฐ</dt><dd data-i18n="ab_b3_d">อดีตนิติกร กรมสรรพากร ปฏิบัติงานด้านการอุทธรณ์ภาษีอากร</dd><dd data-i18n="dconf" class="conf">ไม่รับเรื่องที่เคยดำเนินการ หรือได้รู้มาจากการปฏิบัติงานในกรมสรรพากรหรือที่ทำงานเดิม (ตรวจสอบทุกครั้ง)</dd></div></dl></div></div></section>
+<section class="band steps2" id="steps"><div class="in"><h2 data-i18n="ab_proc_title">ขั้นตอนการทำงาน</h2><ol><li><h3 data-i18n="ab_s1_t">เล่าเรื่องโดยย่อ</h3><p data-i18n="ab_s1_d">แจ้งเราว่าได้รับหนังสืออะไร เมื่อไหร่ เกี่ยวข้องกับใคร โดยยังไม่ต้องส่งเอกสาร</p></li><li><h3 data-i18n="ab_s2_t">นัดวันเวลารับคำปรึกษา</h3><p data-i18n="ab_s2_d">เมื่อเราแจ้งว่ารับเรื่องได้ ส่งหนังสือที่ได้รับ เอกสารที่เกี่ยวข้อง และข้อเท็จจริงเบื้องต้น แล้วนัดวันเวลาปรึกษา</p></li><li><h3 data-i18n="ab_s3_t">ประเมินและกำหนดแนวทางดำเนินการ</h3><p data-i18n="ab_s3_d">ประเมินความเสี่ยง พิจารณาทางเลือกตามกฎหมาย กำหนดแนวทางที่จะดำเนินการ จบขั้นตอนนี้แล้วท่านเลือกได้ว่าจะทำต่อหรือไม่</p></li><li><h3 data-i18n="ab_s4_t">ดำเนินการ</h3><p data-i18n="ab_s4_d">ทำสัญญาว่าจ้างเป็นลายลักษณ์อักษร ระบุขั้นตอนและแนวทางที่จะดำเนินการอย่างชัดเจน</p></li></ol></div></section>
+<section class="band grey" id="articles"><div class="in"><h2 data-i18n="art_title">บทความและบันทึกหลักกฎหมาย</h2><div class="cards three"><a class="card" href="./article-1.html"><div class="pic"><img src="./card-1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></div><div class="tx"><h3 data-i18n="t0">48 ชั่วโมงแรกเมื่อได้รับหมายเรียกหรือหนังสือแจ้งการประเมินจากกรมสรรพากร</h3><p data-i18n="s0">แนวทางตรวจสอบวันรับหนังสือตามมาตรา 8 การจัดลำดับเอกสาร และการรักษาสิทธิอุทธรณ์ภายใน 30 วัน</p></div></a><a class="card" href="./article-2.html"><div class="pic"><img src="./card-2.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></div><div class="tx"><h3 data-i18n="t1">หลักเกณฑ์เบื้องต้น ภ.ง.ด.54 และ ภ.พ.36 เมื่อจ่ายค่าซอฟต์แวร์หรือบริการต่างประเทศ</h3><p data-i18n="s1">ความแตกต่างระหว่างค่าสิทธิ (Royalty) กับกำไรธุรกิจ (Business Profits) และหน้าที่นำส่ง VAT ด้วยตนเอง</p></div></a><a class="card" href="./article-3.html"><div class="pic"><img src="./card-3.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></div><div class="tx"><h3 data-i18n="t2">ขอบเขตระหว่างงานบัญชีกับการดำเนินคดีภาษีอากร: เมื่อไรควรมีทนายความร่วมดูแล</h3><p data-i18n="s2">สำนักงานบัญชีกับทนายความแบ่งงานกันอย่างไร โดยไม่แข่งขันกันและเป็นไปตามมรรยาททนายความ</p></div></a></div>
+<div class="more" id="tools"><h2 data-i18n="dtl">เครื่องมือสำหรับนักบัญชี</h2><div class="cards"><a class="card" data-tool="./thailand_tax_structure_comparator_individual_vs_sme_limited_company.html" href="./thailand_tax_structure_comparator_individual_vs_sme_limited_company.html?lang=th" target="_blank" rel="noopener"><div class="pic"><img src="./card-4.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></div><div class="tx"><h3 data-i18n="tool1_title">เปรียบเทียบภาษีบุคคลธรรมดา vs. บริษัท SME</h3><p data-i18n="tool1_desc">ประเมินจุดคุ้มทุนระหว่างโครงสร้างบุคคลธรรมดากับนิติบุคคล SME ตามประมวลรัษฎากร</p></div></a><a class="card" data-tool="./thailand_cross_border_wht_vat_classifier.html" href="./thailand_cross_border_wht_vat_classifier.html?lang=th" target="_blank" rel="noopener"><div class="pic"><img src="./card-5.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></div><div class="tx"><h3 data-i18n="tool2_title">คัดกรองภาษีจ่ายต่างประเทศ (ภ.ง.ด.54 &amp; ภ.พ.36)</h3><p data-i18n="tool2_desc">คัดกรองภาระภาษีหัก ณ ที่จ่ายและ VAT ข้ามแดนเมื่อจ่ายค่าซอฟต์แวร์หรือบริการต่างประเทศ</p></div></a></div><p data-i18n="tools_sub" class="sub">จัดทำขึ้นเพื่อการศึกษาและตรวจสอบหลักเกณฑ์กฎหมายเบื้องต้นเท่านั้น มิใช่คำปรึกษาเฉพาะกรณี</p></div>
+<details class="std"><summary><span data-i18n="std">มาตรฐานวิชาชีพและบริการที่ไม่ได้เปิดรับ</span></summary><div class="grid4"><div><h3 data-i18n="ab_e1_t">มาตรฐานความสุจริต</h3><p data-i18n="ab_e1_d">ดำเนินการผ่านช่องทางและพยานหลักฐานที่ชอบด้วยกฎหมายเท่านั้น ขอสงวนสิทธิ์ไม่รับกรณีที่เกี่ยวข้องกับการหลีกเลี่ยงภาษีโดยเจตนา การสร้างหลักฐานเท็จ หรือการให้ผลประโยชน์อันมิชอบ</p></div><div><h3 data-i18n="ab_e2_t">ความเป็นอิสระทางวิชาชีพ (ข้อ 19)</h3><p data-i18n="ab_e2_d">ออกใบแจ้งหนี้ตรงแก่ลูกความ และไม่มีการจ่ายค่านายหน้าหรือแบ่งส่วนค่าวิชาชีพตามข้อบังคับสภาทนายความ ข้อ 19</p></div><div><h3 data-i18n="ab_e3_t">สถานะการประกอบวิชาชีพ</h3><p data-i18n="ab_e3_d">ประกอบวิชาชีพทนายความอิสระ (ใบอนุญาตเลขที่ 2401/2569) มิได้จดทะเบียนภาษีมูลค่าเพิ่ม ไม่เผยแพร่อัตราค่าวิชาชีพเป็นการทั่วไป (ข้อบังคับสภาทนายความว่าด้วยมรรยาททนายความ ข้อ 17) ขอบเขตงานและค่าวิชาชีพจะแจ้งเป็นลายลักษณ์อักษรเฉพาะราย</p></div><div><h3 data-i18n="ab_e4_t">บริการที่ไม่ได้เปิดรับ</h3><p data-i18n="ab_e4_d">ไม่มีบริการทนายความผู้ทำคำรับรองลายมือชื่อและเอกสาร (Notarial Services Attorney) และไม่มีบริการรับทำบัญชี สอบบัญชี หรือยื่นแบบภาษีประจำเดือน</p></div></div></details></div></section>
+<section id="contact" class="band contact"><div class="in two"><div><h2 data-i18n="ask"><span>สามเรื่องที่เราอยากรู้</span><span>จากท่านในครั้งแรก</span></h2><ol class="three"><li data-i18n="a1">ชื่อท่าน หรือชื่อกิจการ</li><li data-i18n="a2">เรื่องนี้เกี่ยวข้องกับใคร เช่น สรรพากรพื้นที่ใด หรือบริษัทใด</li><li data-i18n="a3">ได้รับหนังสืออะไร เมื่อไหร่</li></ol><p data-i18n="an">ข้อไหนไม่แน่ใจ ตอบว่า “ไม่แน่ใจ” ได้</p></div>
+<div><p class="cta"><a class="btn main" href="tel:+66917797410"><span data-i18n="call">โทร 091-779-7410</span></a><a class="btn" id="portal-cta-btn" href="https://line.me/R/ti/p/@625vbgya" target="_blank" rel="noopener"><span data-i18n="line">ส่งข้อความทาง LINE</span></a><a class="btn mail" href="mailto:teeris.ch@teerislaw.com"><span data-i18n="mail">อีเมล</span>&nbsp;teeris.ch@teerislaw.com</a></p><p data-i18n="ct_protocol">เราจะรีบตรวจสอบ และดำเนินการให้ท่านนัดหมายรับคำปรึกษาโดยเร็วที่สุด กรุณายังไม่ส่งเอกสารจนกว่าเราจะแจ้ง</p><p data-i18n="ct_addr_v">เขตคันนายาว กรุงเทพมหานคร 10230 (ประชุมและตรวจสอบเอกสารออนไลน์ได้เพื่อความรวดเร็ว, นัดหมายพบกันเมื่อมีความจำเป็น)</p><p><a href="./bot-privacy.html" class="underline"><span data-i18n="ct_privacy_link">ประกาศความเป็นส่วนตัว (ฉบับชั่วคราว)</span></a></p></div></div></section>
+</main><footer class="foot"><div class="in"><p>© 2026 TeerisLaw, Teeris Chatsiri (2401/2569) <a href="./bot-privacy.html" class="underline"><span data-i18n="footer_privacy">ประกาศความเป็นส่วนตัว</span></a></p><p data-i18n="footer_clause17">เผยแพร่เพื่อเป็นข้อมูลทางกฎหมายทั่วไป มิใช่คำแนะนำสำหรับกรณีใดกรณีหนึ่ง · มิได้จดทะเบียนภาษีมูลค่าเพิ่ม · ไม่ให้บริการรับรองลายมือชื่อและเอกสาร (Notarial Services)</p></div></footer>
+<div class="dock"><a href="tel:+66917797410"><span data-i18n="callS">โทรหาทนาย</span></a><a href="https://line.me/R/ti/p/@625vbgya" target="_blank" rel="noopener"><span data-i18n="lineS">LINE</span></a></div><script>{
+const I18N={"th":{"page_title":"TEERISLAW | อุทธรณ์การประเมิน ดำเนินคดีภาษีอากร และที่ปรึกษากฎหมายภาษี","n1":"บริการ","n3":"ทนายความ","n2":"ขั้นตอน","n5":"บทความ","n6":"ติดต่อ","dh":"<span><b>ได้รับหนังสือจากสรรพากร,<\/b> <b>ทำธุรกิจแต่ไม่มั่นใจเรื่องภาษี<\/b><\/span> <span>ปรึกษาทนายความด้านภาษีอากร<\/span>","call":"โทร 091-779-7410","line":"ส่งข้อความทาง LINE","dbig":"ทนายความด้านภาษีอากร","lead":"ดูแลเรื่องภาษีอากรตั้งแต่เริ่มทำธุรกิจ ชี้แจงกับสรรพากร อุทธรณ์การประเมินภาษี จนถึงการดำเนินคดีในชั้นศาล","f1":"ธีริศ ฉัตรศิริ","f2":"ใบอนุญาตทนายความ<br>เลขที่ 2401/2569","f3":"เคยปฏิบัติงาน<br>ในกรมสรรพากร","q":"หนังสือที่ท่านได้รับ","q1":"หนังสือเชิญพบ, หมายเรียก","q1d":"ดูวันนัดและเอกสารที่ขอ, สำรวจรายได้ และสาเหตุที่ได้รับหนังสือ","q2":"หนังสือแจ้งการประเมินภาษี","q2d":"ยื่นอุทธรณ์ภายในสามสิบวัน นับแต่วันที่ได้รับแจ้งการประเมิน","q3":"คำสั่งไม่คืนเงินภาษีอากร","q3d":"ยื่นอุทธรณ์ภายในสิบห้าวัน นับแต่วันที่ได้รับแจ้งคำสั่ง","q4":"ไม่ได้รับหนังสือ","q4d":"ระยะเวลาที่ดีที่สุดในการวางแผนภาษี","dkeep":"เก็บซองจดหมาย จดวันและวิธีที่ได้รับ เพื่อคำนวณกำหนดเวลา","sv":"เรื่องที่ดูแล","p1_title":"อุทธรณ์การประเมินและดำเนินคดีภาษีอากร","p1_sub":"อุทธรณ์การประเมินภาษีอากรทุกประเภท อุทธรณ์คำสั่งไม่คืนเงินภาษีอากร ดำเนินคดีภาษีอากรในชั้นศาล วางแผนการชำระหรือขอทุเลาการเสียภาษี เพื่อลดความเสี่ยงถูกยึดหรืออายัดทรัพย์สิน","p2_title":"ปรึกษากฎหมายภาษีอากร","p2_sub":"ชี้แจงหมายเรียกสรรพากรอย่างถูกต้องตามกฎหมาย วิเคราะห์โครงสร้างธุรกิจและผลทางภาษี วางแผนภาษีก่อนเริ่มกิจการ ให้คำปรึกษากฎหมายภาษีทุกประเภท อนุสัญญาภาษีซ้อน เงินได้จากต่างประเทศ","p3_title":"กฎหมายธุรกิจ คดีแพ่งพาณิชย์ และคดีปกครอง","p3_sub":"จดทะเบียนจัดตั้งบริษัท หรือหน่วยธุรกิจอื่นๆ ที่เหมาะสม กำหนดแนวทางการดำเนินธุรกิจในนามบริษัทอย่างถูกต้องตามกฎหมาย ประเด็นทางกฎหมายอื่นๆ (ประเด็นทางอาญาเฉพาะที่เกี่ยวเนื่องกับภาษีอากร)","ab":"ทนายความ ธีริศ ฉัตรศิริ","ab_lead":"ทนายความอิสระในกรุงเทพมหานคร ดูแลเรื่องภาษีอากรเป็นหลัก มุ่งเน้นการเสียภาษีอย่างถูกต้อง เป็นธรรม ไม่เอาเปรียบภาครัฐ และปกป้องสิทธิของผู้เสียภาษี","ab_b1_t":"ปัจจุบัน","ab_b1_d":"ผู้ก่อตั้ง TeerisLaw ดูแลการอุทธรณ์ภาษี คดีในศาลภาษีอากรกลาง และภาษีข้ามแดน ทำงานร่วมกับสำนักงานบัญชีของลูกความได้","ab_b2_t":"ประสบการณ์ทำงานสถาบันการเงิน","ab_b2_d":"อดีตเจ้าหน้าที่กำกับการปฏิบัติตามกฎหมาย บริษัทประกันชีวิตในประเทศไทย ปฏิบัติงานด้านการป้องกันการฟอกเงิน และการรายงานข้อมูลภาษีอากรระหว่างประเทศ (FATCA และ CRS)","ab_b3_t":"ประสบการณ์ทำงานภาครัฐ","ab_b3_d":"อดีตนิติกร กรมสรรพากร ปฏิบัติงานด้านการอุทธรณ์ภาษีอากร","dconf":"ไม่รับเรื่องที่เคยดำเนินการ หรือได้รู้มาจากการปฏิบัติงานในกรมสรรพากรหรือที่ทำงานเดิม (ตรวจสอบทุกครั้ง)","ab_proc_title":"ขั้นตอนการทำงาน","ab_s1_t":"เล่าเรื่องโดยย่อ","ab_s1_d":"แจ้งเราว่าได้รับหนังสืออะไร เมื่อไหร่ เกี่ยวข้องกับใคร โดยยังไม่ต้องส่งเอกสาร","ab_s2_t":"นัดวันเวลารับคำปรึกษา","ab_s2_d":"เมื่อเราแจ้งว่ารับเรื่องได้ ส่งหนังสือที่ได้รับ เอกสารที่เกี่ยวข้อง และข้อเท็จจริงเบื้องต้น แล้วนัดวันเวลาปรึกษา","ab_s3_t":"ประเมินและกำหนดแนวทางดำเนินการ","ab_s3_d":"ประเมินความเสี่ยง พิจารณาทางเลือกตามกฎหมาย กำหนดแนวทางที่จะดำเนินการ จบขั้นตอนนี้แล้วท่านเลือกได้ว่าจะทำต่อหรือไม่","ab_s4_t":"ดำเนินการ","ab_s4_d":"ทำสัญญาว่าจ้างเป็นลายลักษณ์อักษร ระบุขั้นตอนและแนวทางที่จะดำเนินการอย่างชัดเจน","art_title":"บทความและบันทึกหลักกฎหมาย","t0":"48 ชั่วโมงแรกเมื่อได้รับหมายเรียกหรือหนังสือแจ้งการประเมินจากกรมสรรพากร","s0":"แนวทางตรวจสอบวันรับหนังสือตามมาตรา 8 การจัดลำดับเอกสาร และการรักษาสิทธิอุทธรณ์ภายใน 30 วัน","t1":"หลักเกณฑ์เบื้องต้น ภ.ง.ด.54 และ ภ.พ.36 เมื่อจ่ายค่าซอฟต์แวร์หรือบริการต่างประเทศ","s1":"ความแตกต่างระหว่างค่าสิทธิ (Royalty) กับกำไรธุรกิจ (Business Profits) และหน้าที่นำส่ง VAT ด้วยตนเอง","t2":"ขอบเขตระหว่างงานบัญชีกับการดำเนินคดีภาษีอากร: เมื่อไรควรมีทนายความร่วมดูแล","s2":"สำนักงานบัญชีกับทนายความแบ่งงานกันอย่างไร โดยไม่แข่งขันกันและเป็นไปตามมรรยาททนายความ","dtl":"เครื่องมือสำหรับนักบัญชี","tool1_title":"เปรียบเทียบภาษีบุคคลธรรมดา vs. บริษัท SME","tool1_desc":"ประเมินจุดคุ้มทุนระหว่างโครงสร้างบุคคลธรรมดากับนิติบุคคล SME ตามประมวลรัษฎากร","tool2_title":"คัดกรองภาษีจ่ายต่างประเทศ (ภ.ง.ด.54 &amp; ภ.พ.36)","tool2_desc":"คัดกรองภาระภาษีหัก ณ ที่จ่ายและ VAT ข้ามแดนเมื่อจ่ายค่าซอฟต์แวร์หรือบริการต่างประเทศ","tools_sub":"จัดทำขึ้นเพื่อการศึกษาและตรวจสอบหลักเกณฑ์กฎหมายเบื้องต้นเท่านั้น มิใช่คำปรึกษาเฉพาะกรณี","std":"มาตรฐานวิชาชีพและบริการที่ไม่ได้เปิดรับ","ab_e1_t":"มาตรฐานความสุจริต","ab_e1_d":"ดำเนินการผ่านช่องทางและพยานหลักฐานที่ชอบด้วยกฎหมายเท่านั้น ขอสงวนสิทธิ์ไม่รับกรณีที่เกี่ยวข้องกับการหลีกเลี่ยงภาษีโดยเจตนา การสร้างหลักฐานเท็จ หรือการให้ผลประโยชน์อันมิชอบ","ab_e2_t":"ความเป็นอิสระทางวิชาชีพ (ข้อ 19)","ab_e2_d":"ออกใบแจ้งหนี้ตรงแก่ลูกความ และไม่มีการจ่ายค่านายหน้าหรือแบ่งส่วนค่าวิชาชีพตามข้อบังคับสภาทนายความ ข้อ 19","ab_e3_t":"สถานะการประกอบวิชาชีพ","ab_e3_d":"ประกอบวิชาชีพทนายความอิสระ (ใบอนุญาตเลขที่ 2401/2569) มิได้จดทะเบียนภาษีมูลค่าเพิ่ม ไม่เผยแพร่อัตราค่าวิชาชีพเป็นการทั่วไป (ข้อบังคับสภาทนายความว่าด้วยมรรยาททนายความ ข้อ 17) ขอบเขตงานและค่าวิชาชีพจะแจ้งเป็นลายลักษณ์อักษรเฉพาะราย","ab_e4_t":"บริการที่ไม่ได้เปิดรับ","ab_e4_d":"ไม่มีบริการทนายความผู้ทำคำรับรองลายมือชื่อและเอกสาร (Notarial Services Attorney) และไม่มีบริการรับทำบัญชี สอบบัญชี หรือยื่นแบบภาษีประจำเดือน","ask":"<span>สามเรื่องที่เราอยากรู้<\/span><span>จากท่านในครั้งแรก<\/span>","a1":"ชื่อท่าน หรือชื่อกิจการ","a2":"เรื่องนี้เกี่ยวข้องกับใคร เช่น สรรพากรพื้นที่ใด หรือบริษัทใด","a3":"ได้รับหนังสืออะไร เมื่อไหร่","an":"ข้อไหนไม่แน่ใจ ตอบว่า “ไม่แน่ใจ” ได้","mail":"อีเมล","ct_protocol":"เราจะรีบตรวจสอบ และดำเนินการให้ท่านนัดหมายรับคำปรึกษาโดยเร็วที่สุด กรุณายังไม่ส่งเอกสารจนกว่าเราจะแจ้ง","ct_addr_v":"เขตคันนายาว กรุงเทพมหานคร 10230 (ประชุมและตรวจสอบเอกสารออนไลน์ได้เพื่อความรวดเร็ว, นัดหมายพบกันเมื่อมีความจำเป็น)","ct_privacy_link":"ประกาศความเป็นส่วนตัว (ฉบับชั่วคราว)","footer_privacy":"ประกาศความเป็นส่วนตัว","footer_clause17":"เผยแพร่เพื่อเป็นข้อมูลทางกฎหมายทั่วไป มิใช่คำแนะนำสำหรับกรณีใดกรณีหนึ่ง · มิได้จดทะเบียนภาษีมูลค่าเพิ่ม · ไม่ให้บริการรับรองลายมือชื่อและเอกสาร (Notarial Services)","callS":"โทรหาทนาย","lineS":"LINE"},"en":{"page_title":"TEERISLAW | Tax Appeals, Tax Litigation & Legal Advisory","n1":"Services","n3":"The lawyer","n2":"Steps","n5":"Articles","n6":"Contact","dh":"<span><b>A letter from the Revenue Department,<\/b> <b>or unsure about tax in your business?<\/b><\/span> <span>Talk to a tax lawyer.<\/span>","call":"Call 091-779-7410","line":"Message on LINE","dbig":"Tax lawyer","lead":"Help with tax from the day you start a business: answering the Revenue Department, appealing an assessment and going to court.","f1":"Teeris Chatsiri","f2":"Lawyer licence<br>no. 2401/2569","f3":"Previously served at<br>the Revenue Department","q":"The letter you received","q1":"An invitation to meet, or a summons","q1d":"Check the appointment date and the documents requested. Review your income and why you received the letter.","q2":"A tax assessment","q2d":"Appeal within thirty days of the date you were notified of the assessment.","q3":"A tax refund refusal","q3d":"Appeal within fifteen days of the date you were notified of the order.","q4":"No letter","q4d":"The best time to plan your tax.","dkeep":"Keep the envelope. Note the date and how you received the letter, so the deadline can be worked out.","sv":"What we handle","p1_title":"Tax Appeals &amp; Tax Litigation","p1_sub":"Appeals against all types of tax assessment and against refund refusals, tax cases in court, and planning payment or requesting a stay of payment to reduce the risk of assets being seized or frozen.","p2_title":"Tax law advice","p2_sub":"Answering a Revenue Department summons correctly and lawfully, reviewing your business structure and its tax effects, planning tax before you start a business, and advice on all types of tax law, double tax agreements and foreign income.","p3_title":"Business law, civil and commercial cases, and administrative cases","p3_sub":"Registering a company or another suitable type of business, guidance on running a company lawfully, and other legal issues (criminal issues only where they relate to tax).","ab":"Teeris Chatsiri, attorney-at-law","ab_lead":"An independent lawyer in Bangkok who works mainly on tax, with a focus on paying tax correctly and fairly, not taking advantage of the state, and protecting taxpayers’ rights.","ab_b1_t":"Now","ab_b1_d":"Founder of TeerisLaw, handling tax appeals, Central Tax Court cases and cross-border tax. Can work alongside a client’s accounting firm.","ab_b2_t":"Financial sector experience","ab_b2_d":"Former compliance officer at a life insurance company in Thailand, working on anti-money-laundering rules and international tax reporting (FATCA and CRS).","ab_b3_t":"Public sector experience","ab_b3_d":"Former legal officer at the Revenue Department, working on tax appeals.","dconf":"Does not take any matter handled or learned about while working at the Revenue Department or a previous employer (checked every time).","ab_proc_title":"How We Work","ab_s1_t":"Tell us briefly","ab_s1_d":"Tell us which letter you received, when, and who is involved. No documents needed yet.","ab_s2_t":"Book a consultation","ab_s2_d":"Once we tell you we can take the matter, send the letter, any related documents and the basic facts, then book a time.","ab_s3_t":"Assess and plan","ab_s3_d":"We assess the risks, consider the legal options and set out what to do. After this step, you choose whether to continue.","ab_s4_t":"Take action","ab_s4_d":"We sign a written engagement agreement that clearly sets out the steps and the approach.","art_title":"Legal Notes &amp; Articles","t0":"The First 48 Hours After Receiving a Revenue Department Assessment Notice","s0":"Verifying Section 8 service dates, preserving documentary proof, and protecting the 30-day statutory appeal window.","t1":"P.N.D. 54 & P.P. 36 Framework for Cross-Border SaaS and Services","s1":"Distinguishing royalties from business profits under Double Tax Agreements alongside reverse-charge VAT duties.","t2":"Where Accounting Ends and Tax Litigation Begins","s2":"How an accounting firm and a lawyer share the work, without competing and within the lawyers’ ethics rules.","dtl":"Tools for accountants","tool1_title":"Individual (PIT) vs. SME Company (CIT) Comparator","tool1_desc":"Model break-even tax between individual filing and an SME limited company under the Thai Revenue Code.","tool2_title":"Cross-Border WHT &amp; VAT Classifier (P.N.D. 54 &amp; P.P. 36)","tool2_desc":"Screen Thai outbound payments for offshore software, advertising, or services under Revenue Code &amp; DTA rules.","tools_sub":"Provided strictly for statutory education and preliminary illustration—not case-specific legal advice.","std":"Professional standards and services not offered","ab_e1_t":"Integrity Standard","ab_e1_d":"Representation is limited strictly to lawful statutory remedies and verifiable evidence. Matters involving willful evasion, falsified records, or improper payments are declined.","ab_e2_t":"Professional Independence (Clause 19)","ab_e2_d":"Clients are billed directly with zero referral commissions or fee-splitting under Lawyer Etiquette Clause 19.","ab_e3_t":"Independent Attorney Status","ab_e3_d":"Independent solo practice (Licence No. 2401/2569), not VAT-registered. Fee rates are not published (Lawyers' Ethics Rules, clause 17); scope and fees are confirmed in writing for each matter.","ab_e4_t":"Services Not Offered","ab_e4_d":"Notarial Services Attorney certification, bookkeeping, auditing and monthly tax filing are not offered.","ask":"Three things we’d like to know first","a1":"Your name or your business’s name","a2":"Who else is involved, for example which Revenue office or company","a3":"Which letter you received, and when","an":"If you’re not sure about one, just say “not sure”","mail":"Email","ct_protocol":"We’ll check quickly and arrange your consultation as soon as possible. Please don’t send documents until we tell you.","ct_addr_v":"Khan Na Yao, Bangkok 10230, Thailand (meetings and document review can be done online to save time; we meet in person when needed)","ct_privacy_link":"Privacy notice (interim)","footer_privacy":"Privacy notice","footer_clause17":"General legal information only, not advice on any particular case · Not VAT-registered · No notarial services","callS":"Call the lawyer","lineS":"LINE"}};
+const set=l=>{document.documentElement.lang=l;document.title=I18N[l].page_title;
+document.querySelectorAll('[data-i18n]').forEach(e=>{e.innerHTML=I18N[l][e.dataset.i18n]});
+document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+document.querySelectorAll('[data-tool]').forEach(a=>{a.href=a.dataset.tool+'?lang='+l});
+try{localStorage.setItem('teerislaw_lang',l)}catch(e){}};
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
+let l=new URLSearchParams(location.search).get('lang');if(l!=='th'&&l!=='en'){try{l=localStorage.getItem('teerislaw_lang')}catch(e){}}
+if(l==='en'||new URLSearchParams(location.search).get('lang')==='th')set(l);
+}</script></body></html>
